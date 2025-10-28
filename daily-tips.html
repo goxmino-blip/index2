@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>💡 نصيحة اليوم الكونية - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية القوة والغموض (أرجواني/داكن) */
+            background: radial-gradient(circle at center, #220011 10%, #000 90%); /* لون مختلف قليلاً عن الكونية */
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ✨ خلفية الشعار الغامض */
+        body::before {
+            content: "";
+            background: url('https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png') center/280px no-repeat;
+            opacity: 0.07; 
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* 🌟 تنسيق الشعار 🌟 */
+        #logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4); /* توهج أحمر */
+        }
+
+        /* 🌌 نجوم متحركة (بقيت كما هي) */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3;
+            z-index: -2;
+        }
+
+        @keyframes moveStars {
+            from {
+                background-position: 0 0
+            }
+
+            to {
+                background-position: 10000px 10000px
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 15px;
+            z-index: 2;
+            position: relative;
+            padding: 40px 12px;
+        }
+
+        #resultBox {
+            /* تعديل العرض ليصبح أكبر وأكثر احترافية */
+            display: none;
+            margin-top: 18px;
+            background: linear-gradient(145deg, #180510, #0a0307);
+            padding: 30px 22px; /* زيادة التباعد الداخلي */
+            border-radius: 18px; /* حواف أكثر استدارة */
+            max-width: 500px; /* زيادة العرض */
+            width: 95%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+        }
+        
+        /* شاشة التحميل (احترافية) */
+        #loadingScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #ffd700; /* لون ذهبي للنصيحة */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ------------------------------------------------ */
+        /* 💡 أيقونة المصباح زخرفية متوهجة في الخلفية */
+        /* ------------------------------------------------ */
+        #resultBox::before {
+            content: "💡"; /* أيقونة المصباح/الفكرة */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px; /* حجم كبير جداً */
+            color: rgba(255, 255, 0, 0.1); /* ذهبي شفاف */
+            text-shadow: 0 0 50px rgba(255, 255, 0, 0.6); 
+            z-index: 1;
+        }
+
+        /* ------------------------------------------------ */
+        /* 🌟 عنوان النصيحة (العرض الأساسي) */
+        /* ------------------------------------------------ */
+        #cosmicTitleDisplay { /* تم تغيير ID من loverName إلى cosmicTitleDisplay لتوحيد الأسلوب */
+            /* العنوان */
+            font-size: 30px; 
+            font-weight: 700;
+            color: #ffd700; /* لون ذهبي للإلهام */
+            text-shadow: 0 0 15px #ffd700, 0 0 30px #ffaa00; 
+            display: inline-block;
+            min-height: 40px; 
+            margin-bottom: 5px;
+            line-height: 1.4;
+            white-space: normal;
+            overflow: visible;
+            position: relative; /* ليكون فوق الزخرفة */
+            z-index: 2;
+        }
+        /* وصف النسخة */
+        #traitsDisplay {
+            /* الوصف */
+            margin-top: 20px;
+            color: #ffb6c1; /* لون وردي فاتح */
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: normal;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* رسالة المستخدم */
+        #userInfoDisplay {
+            margin-top: 15px;
+            color: #c7a7e7; /* بنفسجي فاتح */
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            padding-bottom: 15px;
+        }
+
+        /* 📢 تنسيق رسالة التحليل */
+        #analysisMsg { /* تم تغيير ID من countryLine إلى analysisMsg لتوحيد الأسلوب */
+            margin-top: 8px;
+            color: #d8bfd8; /* لون فاتح بنفسجي */
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            font-size: 14px;
+        }
+        
+        /* تلوين أزرار المشاركة بلون الخلفية الغامق */
+        .share {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .share button {
+            width: calc(50% - 5px); /* زرين في الصف */
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            box-shadow: none;
+            font-size: 15px;
+            transition: 0.25s;
+        }
+
+        .share button:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+            border: 1px solid #ff007f; /* إطار وردي عند التحويم */
+            background: rgba(255, 0, 127, 0.1);
+        }
+        
+        .yt-subscribe {
+            display: block;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ff0000, #ff007f); 
+            color: #fff;
+            font-weight: 700;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .yt-subscribe:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+        
+        .return-btn {
+            text-decoration: none;
+            display: inline-block;
+            background: linear-gradient(90deg,#ff007f,#8a2be2); /* لون مختلف عن الكونية */
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .return-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 20px rgba(255, 0, 127, 0.6);
+        }
+        
+        /* تناسب الشاشة الصغيرة */
+        @media (max-width: 480px) {
+            #resultBox {
+                padding: 20px 15px;
+            }
+            #cosmicTitleDisplay {
+                font-size: 26px;
+            }
+            .share button {
+                width: 100%; /* زر واحد في الصف على الجوال */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <!-- شاشة التحميل الأولية (للتشابه مع النسخة الكونية) -->
+    <div id="loadingScreen">
+        <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" />
+        <div class="spinner"></div>
+        <div id="loadingMsg" style="font-size: 18px; color: #ffd700;">جاري جلب إلهامك اليومي من النجوم...</div>
+    </div>
+
+    <!-- صندوق عرض النتيجة -->
+    <div class="container">
+        <div id="resultBox" aria-live="polite">
+            <h2 style="font-size: 20px; color: #ff8c00;">🎉 رسالة الإرشاد ليومك هي:</h2>
+            <div id="cosmicTitleDisplayWrapper">
+                <div id="cosmicTitleDisplay" class="typing">...</div>
+            </div>
+            <!-- عرض بيانات المستخدم التي تم جلبها -->
+            <div id="userInfoDisplay"></div> 
+            <div id="traitsDisplay"></div> 
+            <div id="analysisMsg"></div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> مشاركة عبر واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> مشاركة عبر فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> مشاركة عبر تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> مشاركة عبر تليجرام</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ النتيجة</button>
+                <!-- حذف زر سناب شات لعدم وجود طريقة مشاركة سهلة -->
+            </div>
+
+            <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+            </a>
+            <div style="height:8px"></div>
+            <a href="index.html" class="return-btn">🔮 العودة إلى البوابة السحرية</a>
+        </div>
+    </div>
+    <script>
+        /* ======== قائمة 74 نصيحة أساسية (تمت استعادتها وتثبيتها) ======== */
+        const dailyAdviceBase = [
+            { title: 'نصيحة المبادرة', text: 'لا تؤجل قرارك ليوم الغد. طاقة المريخ اليوم تدعم خطواتك الأولى.' },
+            { title: 'نصيحة القيادة', text: 'تولَّ مسؤولية الموقف. لا تخشَ أن تكون الشخص الذي يقود الجميع إلى الحل.' },
+            { title: 'نصيحة الثبات', text: 'ركز على ما يمكنك التحكم فيه فقط. الثبات على موقفك السليم هو مصدر قوتك اليوم.' },
+            { title: 'نصيحة الوفرة', text: 'انتبه للفرص المالية الصغيرة غير المتوقعة. جمال الحياة يكمن في التفاصيل اليوم.' },
+            { title: 'نصيحة التواصل', text: 'اليوم مثالي لفتح حوارات جديدة. شارك أفكارك، فالحلول ستأتي من خلال المحادثات.' },
+            { title: 'نصيحة التنوع', text: 'اكسر الروتين وجرب شيئاً جديداً. عقلك يتغذى على التغيير المستمر.' },
+            { title: 'نصيحة الحدس', text: 'اسمع صوتك الداخلي. لا تسمح للمنطق البارد بالسيطرة على قرارك العاطفي.' },
+            { title: 'نصيحة الأمان', text: 'امنح الأولوية لمنزلك وعائلتك. الهدوء في الجذور يجلب السلام إلى حياتك كلها.' },
+            { title: 'نصيحة الإبداع', text: 'عبّر عن نفسك اليوم دون خوف. العالم ينتظر رؤية تألقك الفريد.' },
+            { title: 'نصيحة الكرم', text: 'مشاركة مواردك أو وقتك مع الآخرين تجلب لك الحظ المضاعف.' },
+            { title: 'نصيحة التنظيم', text: 'ابدأ يومك بترتيب مهمة واحدة معقدة. الإنجاز يأتي من الدقة وليس السرعة.' },
+            { title: 'نصيحة الصحة', text: 'اهتم بتفاصيل نظامك الصحي اليوم. الوقاية هي أفضل استثمار لك.' },
+            { title: 'نصيحة التوازن', text: 'ابحث عن حل وسطي في أي خلاف. كن الدبلوماسي الذي يجنب الجميع التصادم.' },
+            { title: 'نصيحة الشراكة', text: 'استشر شريكك في أي قرار مهم. قراراتك تتألق عندما تكون مبنية على التعاون.' },
+            { title: 'نصيحة التحول', text: 'واجه الحقيقة الصعبة اليوم بدلاً من تأجيلها. التجديد يبدأ بالشفافية.' },
+            { title: 'نصيحة الغموض', text: 'لا تكشف عن خططك بالكامل. احتفظ ببعض الأسرار كمصدر لقوتك الداخلية.' },
+            { title: 'نصيحة التفاؤل', text: 'انظر إلى الجانب المشرق من أي تحدٍ. إيمانك بالخير يغير مجرى الأمور.' },
+            { title: 'نصيحة الحرية', text: 'افصل نفسك عن أي قيود تشعر بثقلها. عقلك يحتاج إلى مساحة للتوسع.' },
+            { title: 'نصيحة الإنجاز', text: 'ضع هدفاً عملياً قابلاً للقياس اليوم. العمل الجاد بصمت هو لغتك السرية للنجاح.' },
+            { title: 'نصيحة المسؤولية', text: 'تحمل مسؤولية أفعالك بالكامل. هذه هي اللحظة التي يظهر فيها نضجك الحقيقي.' },
+            { title: 'نصيحة الابتكار', text: 'فكر بطريقة عكسية. الحلول الأكثر غرابة هي غالباً الأنجح.' },
+            { title: 'نصيحة الإنسانية', text: 'خصص وقتاً لمساعدة المجتمع. السعادة تكمن في العمل من أجل قضية أكبر منك.' },
+            { title: 'نصيحة الإلهام', text: 'ابحث عن الإلهام في الفن أو الطبيعة. أفكارك المبدعة اليوم هي هبة للآخرين.' },
+            { title: 'نصيحة التعاطف', text: 'كن لطيفاً مع نفسك ومع الآخرين. السباحة مع التيار أحياناً هي أفضل حل.' },
+            { title: 'نصيحة التخطيط', text: 'اكتب أهدافك: حدد أهدافك الشخصية والمهنية بوضوح وقم بتدوينها.' },
+            { title: 'نصيحة المعرفة', text: 'خصص وقتًا للقراءة: اجعل القراءة عادة يومية لاكتساب معرفة جديدة وتوسيع مداركك.' },
+            { title: 'نصيحة التحدي', text: 'تعلم مهارة جديدة: ابدأ بتعلم لغة جديدة، أو مهارة تقنية، أو هواية مختلفة.' },
+            { title: 'نصيحة النمو', text: 'تحدى نفسك: قم بأمر تشعر بالخوف منه أو يخرجك من منطقة راحتك.' },
+            { title: 'نصيحة الهدوء', text: 'التأمل الواعي: خصص 10 دقائق يوميًا للتأمل والتركيز على اللحظة الحالية.' },
+            { title: 'نصيحة الاعتراف', text: 'احتفل بالإنجازات الصغيرة: لا تقلل من قيمة أي نجاح تحققه، حتى لو كان بسيطًا.' },
+            { title: 'نصيحة الإيجابية', text: 'طور من عقليتك: استبدل الأفكار السلبية بأخرى إيجابية وبناءة.' },
+            { title: 'نصيحة الدعم', text: 'اطلب المساعدة: لا تتردد في طلب المشورة أو المساعدة عند الحاجة.' },
+            { title: 'نصيحة السرعة', text: 'التخلص من التسويف: ابدأ مهامك الصعبة في وقت مبكر لتجنب التأجيل.' },
+            { title: 'نصيحة المراجعة', text: 'راجع يومك: في نهاية كل يوم، فكر في ما تعلمته وما يمكنك تحسينه.' },
+            { title: 'نصيحة العافية', text: 'اشرب الماء الكافي: اجعل هدفك شرب كمية كافية من الماء يوميًا (حوالي 8 أكواب).' },
+            { title: 'نصيحة النوم', text: 'نم جيدًا: حافظ على جدول نوم منتظم واحصل على 7-9 ساعات من النوم الجيد.' },
+            { title: 'نصيحة الحركة', text: 'مارس الرياضة: خصص 30 دقيقة على الأقل من النشاط البدني يوميًا.' },
+            { title: 'نصيحة التغذية', text: 'تناول طعامًا صحيًا: ركز على الخضروات والفواكه والأطعمة الكاملة وقلل من السكريات والوجبات السريعة.' },
+            { title: 'نصيحة التخفيف', text: 'تنفس بعمق: عندما تشعر بالتوتر، توقف وخذ أنفاسًا عميقة لإعادة ضبط الجهاز العصبي.' },
+            { title: 'نصيحة الشمس', text: 'تعرض للشمس: احصل على بعض أشعة الشمس يوميًا لدعم مستويات فيتامين د.' },
+            { title: 'نصيحة الاستمتاع', text: 'حدد وقتًا للاسترخاء: خصص وقتًا لنشاط يريحك ويسعدك بعيدًا عن الشاشات والعمل.' },
+            { title: 'نصيحة الرعاية', text: 'افحص بانتظام: لا تهمل الفحوصات الطبية الدورية.' },
+            { title: 'نصيحة الطبيعة', text: 'اخرج للطبيعة: قضاء الوقت في الطبيعة يقلل من التوتر ويحسن المزاج.' },
+            { title: 'نصيحة التحلية', text: 'استبدل السكر بالفاكهة: عند الشعور برغبة في الحلوى، تناول فاكهة بدلاً من الحلويات المصنعة.' },
+            { title: 'نصيحة العلاقات', text: 'استمع بإنصات: ركز على ما يقوله الآخرون حقًا دون مقاطعة أو التفكير في الرد.' },
+            { title: 'نصيحة الصدق', text: 'تواصل بصدق: عبّر عن مشاعرك وأفكارك بوضوح واحترام.' },
+            { title: 'نصيحة الصفح', text: 'سامح وانسَ: التمس العذر للآخرين وتخلّص من الأحقاد لتنعم براحة البال.' },
+            { title: 'نصيحة التقوية', text: 'عزز علاقاتك: خصص وقتًا للتواصل الهادف مع الأهل والأصدقاء المقربين.' },
+            { title: 'نصيحة الامتنان', text: 'قدم الشكر: عبّر عن امتنانك لمن حولك بكلمات صادقة.' },
+            { title: 'نصيحة النقاء', text: 'ابتعد عن العلاقات السامة: إذا كانت علاقة ما تسبب لك الأذى، فمن حقك أن تبتعد عنها.' },
+            { title: 'نصيحة العدوى', text: 'كن إيجابيًا: انشر الطاقة الإيجابية في محيطك.' },
+            { title: 'نصيحة الاعتذار', text: 'اعتذر عند الخطأ: تحمل مسؤولية أخطائك ولا تخف من الاعتذار.' },
+            { title: 'نصيحة الزواج', text: 'خصص وقتًا للشريك: إذا كنت متزوجًا، خصص وقتًا نوعيًا لشريك حياتك بانتظام.' },
+            { title: 'نصيحة العطاء', text: 'تطوع أو ساعد الآخرين: مساعدة المحتاجين تعزز الروابط الإنسانية وتشعر بالسعادة.' },
+            { title: 'نصيحة العمل', text: 'حدد أولوياتك: استخدم قاعدة 80/20 وركز على المهام التي تحقق أكبر قيمة.' },
+            { title: 'نصيحة التنظيم', text: 'نظم مساحة عملك: حافظ على مكتبك نظيفًا ومنظمًا لزيادة التركيز.' },
+            { title: 'نصيحة التقسيم', text: 'قسم المهام الكبيرة: جزّئ المشاريع الضخمة إلى مهام أصغر وأكثر قابلية للإدارة.' },
+            { title: 'نصيحة الراحة', text: 'خذ فترات راحة قصيرة: استرح لمدة 5-10 دقائق كل ساعة لتجديد طاقتك.' },
+            { title: 'نصيحة القائمة', text: 'استخدم قائمة مهام: دوّن مهامك وابدأ بالتحقق منها عند الإنجاز.' },
+            { title: 'نصيحة التركيز', text: 'تجنب تعدد المهام: ركز على مهمة واحدة في كل مرة للحصول على نتائج أفضل.' },
+            { title: 'نصيحة التطوير', text: 'استثمر في تطويرك المهني: لا تتوقف عن التعلم والتأهيل في مجال عملك.' },
+            { title: 'نصيحة الواقعية', text: 'حدد مواعيد نهائية واقعية: لا تضغط على نفسك بمواعيد تسليم غير قابلة للتحقيق.' },
+            { title: 'نصيحة الرفض', text: 'قل "لا" بلطف: تعلم رفض المهام الإضافية التي ستؤدي إلى إرهاقك.' },
+            { title: 'نصيحة التخطيط', text: 'خصص وقتًا للتخطيط: ابدأ كل أسبوع أو يوم بالتخطيط لما يجب إنجازه.' },
+            { title: 'نصيحة المالية', text: 'ضع ميزانية: تتبع نفقاتك وخطط لميزانية شهرية.' },
+            { title: 'نصيحة الادخار', text: 'ادخر بانتظام: خصص جزءًا من دخلك للادخار أو الاستثمار.' },
+            { title: 'نصيحة الديون', text: 'سدد ديونك: اعمل على تقليل وسداد الديون ذات الفائدة العالية.' },
+            { title: 'نصيحة الأتمتة', text: 'أتمتة الدفع: استخدم الدفع التلقائي لفواتيرك لتجنب التأخير.' },
+            { title: 'نصيحة المقارنة', text: 'قارن الأسعار: لا تتسرع في الشراء دون مقارنة الخيارات.' },
+            { title: 'نصيحة التأمين', text: 'استثمر في تأمينك: تأكد من أن لديك خطط تأمين صحي ومستقبلي مناسبة.' },
+            { title: 'نصيحة الاندفاع', text: 'تجنب الشراء الاندفاعي: امنح نفسك وقتًا للتفكير قبل شراء أي شيء غير ضروري.' },
+            { title: 'نصيحة الدخل', text: 'ابحث عن مصادر دخل إضافية: استغل مهاراتك لكسب دخل إضافي.' },
+            { title: 'نصيحة التخلص', text: 'تخلص من الفوضى المادية: تبرع أو بع الأشياء التي لم تعد تحتاجها.' },
+            { title: 'نصيحة التوثيق', text: 'وثق أوراقك المهمة: حافظ على تنظيم وحفظ مستنداتك المالية والقانونية.' },
+            { title: 'نصيحة التفكير', text: 'اطرح سؤال "لماذا؟" خمس مرات للوصول إلى جذر أي مشكلة.' },
+            { title: 'نصيحة التعبير', text: 'مارس الكتابة اليومية لتنظيم أفكارك.' },
+            { title: 'نصيحة التقبل', text: 'تعلم أن ترى النقد كفرصة للتحسين، وليس هجومًا شخصيًا.' },
+            { title: 'نصيحة التعاطف', text: 'تدرب على رؤية الموقف من وجهات نظر مختلفة.' },
+            { title: 'نصيحة الانضباط', text: 'لا تبني قرارات مهمة على مشاعر اللحظة.' },
+            { title: 'نصيحة الوضوح', text: 'خصص وقتًا للحكم الجيد قبل اتخاذ قرار مصيري.' },
+            { title: 'نصيحة المواجهة', text: 'واجه مخاوفك خطوة بخطوة بدلاً من الهروب منها.' },
+            { title: 'نصيحة التجنب', text: 'استخدم تقنية "إذا... فـ..." لتجنب العادات السيئة.' },
+            { title: 'نصيحة التحليل', text: 'فكك المعتقدات المقيدة التي تعيق تقدمك.' },
+            { title: 'نصيحة الهدوء', text: 'قلل من التعرض للأخبار السلبية التي لا يمكنك تغييرها.' },
+            { title: 'نصيحة الفضول', text: 'كن فضوليًا تجاه العالم؛ اكتشف شيئًا جديدًا يوميًا.' },
+            { title: 'نصيحة الجمال', text: 'ابحث عن الجمال في التفاصيل الصغيرة في يومك.' },
+            { title: 'نصيحة الإنجاز', text: 'احتفظ بقائمة للإنجازات التي حققتها لتتذكر قدراتك.' },
+            { title: 'نصيحة اللايقين', text: 'تقبل أن عدم اليقين جزء طبيعي من الحياة.' },
+            { title: 'نصيحة الامتنان', text: 'احتفظ بمفكرة "للامتنان" واكتب فيها 3 أشياء تشكر الله عليها يوميًا.' },
+            { title: 'نصيحة الدرس', text: 'تذكر أن الفشل ليس النهاية، بل هو معلومات جديدة.' },
+            { title: 'نصيحة المرونة', text: 'كن مستعدًا لتغيير رأيك بناءً على أدلة جديدة.' },
+            { title: 'نصيحة الرؤية', text: 'مارس "التفكير المنظومي" لفهم الروابط بين الأمور.' },
+            { title: 'نصيحة القوانين', text: 'حدد "قوانينك" الشخصية للعيش بناءً عليها.' },
+            { title: 'نصيحة التركيز', text: 'اختر كلمة أو شعارًا لعامك لتوجه تركيزك.' },
+            { title: 'نصيحة النمو', text: 'اعتمد "عقلية النمو" لتؤمن بقدرتك على التطور.' },
+            { title: 'نصيحة الرضا', text: 'لا تحاول إرضاء الجميع؛ ركز على القيم التي تؤمن بها.' },
+            { title: 'نصيحة الهدوء', text: 'قلل من الوقت الذي تقضيه في التفكير المفرط والقلق.' },
+            { title: 'نصيحة الواقعية', text: 'كن متفائلاً ولكن واقعيًا في تخطيطك.' },
+            { title: 'نصيحة الحلول', text: 'استبدل كلمة "يجب" بـ "أختار" لتشعر بالتحكم.' },
+            { title: 'نصيحة الإلهام', text: 'درب عقلك على التركيز على الحلول بدلاً من المشاكل.' },
+            { title: 'نصيحة المقارنة', text: 'ابحث عن الإلهام في قصص الناجحين والعظماء.' },
+            { title: 'نصيحة المستقبل', text: 'لا تقارن نفسك بالآخرين على وسائل التواصل الاجتماعي.' },
+            { title: 'نصيحة التوقف', text: 'تذكر أن الماضي لا يساوي المستقبل.' },
+            { title: 'نصيحة البيئة', text: 'تعلم متى يجب التوقف عن العمل وأخذ قسط من الراحة.' },
+        ];
+        
+        // بناء المصفوفة النهائية (365 نصيحة) من المصفوفة الأساسية (74 نصيحة)
+        const totalDays = 365;
+        let dailyAdviceArray = [];
+        for (let i = 0; i < totalDays; i++) {
+            // تدوير على 74 نصيحة الأساسية
+            dailyAdviceArray.push(dailyAdviceBase[i % dailyAdviceBase.length]);
+        }
+        
+        // تم تحديث قائمة الحقول لإزالة الجنس والدولة
+        // ملاحظة: يتم جلب هذه البيانات من index.html لذا لا تحتاج هذه الصفحة لإدخالها
+        const fields = ['userName', 'day', 'month', 'year', 'gender', 'country'];
+        
+        /* ======== مؤثر الكتابة التدريجي ======== */
+        function typeWriter(element, text, delay = 50, callback) {
+            element.textContent = '';
+            // استخدام ID الموحد
+            element.classList.add('typing'); 
+            let i = 0;
+            const t = setInterval(() => {
+                element.textContent += text.charAt(i) || '';
+                i++;
+                if (i >= text.length) {
+                    clearInterval(t);
+                    element.classList.remove('typing'); 
+                    if (typeof callback === 'function') callback();
+                }
+            }, delay);
+        }
+
+        /* دالة تحديد البرج الفلكي (كما هي) */
+        function getZodiacSign(day, month) {
+            day = parseInt(day, 10); month = parseInt(month, 10);
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'الحمل';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'الثور';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'الجوزاء';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'السرطان';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'الأسد';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'العذراء';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'الميزان';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'العقرب';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'القوس';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'الجدي';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'الدلو';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'الحوت';
+            return null;
+        }
+
+        /* جلب بيانات المستخدم من الصفحة الرئيسية (localStorage) */
+        function getUserData() {
+            const data = {};
+            // نجلب جميع البيانات المخزنة، حتى لو لم نستخدمها جميعًا (مثل gender و country)
+            const fields = ['userName', 'day', 'month', 'year', 'gender', 'country']; 
+            let missingData = false;
+            
+            fields.forEach(id => {
+                const value = localStorage.getItem('gox_' + id);
+                if (value) {
+                    data[id] = value;
+                } else if (id === 'userName' || id === 'day' || id === 'month' || id === 'year') {
+                    // نعتبر الاسم وتاريخ الميلاد هي البيانات الضرورية للتحليل
+                    missingData = true; 
+                }
+            });
+            
+            if (missingData || !data.day || !data.month) {
+                return null;
+            }
+
+            return data;
+        }
+
+        /* ======== تحديد اليوم من العام (للبذرة) - كما هو للحفاظ على المنطق ======== */
+        function getDayOfYear() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = (now - start) + ((start.getTimezoneOffset() - now.getTimezoneOffset()) * 60 * 1000);
+            const oneDay = 1000 * 60 * 60 * 24;
+            return Math.floor(diff / oneDay);
+        }
+
+        /* ======== دالة توليد النصيحة اليومية العشوائية غير المتكررة - كما هي ======== */
+        function getDailyAdvice(userZodiac, userName) {
+            const totalDaysInList = dailyAdviceArray.length;
+            const todayIndex = getDayOfYear(); 
+
+            let userSeed = 0;
+            for (let i = 0; i < userName.length; i++) {
+                userSeed += userName.charCodeAt(i);
+            }
+            
+            const zodiacSeedMap = {
+                'الحمل': 10, 'الثور': 20, 'الجوزاء': 30, 'السرطان': 40,
+                'الأسد': 50, 'العذراء': 60, 'الميزان': 70, 'العقرب': 80,
+                'القوس': 90, 'الجدي': 100, 'الدلو': 110, 'الحوت': 120
+            };
+            userSeed += zodiacSeedMap[userZodiac] || 0;
+
+            // تحديد فهرس النصيحة: (اليوم من العام + بذرة المستخدم + بذرة البرج) % 365
+            const finalIndex = Math.floor((todayIndex + userSeed) % totalDaysInList);
+
+            const adviceData = dailyAdviceArray[finalIndex];
+            
+            return adviceData;
+        }
+
+
+        /* دوال المشاركة المعدلة لتبادل النتيجة */
+        function getShareMessage(userData) {
+            const title = document.getElementById('cosmicTitleDisplay').textContent.trim();
+            const advice = document.getElementById('traitsDisplay').textContent.trim();
+            const userZodiac = getZodiacSign(userData.day, userData.month) || 'برجي';
+            const url = window.location.href;
+
+            if (!title || title === '...') {
+                return {
+                    text: `💡 ما هي نصيحة اليوم الكونية لك؟ اكتشف إلهامك الفلكي مع Goxmino: ${url}`,
+                    hashtag: '#Goxmino #نصيحة_اليوم'
+                };
+            }
+
+            const shareMessage = `🌠 برج *${userZodiac}*: نصيحة اليوم: *${title}*! الإرشاد: ${advice}. استلم نصيحتك: ${url}`;
+
+            return {
+                text: shareMessage,
+                hashtag: '#إلهام_فلكي_Goxmino'
+            };
+        }
+        
+        /* جلب أسماء الدول لعرضها */
+        function getCountryName(code) {
+            const countries = [
+                { code: "sa", name: "السعودية" }, { code: "eg", name: "مصر" },
+                { code: "ae", name: "الإمارات" }, { code: "kw", name: "الكويت" },
+                { code: "qa", name: "قطر" }, { code: "bh", name: "البحرين" },
+                { code: "om", name: "عُمان" }, { code: "jo", name: "الأردن" },
+                { code: "lb", name: "لبنان" }, { code: "sy", name: "سوريا" },
+                { code: "iq", name: "العراق" }, { code: "ps", name: "فلسطين" },
+                { code: "ye", name: "اليمن" }, { code: "sd", name: "السودان" },
+                { code: "ly", name: "ليبيا" }, { code: "dz", name: "الجزائر" },
+                { code: "ma", name: "المغرب" }, { code: "tn", name: "تونس" },
+                { code: "mr", name: "موريتانيا" }, { code: "dj", name: "جيبوتي" },
+                { code: "so", name: "الصومال" }, { code: "km", name: "جزر القمر" }
+            ];
+            const country = countries.find(c => c.code === code);
+            return country ? country.name : 'دولة غير محددة';
+        }
+
+
+        /* توليد النتيجة وكتابة الوصف */
+        function showResult(userData) {
+            // إخفاء شاشة التحميل
+            document.getElementById('loadingScreen').style.display = 'none';
+            document.querySelector('.container').style.minHeight = '100vh';
+
+            if (!userData) {
+                // رسالة الخطأ (مطابقة للنسخة الكونية)
+                document.getElementById('resultBox').innerHTML = `
+                    <h2 style="color: #ff007f;">⚠️ خطأ في البيانات</h2>
+                    <p style="margin-top: 15px;">لم يتم العثور على بيانات المستخدم المطلوبة (الاسم وتاريخ الميلاد) في التخزين المحلي. يرجى العودة إلى الصفحة الرئيسية (<a href="index.html" style="color: #40e0d0; text-decoration: underline;">index.html</a>) وإكمال النموذج.</p>
+                    <a href="index.html" class="return-btn">العودة للنموذج 📝</a>
+                `;
+                document.getElementById('resultBox').style.display = 'block';
+                return;
+            }
+
+            const userZodiac = getZodiacSign(userData.day, userData.month);
+            
+            if (!userZodiac) {
+                // حالة تاريخ ميلاد غير صحيح
+                document.getElementById('resultBox').innerHTML = `
+                    <h2 style="color: #ff007f;">⚠️ خطأ في التاريخ</h2>
+                    <p style="margin-top: 15px;">عفواً، لا يمكننا حساب نصيحتك الكونية. قد يكون تاريخ الميلاد غير صالح. يرجى العودة إلى الصفحة الرئيسية والتحقق من البيانات.</p>
+                    <a href="index.html" class="return-btn">العودة للنموذج 📝</a>
+                `;
+                document.getElementById('resultBox').style.display = 'block';
+                return;
+            }
+
+            // 1. توليد النصيحة اليومية (تعتمد على اليوم والبرج)
+            const adviceInfo = getDailyAdvice(userZodiac, userData.userName);
+            const title = adviceInfo.title;
+            const text = adviceInfo.text;
+
+            // 2. تحديث رسالة التحليل النهائية
+            const analysisLine = `تم اختيار هذه النصيحة خصيصاً لتوافق اليوم مع طاقة برجك (${userZodiac}).`;
+
+            // 3. عرض بيانات المستخدم المحفوظة (مطابقة للنسخة الكونية)
+            const countryName = getCountryName(userData.country || ''); // Country قد تكون فارغة
+            const genderDisplay = userData.gender === 'male' ? 'ذكر' : (userData.gender === 'female' ? 'أنثى' : 'جنس غير محدد');
+            
+            document.getElementById('userInfoDisplay').innerHTML = `
+                ${userData.userName} (${genderDisplay})، تاريخ الميلاد: ${userData.day}/${userData.month}/${userData.year}، ${userData.country ? `من ${countryName}` : 'الدولة غير محددة'}.
+            `;
+
+            const cosmicTitleEl = document.getElementById('cosmicTitleDisplay');
+            const traitsDisplayEl = document.getElementById('traitsDisplay');
+            const analysisMsgEl = document.getElementById('analysisMsg'); // تم تحديث ID هنا
+
+            // 4. الكتابة التدريجية للعنوان (تأثير احترافي)
+            typeWriter(cosmicTitleEl, title, 70, () => {
+                // 5. عرض الوصف والتحليل فوراً
+                traitsDisplayEl.textContent = text;
+                analysisMsgEl.textContent = `💡 ${analysisLine}`;
+                document.getElementById('resultBox').style.display = 'block';
+            });
+            
+            // تحديث أزرار المشاركة
+            attachShareListeners(userData);
+        }
+        
+        /* إرفاق مستمعي أحداث المشاركة */
+        function attachShareListeners(userData) {
+            // إزالة المستمعات القديمة أولاً لضمان عدم تكرارها
+            const copyBtn = document.getElementById('copyBtn');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const twitterBtn = document.getElementById('twitterBtn');
+            const facebookBtn = document.getElementById('facebookBtn');
+            const telegramBtn = document.getElementById('telegramBtn');
+            
+            // (في بيئة Immersive، يتم استبدال الملف بالكامل، لذا لا نحتاج لـ removeEventListener ولكن نضمن الوظيفة هنا)
+
+            copyBtn.onclick = () => {
+                const shareData = getShareMessage(userData);
+                // إزالة * عند النسخ
+                navigator.clipboard.writeText(shareData.text.replace(/\*/g, '').replace(/ استلم نصيحتك: .*/, '')).then(() => {
+                    // استخدام رسالة بدلاً من alert
+                    const analysisMsgEl = document.getElementById('analysisMsg');
+                    analysisMsgEl.textContent = '✅ تم نسخ رسالة النتيجة إلى الحافظة!';
+                    setTimeout(() => {
+                        const userZodiac = getZodiacSign(userData.day, userData.month);
+                        analysisMsgEl.textContent = `💡 تم اختيار هذه النصيحة خصيصاً لتوافق اليوم مع طاقة برجك (${userZodiac}).`;
+                    }, 3000);
+                });
+            };
+
+            whatsappBtn.onclick = () => {
+                const shareData = getShareMessage(userData);
+                window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+            };
+
+            twitterBtn.onclick = () => {
+                const shareData = getShareMessage(userData);
+                const tweetText = shareData.text.replace(/ استلم نصيحتك: .*/, '').replace(/\*/g, '') + ` ${shareData.hashtag}`;
+                window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(window.location.href), '_blank');
+            };
+
+            facebookBtn.onclick = () => {
+                const shareData = getShareMessage(userData);
+                const quote = shareData.text.replace(/ استلم نصيحتك: .*/, '').replace(/\*/g, '');
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(quote)}`, '_blank');
+            };
+
+            telegramBtn.onclick = () => {
+                const shareData = getShareMessage(userData);
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+            };
+        }
+
+
+        /* المنطق الرئيسي عند تحميل الصفحة */
+        document.addEventListener('DOMContentLoaded', () => {
+            // محاكاة عملية التحليل القصيرة
+            setTimeout(() => {
+                const userData = getUserData();
+                showResult(userData);
+            }, 1000); // 1 ثانية لإظهار شاشة التحميل الاحترافية
+        });
+    </script>
+</body>
+</html>

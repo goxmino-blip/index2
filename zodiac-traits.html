@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🌟 نتيجتك: صفات برجك الفلكي - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ================================================
+        * تم الاحتفاظ بجميع التنسيقات (CSS) الأصلية *
+        ================================================ 
+        */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية الغموض والحب السري (بنفسجي عميق/أسود) */
+            background: radial-gradient(circle at center, #180510 10%, #000 90%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ✨ خلفية الشعار الغامض كما في الصفحة الرئيسية */
+        body::before {
+            content: "";
+            background: url('https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png') center/280px no-repeat;
+            opacity: 0.07;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* 🌌 نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3;
+            z-index: -2;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 15px;
+            z-index: 2;
+            position: relative;
+            padding: 40px 12px;
+        }
+
+        h1, h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            /* ألوان الغموض والحب (وردي + سماوي) */
+            background: linear-gradient(90deg, #ff007f, #40e0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+        }
+        
+        /* تعديل صغير لعنوان النتيجة */
+        #resultBox h2 {
+            font-size: 20px;
+            background: linear-gradient(90deg, #ffd700, #ffaa00); /* لون ذهبي للعنوان */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            margin-bottom: 5px; /* تقليل المسافة */
+        }
+
+        #resultBox {
+            display: none; /* سيتم إظهاره عبر الجافاسكريبت */
+            margin-top: 18px;
+            background: linear-gradient(145deg, #10081a, #05030d);
+            padding: 22px; /* تم زيادة الحشو قليلاً */
+            border-radius: 14px;
+            max-width: 460px;
+            width: 95%; /* استخدام عرض 95% ليتناسب مع الشاشات */
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.02);
+            position: relative;
+            /* لتحديد موقع الرمز الزخرفي */
+            overflow: hidden;
+            text-align: center; /* التأكد من توسط المحتوى */
+        }
+        
+        /* 🌟 تنسيق الشعار داخل صندوق النتيجة 🌟 */
+        #resultBox #logo {
+            width: 120px; /* شعار أصغر */
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+        }
+
+        /* ------------------------------------------------ */
+        /* 🤫 أيقونة السر/القلب زخرفية متوهجة في الخلفية */
+        /* تم تغيير الأيقونة إلى نجمة */
+        /* ------------------------------------------------ */
+        #resultBox::before {
+            content: "✨";
+            /* أيقونة النجمة الفلكية */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            /* حجم كبير جداً */
+            color: rgba(255, 255, 0, 0.1);
+            /* لون ذهبي شفاف */
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+            /* توهج ذهبي */
+            z-index: 1;
+        }
+
+        /* ------------------------------------------------ */
+        /* 🌟 اسم البرج (العرض الأساسي) */
+        /* ------------------------------------------------ */
+        #loverName {
+            /* الاسم (وهنا سيصبح اسم البرج) */
+            font-size: 38px; 
+            font-weight: 700;
+            color: #40e0d0; /* لون سماوي نقي */
+            text-shadow: 0 0 15px #40e0d0, 0 0 30px #00ffff; 
+            display: inline-block;
+            min-height: 40px; 
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        /* صفات البرج */
+        #traitsDisplay {
+            /* رسالة التوجيه (وهنا ستكون الصفات) */
+            margin-top: 5px;
+            color: #d8bfd8; /* لون فاتح بنفسجي */
+            font-weight: 600;
+            font-size: 17px;
+            line-height: 1.6; /* زيادة تباعد الأسطر للصفات */
+            white-space: pre-wrap; /* للحفاظ على تنسيق الأسطر الجديدة */
+            text-align: center;
+            min-height: 120px; /* حجز مساحة كافية للصفات */
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ------------------------------------------------ */
+        /* 📢 تنسيق رسالة التحليل */
+        /* ------------------------------------------------ */
+        #countryLine {
+            margin-top: 8px;
+            color: #ffb6c1; /* لون وردي فاتح */
+            font-weight: 600;
+            position: relative;
+            z-index: 5;
+            font-size: 14px;
+        }
+
+        .share {
+            display: flex;
+            flex-wrap: wrap; /* للسماح بالالتفاف في الشاشات الصغيرة */
+            justify-content: center; /* توسط الأزرار */
+            gap: 8px; /* مسافة بين الأزرار */
+            margin-top: 15px; /* مسافة قبل الأزرار */
+        }
+
+        .share button {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            position: relative;
+            z-index: 5;
+            /* لتجنب مشكلة تراكب القلب الزخرفي */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .share button:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+            border: 1px solid white;
+        }
+
+        .whatsapp {
+            background: #25D366;
+            box-shadow: 0 0 12px rgba(37, 211, 102, 0.6);
+        }
+
+        .twitter {
+            background: #1DA1F2;
+            box-shadow: 0 0 12px rgba(29, 161, 242, 0.6);
+        }
+
+        .copy {
+            background: #555;
+            box-shadow: 0 0 12px rgba(85, 85, 85, 0.6);
+        }
+
+        .facebook {
+            background: #1877F2;
+            box-shadow: 0 0 12px rgba(24, 119, 242, 0.6);
+        }
+
+        .telegram {
+            background: #0088CC;
+            box-shadow: 0 0 12px rgba(0, 136, 204, 0.6);
+        }
+
+        .snapchat {
+            background: linear-gradient(45deg, #FFFC00, #F0C400);
+            color: #000;
+            box-shadow: 0 0 12px rgba(255, 252, 0, 0.8);
+        }
+
+        /* زر الاشتراك في يوتيوب وزر العودة */
+        .yt-subscribe, .return-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center; /* للتأكد من توسط الأيقونة والنص */
+            gap: 8px;
+            background: linear-gradient(90deg, #ffb700, #00ffff);
+            color: #000; /* لون أغمق للوضوح */
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 25px;
+            margin-top: 14px;
+            text-decoration: none;
+            position: relative;
+            z-index: 5;
+            min-width: 220px; /* تحديد عرض أدنى */
+        }
+        
+        .return-btn {
+             background: linear-gradient(90deg, #ff7f00, #ff007f); /* لون مختلف لزر العودة */
+             color: #fff;
+        }
+
+        .yt-subscribe i {
+            font-size: 18px;
+        }
+
+        /* typing effect */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .typing {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: none;
+            padding-right: 0;
+        }
+        .typing.long-text {
+            white-space: normal;
+            overflow: visible;
+        }
+
+        @media(max-width: 480px) {
+            #loverName {
+                font-size: 30px; /* تم تعديل الحجم ليتناسب */
+            }
+            
+            #traitsDisplay {
+                font-size: 16px;
+                min-height: 100px;
+            }
+
+            #resultBox::before {
+                font-size: 100px;
+            }
+
+            .share button {
+                padding: 8px 14px;
+                font-size: 14px;
+                flex-basis: 120px; /* السماح بزرين أو ثلاثة في كل سطر */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <div class="container">
+        <div id="resultBox" aria-live="polite">
+            <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" />
+            
+            <h2>✨ نتيجتك: أنت تنتمي إلى برج:</h2>
+            <div id="loverNameWrapper">
+                <div id="loverName" class="typing">...</div>
+                <div id="traitsDisplay">...</div>
+            </div>
+            <div id="countryLine"></div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+                <button id="snapchatBtn" class="snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ</button>
+            </div>
+
+            <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+            </a>
+            <div style="height:8px"></div>
+            <a href="index.html" class="return-btn">🔮 العودة إلى البوابة السحرية</a>
+        </div>
+    </div>
+    
+    <script>
+        /* ======== خريطة صفات الأبراج الجديدة ======== */
+        const zodiacTraits = {
+            'الحمل': { 
+                emoji: '♈', 
+                traits: 'الشخصية **القيادية**، **الشجاعة**، والمبادرة. أنت طموح وحيوي لكن قد تكون مندفعًا وعنيدًا في بعض الأحيان.'
+            },
+            'الثور': { 
+                emoji: '♉', 
+                traits: 'الشخصية **الحسية**، **الوفية**، والمحبة للاستقرار. أنت صبور وتعمل بجد، لكنك قد تميل للعناد والتملك.'
+            },
+            'الجوزاء': { 
+                emoji: '♊', 
+                traits: 'الشخصية **الذكية**، **الاجتماعية**، والمتعددة المواهب. أنت سريع البديهة وقابل للتكيف، لكنك قد تكون متقلبًا وسطحيًا.'
+            },
+            'السرطان': { 
+                emoji: '♋', 
+                traits: 'الشخصية **العاطفية**، **الحنونة**، والمحبة للعائلة. أنت متعاطف وحساس، لكنك قد تكون متقلب المزاج ومفرط في الحماية.'
+            },
+            'الأسد': { 
+                emoji: '♌', 
+                traits: 'الشخصية **الكريمة**، **الواثقة**، والمحبة للأضواء. أنت قائد بالفطرة ومخلص، لكنك قد تكون متعجرفًا وباحثًا عن الاهتمام.'
+            },
+            'العذراء': { 
+                emoji: '♍', 
+                traits: 'الشخصية **العملية**، **المنظمة**، والمحللة. أنت تهتم بالتفاصيل وخدمي، لكنك قد تكون شديد النقد والقلق.'
+            },
+            'الميزان': { 
+                emoji: '♎', 
+                traits: 'الشخصية **العادلة**، **الدبلوماسية**، والمحبة للجمال. أنت ودود ومتوازن، لكنك قد تكون مترددًا وتتجنب المواجهة.'
+            },
+            'العقرب': { 
+                emoji: '♏', 
+                traits: 'الشخصية **الشغوفة**، **العميقة**، والغامضة. أنت حازم ومخلص لأقصى درجة، لكنك قد تكون متكتمًا وغيورًا.'
+            },
+            'القوس': { 
+                emoji: '♐', 
+                traits: 'الشخصية **المغامرة**، **المتفائلة**، والمحبة للحرية. أنت صادق ومرح، لكنك قد تكون غير لبق وغير مسؤول.'
+            },
+            'الجدي': { 
+                emoji: '♑', 
+                traits: 'الشخصية **الطموحة**، **المنضبطة**، والعملية. أنت مسؤول ومجتهد، لكنك قد تكون متشائمًا وغير مرن.'
+            },
+            'الدلو': { 
+                emoji: '♒', 
+                traits: 'الشخصية **المبتكرة**، **المستقلة**، والإنسانية. أنت ودود وذكي، لكنك قد تكون عاطفيًا ومنعزلًا.'
+            },
+            'الحوت': { 
+                emoji: '♓', 
+                traits: 'الشخصية **الحالمة**، **الرحيمة**، والفنية. أنت لطيف ومتعاطف، لكنك قد تكون ساذجًا وتهرب من الواقع.'
+            },
+        };
+
+
+        /* ======== التحقق من صحة التاريخ ======== */
+        function isValidDate(day, month, year) {
+            day = parseInt(day, 10); month = parseInt(month, 10); year = parseInt(year, 10);
+            if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) return false;
+            if (month < 1 || month > 12) return false;
+            const now = new Date();
+            const thisYear = now.getFullYear();
+            if (year < 1900 || year > thisYear) return false;
+            const mdays = new Date(year, month, 0).getDate();
+            if (day < 1 || day > mdays) return false;
+            const entered = new Date(year, month - 1, day);
+            if (entered > now) return false;
+            return true;
+        }
+
+        /* ======== مؤثر الكتابة التدريجي ======== */
+        function typeWriter(element, text, delay = 120, callback) {
+            element.innerHTML = ''; // استخدام innerHTML لتضمين التنسيقات مثل **
+            let i = 0;
+            const t = setInterval(() => {
+                // التعامل مع الأقواس المزدوجة للتنسيق
+                if (text.substring(i, i + 2) === '**') {
+                    if (element.innerHTML.endsWith('**')) {
+                        element.innerHTML = element.innerHTML.slice(0, -2) + '</b>';
+                        i += 2;
+                    } else {
+                        element.innerHTML += '<b>';
+                        i += 2;
+                    }
+                } else if (text.charAt(i) === '\n') {
+                    element.innerHTML += '<br>';
+                    i++;
+                } else {
+                    element.innerHTML += text.charAt(i) || '';
+                    i++;
+                }
+
+                if (i >= text.length) {
+                    clearInterval(t);
+                    // التأكد من إغلاق أي تنسيق مفتوح
+                    if (element.innerHTML.endsWith('<b>')) {
+                        element.innerHTML += '</b>';
+                    }
+                    if (typeof callback === 'function') callback();
+                }
+            }, delay);
+        }
+
+        /* دالة تحديد البرج الفلكي (كما هي) */
+        function getZodiacSign(day, month) {
+            day = parseInt(day, 10); month = parseInt(month, 10);
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'الحمل';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'الثور';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'الجوزاء';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'السرطان';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'الأسد';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'العذراء';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'الميزان';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'العقرب';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'القوس';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'الجدي';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'الدلو';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'الحوت';
+            return null;
+        }
+
+        /* دالة تحديد رسالة المشاركة المعدلة */
+        function getShareMessage() {
+            const zodiacName = document.getElementById('loverName').textContent.trim();
+            const url = window.location.href.replace('secret-lover.html', 'index.html'); // توجيه الزوار إلى index
+
+            if (!zodiacName || zodiacName === '...' || zodiacName.includes('خطأ')) {
+                return {
+                    text: `🌟 اكتشف صفات برجك الفلكي من النجوم! جرب الآن: ${url}`,
+                    hashtag: '#Goxmino #الابراج'
+                };
+            }
+            
+            // إزالة رمز الإيموجي قبل الاسم
+            const cleanZodiacName = zodiacName.replace(/[\uD800-\uDBFF\uDC00-\uDFFF]/g, '').trim(); 
+            
+            const message = `🌟 برجي هو: *${cleanZodiacName}*! اكتشف صفات برجك الفلكي الآن: ${url}`;
+
+            return {
+                text: message,
+                hashtag: '#تحليل_الأبراج_Goxmino'
+            };
+        }
+
+
+        /* ======== المنطق الرئيسي ======== */
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // إظهار النتيجة مباشرة عند تحميل الصفحة
+            showResult(); 
+
+            // تحديث أزرار المشاركة لتبادل الرسالة المخصصة
+            document.getElementById('copyBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                // إزالة * عند النسخ
+                navigator.clipboard.writeText(shareData.text.replace(/\*/g, '').replace(/ اكتشف صفات برجك الفلكي الآن: .*/, '')).then(() => {
+                    alert('تم نسخ رسالة النتيجة إلى الحافظة');
+                });
+            });
+
+            document.getElementById('whatsappBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+            });
+
+            document.getElementById('twitterBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('secret-lover.html', 'index.html');
+                // إزالة الجزء الخاص بالرابط من النص للحصول على أفضل تجربة
+                const tweetText = shareData.text.replace(/ اكتشف صفات برجك الفلكي الآن: .*/, '').replace(/\*/g, '') + ` ${shareData.hashtag}`;
+                window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(url), '_blank');
+            });
+
+            document.getElementById('facebookBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('secret-lover.html', 'index.html');
+                const quote = shareData.text.replace(/ اكتشف صفات برجك الفلكي الآن: .*/, '').replace(/\*/g, '');
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(quote)}`, '_blank');
+            });
+
+            document.getElementById('telegramBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('secret-lover.html', 'index.html');
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+            });
+
+            document.getElementById('snapchatBtn').addEventListener('click', () => {
+                alert('خاصية مشاركة النتيجة مباشرة على سناب شات غير متوفرة بشكل سهل عبر المتصفح. سيتم نسخ الرسالة إلى الحافظة للمشاركة اليدوية.');
+                document.getElementById('copyBtn').click();
+            });
+        });
+
+
+        /* توليد النتيجة وكتابة اسم البرج وصفاته */
+        function showResult() {
+            // قراءة البيانات من الـ LocalStorage
+            const name = localStorage.getItem('gox_userName');
+            const day = localStorage.getItem('gox_day');
+            const month = localStorage.getItem('gox_month');
+            const year = localStorage.getItem('gox_year');
+            const gender = localStorage.getItem('gox_gender');
+            const country = localStorage.getItem('gox_country'); 
+
+            const loverEl = document.getElementById('loverName');
+            const traitsDisplayEl = document.getElementById('traitsDisplay');
+            const countryLineEl = document.getElementById('countryLine');
+            const resultBox = document.getElementById('resultBox');
+
+            // التحقق من وجود جميع البيانات
+            if (!name || !day || !month || !year || !gender || !country) {
+                loverEl.textContent = 'خطأ: لا توجد بيانات ⚠️';
+                traitsDisplayEl.textContent = 'يرجى العودة للصفحة الرئيسية وإدخال بياناتك أولاً.';
+                countryLineEl.textContent = '';
+                resultBox.style.display = 'block';
+                // إخفاء أزرار المشاركة والاشتراك
+                document.querySelector('.share').style.display = 'none';
+                document.querySelector('.yt-subscribe').style.display = 'none';
+                return;
+            }
+
+            // التحقق من صحة التاريخ
+            if (!isValidDate(day, month, year)) {
+                loverEl.textContent = 'خطأ: بيانات غير صالحة ⚠️';
+                traitsDisplayEl.textContent = 'البيانات المحفوظة غير صحيحة. يرجى المحاولة مرة أخرى من الصفحة الرئيسية.';
+                countryLineEl.textContent = '';
+                resultBox.style.display = 'block';
+                // إخفاء أزرار المشاركة والاشتراك
+                document.querySelector('.share').style.display = 'none';
+                document.querySelector('.yt-subscribe').style.display = 'none';
+                return;
+            }
+
+            const intDay = parseInt(day, 10);
+            const intMonth = parseInt(month, 10);
+
+            const userZodiac = getZodiacSign(intDay, intMonth);
+
+            if (!userZodiac) {
+                loverEl.textContent = 'خطأ في تحديد البرج ⚠️';
+                traitsDisplayEl.textContent = 'يرجى التحقق من تاريخ ميلادك في الصفحة الرئيسية.';
+                resultBox.style.display = 'block';
+                document.querySelector('.share').style.display = 'none';
+                document.querySelector('.yt-subscribe').style.display = 'none';
+                return;
+            }
+
+            // 1. استخراج صفات البرج
+            const userTraits = zodiacTraits[userZodiac];
+            const zodiacNameWithEmoji = `${userTraits.emoji} ${userZodiac}`;
+            const traitsMessage = userTraits.traits;
+
+            // 2. تحديث رسالة التحليل السفلية (لتكون رسالة عامة)
+            const analysisLine = `مرحباً بك يا ${name}، هذه أهم صفات برجك الفلكي. شارك نتيجتك الآن!`;
+
+
+            loverEl.textContent = '';
+            traitsDisplayEl.textContent = '';
+            countryLineEl.textContent = '';
+
+            // إظهار النتيجة باستخدام مؤثر الكتابة
+            typeWriter(loverEl, zodiacNameWithEmoji, 100, () => {
+                // إزالة تأثير الكتابة من عنصر الصفات لتظهر بشكل أسرع وأكثر وضوحاً
+                traitsDisplayEl.innerHTML = traitsMessage; 
+                countryLineEl.textContent = analysisLine;
+                resultBox.style.display = 'block';
+            });
+            
+            // تم تحديث عنصر النص للتأكد من إزالة تأثير الكتابة قبل إضافة النص النهائي
+            loverEl.classList.add('typing');
+            
+            try {
+                // حفظ آخر نتيجة للعرض الفوري في المستقبل
+                localStorage.setItem('gox_last_result', JSON.stringify({ name: zodiacNameWithEmoji, traits: traitsMessage, timestamp: Date.now() }));
+            } catch (e) {/* ignore */}
+        }
+    </script>
+</body>
+</html>

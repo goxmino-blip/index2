@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🤲 نتيجتك: دعاء سيغير حياتك - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية الغموض والدعاء (بنفسجي عميق/أسود) */
+            background: radial-gradient(circle at center, #180510 10%, #000 90%);
+            color: #fff;
+            min-height: 10vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ✨ خلفية الشعار الغامض كما في الصفحة الرئيسية */
+        body::before {
+            content: "";
+            background: url('https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png') center/280px no-repeat;
+            opacity: 0.07;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* 🌌 نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3;
+            z-index: -2;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 15px;
+            z-index: 2;
+            position: relative;
+            padding: 40px 12px;
+        }
+
+        h1, h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            /* ألوان الدعاء والغموض (أزرق سماوي + ذهبي) */
+            background: linear-gradient(90deg, #40e0d0, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(64, 224, 208, 0.3);
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        #resultBox {
+            display: none; /* سيتم إظهاره عبر الجافاسكريبت */
+            margin-top: 18px;
+            background: linear-gradient(145deg, #10081a, #05030d);
+            padding: 22px; /* تم زيادة الحشو قليلاً */
+            border-radius: 14px;
+            max-width: 550px; /* زيادة العرض لاستيعاب الدعاء */
+            width: 95%; /* استخدام عرض 95% ليتناسب مع الشاشات */
+            box-shadow: 0 0 25px rgba(64, 224, 208, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.02);
+            position: relative;
+            /* لتحديد موقع الرمز الزخرفي */
+            overflow: hidden;
+            text-align: center; /* التأكد من توسط المحتوى */
+        }
+        
+        /* 🌟 تنسيق الشعار داخل صندوق النتيجة 🌟 */
+        #resultBox #logo {
+            width: 120px; /* شعار أصغر */
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(64, 224, 208, 0.3);
+        }
+
+        /* ------------------------------------------------ */
+        /* 🤲 أيقونة الدعاء/الضوء زخرفية متوهجة في الخلفية */
+        /* ------------------------------------------------ */
+        #resultBox::before {
+            content: "🤲";
+            /* أيقونة الدعاء/الضوء */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            /* حجم كبير جداً */
+            color: rgba(64, 224, 208, 0.1);
+            /* لون سماوي شفاف */
+            text-shadow: 0 0 40px rgba(64, 224, 208, 0.4);
+            /* توهج سماوي */
+            z-index: 1;
+        }
+
+        /* ------------------------------------------------ */
+        /* 🌟 نص الدعاء الرئيسي (العرض الأساسي) */
+        /* ------------------------------------------------ */
+        #loverName {
+            /* نص الدعاء (تم تغيير الـ ID ولكنه سيحمل نص الدعاء) */
+            font-size: 28px; 
+            font-weight: 700;
+            color: #fff8e1; /* لون أبيض مائل للذهبي */
+            text-shadow: 0 0 15px #ffd700, 0 0 30px #ffaa00; 
+            display: inline-block;
+            min-height: 40px; 
+            margin-bottom: 5px;
+            line-height: 1.6;
+            white-space: normal; /* يسمح بالتفاف النص */
+            z-index: 5;
+            position: relative;
+        }
+        /* رسالة التوجيه */
+        #traitsDisplay {
+            /* رسالة البرج */
+            margin-top: 5px;
+            color: #b0e0e6; /* لون أزرق فاتح */
+            font-weight: 600;
+            font-size: 17px;
+            line-height: 1.5;
+            white-space: normal;
+            min-height: 30px; /* حجز مساحة للرسالة */
+            z-index: 5;
+            position: relative;
+        }
+
+        /* ------------------------------------------------ */
+        /* 📢 تنسيق رسالة التحليل */
+        /* ------------------------------------------------ */
+        #countryLine {
+            margin-top: 8px;
+            color: #98fb98; /* لون أخضر فاتح للتفاؤل */
+            font-weight: 600;
+            position: relative;
+            z-index: 5;
+            font-size: 14px;
+        }
+
+        .share {
+            display: flex;
+            flex-wrap: wrap; /* للسماح بالالتفاف في الشاشات الصغيرة */
+            justify-content: center; /* توسط الأزرار */
+            gap: 8px; /* مسافة بين الأزرار */
+            margin-top: 15px; /* مسافة قبل الأزرار */
+        }
+
+        .share button {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            position: relative;
+            z-index: 5;
+            /* لتجنب مشكلة تراكب الرمز الزخرفي */
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .share button:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+            border: 1px solid white;
+        }
+
+        .whatsapp {
+            background: #25D366;
+            box-shadow: 0 0 12px rgba(37, 211, 102, 0.6);
+        }
+
+        .twitter {
+            background: #1DA1F2;
+            box-shadow: 0 0 12px rgba(29, 161, 242, 0.6);
+        }
+
+        .copy {
+            background: #555;
+            box-shadow: 0 0 12px rgba(85, 85, 85, 0.6);
+        }
+
+        .facebook {
+            background: #1877F2;
+            box-shadow: 0 0 12px rgba(24, 119, 242, 0.6);
+        }
+
+        .telegram {
+            background: #0088CC;
+            box-shadow: 0 0 12px rgba(0, 136, 204, 0.6);
+        }
+
+        .snapchat {
+            background: linear-gradient(45deg, #FFFC00, #F0C400);
+            color: #000;
+            box-shadow: 0 0 12px rgba(255, 252, 0, 0.8);
+        }
+
+        /* زر الاشتراك في يوتيوب وزر العودة */
+        .yt-subscribe, .return-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center; /* للتأكد من توسط الأيقونة والنص */
+            gap: 8px;
+            background: linear-gradient(90deg, #ffb700, #00ffff);
+            color: #000; /* لون أغمق للوضوح */
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 25px;
+            margin-top: 14px;
+            text-decoration: none;
+            position: relative;
+            z-index: 5;
+            min-width: 220px; /* تحديد عرض أدنى */
+        }
+        
+        .return-btn {
+             background: linear-gradient(90deg, #ff7f00, #ff007f); /* لون مختلف لزر العودة */
+             color: #fff;
+        }
+
+        .yt-subscribe i {
+            font-size: 18px;
+        }
+
+        /* typing effect */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .typing {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: none;
+            padding-right: 0;
+        }
+        .typing.long-text {
+            white-space: normal;
+            overflow: visible;
+        }
+
+        @media(max-width: 480px) {
+            #loverName {
+                font-size: 22px; /* تم تعديل الحجم ليتناسب مع الدعاء الطويل */
+                line-height: 1.5;
+            }
+            
+            #traitsDisplay {
+                font-size: 16px;
+            }
+
+            #resultBox::before {
+                font-size: 100px;
+            }
+
+            .share button {
+                padding: 8px 14px;
+                font-size: 14px;
+                flex-basis: 120px; /* السماح بزرين أو ثلاثة في كل سطر */
+            }
+        }
+        
+        /* ------------------------------------------------ */
+        /* 🔄 تنسيق شاشة التحميل والعداد (الإضافة الجديدة) */
+        /* ------------------------------------------------ */
+        #loadingScreen {
+            position: absolute; /* أو fixed لتغطية كل الشاشة */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.9); /* خلفية معتمة */
+            z-index: 10; /* فوق كل شيء */
+            gap: 20px;
+            /* توهج خفيف على حواف الشاشة */
+            box-shadow: 0 0 50px rgba(64, 224, 208, 0.3) inset;
+        }
+
+        .loader {
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-top: 5px solid #40e0d0; /* لون سماوي متوهج */
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffd700; /* لون ذهبي */
+            text-shadow: 0 0 10px #ffd700;
+        }
+        
+        .timer-bar {
+            width: 80%;
+            max-width: 400px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        
+        .timer-progress {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #40e0d0, #ffd700);
+            transition: width 7s linear; /* الانتقال لمدة 7 ثواني */
+        }
+        
+        .timer-progress.animate {
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <div id="loadingScreen" style="display: flex;">
+        <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" style="width: 100px; height: auto; margin-bottom: 20px;" />
+        <div class="loading-text">جاري التحليل السحري لبرجك...</div>
+        <div class="loader"></div>
+        <div class="timer-bar">
+            <div id="timerProgress" class="timer-progress"></div>
+        </div>
+    </div>
+    <div class="container">
+        <div id="resultBox" aria-live="polite">
+            <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" />
+            
+            <h2>🤲 دعاؤك المخصص ليومك هو:</h2>
+            <div id="loverNameWrapper">
+                <div id="loverName" class="typing">...</div>
+                <div id="traitsDisplay">...</div>
+            </div>
+            <div id="countryLine"></div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+                <button id="snapchatBtn" class="snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ</button>
+            </div>
+
+            <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+            </a>
+            <div style="height:8px"></div>
+            <a href="index.html" class="return-btn">🔮 العودة إلى البوابة السحرية</a>
+        </div>
+    </div>
+    
+    <script>
+        /* ======== خريطة الأدعية المخصصة لكل برج ======== */
+        const duaaByZodiac = {
+            'الحمل': { sign: 'الحمل (الناري)', duaa: 'اللهم ارزقني قوة القيادة والحكمة في القرارات، واجعل لي من كل هم فرجًا ومن كل ضيق مخرجًا.' },
+            'الثور': { sign: 'الثور (الترابي)', duaa: 'اللهم بارك لي في رزقي ومالي، واجعلني صابرًا شاكرًا، وثبت قلبي على طاعتك.' },
+            'الجوزاء': { sign: 'الجوزاء (الهوائي)', duaa: 'اللهم أنر بصيرتي ووفقني في تواصلي، واجعل كلماتي نورًا وهداية، واكفني شرّ الحيرة والتردد.' },
+            'السرطان': { sign: 'السرطان (المائي)', duaa: 'اللهم حصّن قلبي وعائلتي، واملأ بيتي بالسكينة والمودة، وارزقني الطمأنينة في كل خطوة.' },
+            'الأسد': { sign: 'الأسد (الناري)', duaa: 'اللهم أدم عليَّ عزتي وتألقي، واجعلني سببًا في إلهام الآخرين، ووفقني لقيادة صالحة وفعالة.' },
+            'العذراء': { sign: 'العذراء (الترابي)', duaa: 'اللهم طهّر قلبي من النفاق، ويَسِّر لي كل أمر دقيق، واجعلني خادمًا مخلصًا للحق وأهله.' },
+            'الميزان': { sign: 'الميزان (الهوائي)', duaa: 'اللهم ألهمنا العدل والإنصاف في القول والعمل، واجعل حياتي متوازنة وجميلة، واكفني شرّ الخصام.' },
+            'العقرب': { sign: 'العقرب (المائي)', duaa: 'اللهم ارزقني البصيرة النافذة والقوة للتحول نحو الأفضل، واحفظ أسراري، واجعلني ممن يخشاك سرًا وعلانية.' },
+            'القوس': { sign: 'القوس (الناري)', duaa: 'اللهم وسّع عليَّ رزقي وعلمي، ويسّر لي السفر والتعلم، واجعلني متفائلًا دائمًا ومبشِّرًا بالخير.' },
+            'الجدي': { sign: 'الجدي (الترابي)', duaa: 'اللهم وفقني لتحقيق أهدافي وطموحاتي، وبارك لي في وقتي وعملي، وارزقني ثبات الموقف وعزيمة الإرادة.' },
+            'الدلو': { sign: 'الدلو (الهوائي)', duaa: 'اللهم اجعلني مصدر خير لغيري، وبارك في أفكاري، واجمع حولي الأصدقاء الصالحين، وأبعد عني شرّ الانعزال.' },
+            'الحوت': { sign: 'الحوت (المائي)', duaa: 'اللهم املأ قلبي بالرحمة والإحسان، وألهمني الحلم والرؤى الصادقة، واجعلني ممن يستمد قوته من الصبر والإيمان.' },
+        };
+
+        /* ======== التحقق من صحة التاريخ (بقي كما هو) ======== */
+        function isValidDate(day, month, year) {
+            day = parseInt(day, 10); month = parseInt(month, 10); year = parseInt(year, 10);
+            if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) return false;
+            if (month < 1 || month > 12) return false;
+            const now = new Date();
+            const thisYear = now.getFullYear();
+            if (year < 1900 || year > thisYear) return false;
+            const mdays = new Date(year, month, 0).getDate();
+            if (day < 1 || day > mdays) return false;
+            const entered = new Date(year, month - 1, day);
+            if (entered > now) return false;
+            return true;
+        }
+
+        /* ======== مؤثر الكتابة التدريجي (بقي كما هو) ======== */
+        function typeWriter(element, text, delay = 60, callback) { /* تقليل السرعة قليلاً للدعاء الطويل */
+            element.textContent = '';
+            let i = 0;
+            const t = setInterval(() => {
+                element.textContent += text.charAt(i) || '';
+                i++;
+                if (i >= text.length) {
+                    clearInterval(t);
+                    if (typeof callback === 'function') callback();
+                }
+            }, delay);
+        }
+
+        /* دالة تحديد البرج الفلكي (بقي كما هو) */
+        function getZodiacSign(day, month) {
+            day = parseInt(day, 10); month = parseInt(month, 10);
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'الحمل';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'الثور';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'الجوزاء';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'السرطان';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'الأسد';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'العذراء';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'الميزان';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'العقرب';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'القوس';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'الجدي';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'الدلو';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'الحوت';
+            return null;
+        }
+
+        /* دالة جلب الدعاء المخصص */
+        function getDuaa(userZodiac) {
+            const duaaInfo = duaaByZodiac[userZodiac];
+            if (duaaInfo) {
+                return { sign: duaaInfo.sign, duaa: duaaInfo.duaa };
+            }
+            return { sign: 'غير محدد', duaa: 'اللهم يسر أمورنا واقض حوائجنا واجعل لنا من كل ضيق مخرجًا.' };
+        }
+
+
+        /* ======== دوال المشاركة المعدلة لتبادل النتيجة ======== */
+        function getShareMessage() {
+            const duaa = document.getElementById('loverName').textContent.trim(); // استخدام نفس الـ ID لعرض الدعاء
+            const userSign = document.getElementById('traitsDisplay').textContent.trim().replace('برجك: ', '');
+            const url = window.location.href.replace('secret-lover.html', 'index.html'); // توجيه الزوار إلى index
+
+            if (!duaa || duaa === '...' || duaa.includes('خطأ')) {
+                return {
+                    text: `🤲 اكتشف دعاءك المخصص لبرجك الذي سيغير حياتك! جرب الآن: ${url}`,
+                    hashtag: '#Goxmino #دعاء_مخصص'
+                };
+            }
+
+            const message = `🤲 دعائي المخصص لبرجي (${userSign}) هو: "${duaa}". اكتشف دعاءك الآن: ${url}`;
+
+            return {
+                text: message,
+                hashtag: '#دعاء_Goxmino'
+            };
+        }
+
+
+        /* ======== المنطق الرئيسي (تم تحديثه) ======== */
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. إظهار شاشة التحميل (أضفناها في HTML بـ display: flex)
+            const loadingScreen = document.getElementById('loadingScreen');
+            const timerProgress = document.getElementById('timerProgress');
+            
+            // 2. تفعيل شريط التقدم ليبدأ الحركة
+            setTimeout(() => {
+                timerProgress.classList.add('animate');
+            }, 50); // تأخير بسيط لضمان تطبيق التنسيق الأولي
+            
+            // 3. تأخير عرض النتيجة الحقيقية لمدة 7 ثواني (7000 مللي ثانية)
+            setTimeout(() => {
+                loadingScreen.style.display = 'none'; // إخفاء شاشة التحميل
+                showResult(); // عرض النتيجة
+            }, 7000); // 7 ثواني انتظار
+
+            // تحديث أزرار المشاركة لتبادل الرسالة المخصصة
+            document.getElementById('copyBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                // إزالة علامات الاقتباس * أو " عند النسخ
+                navigator.clipboard.writeText(shareData.text.replace(/["*]/g, '').replace(/ اكتشف دعاءك الآن: .*/, '')).then(() => {
+                    alert('تم نسخ رسالة الدعاء إلى الحافظة');
+                });
+            });
+
+            document.getElementById('whatsappBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+            });
+
+            document.getElementById('twitterBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('secret-lover.html', 'index.html');
+                // إزالة الجزء الخاص بالرابط من النص للحصول على أفضل تجربة
+                const tweetText = shareData.text.replace(/ اكتشف دعاءك الآن: .*/, '').replace(/["*]/g, '') + ` ${shareData.hashtag}`;
+                window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(url), '_blank');
+            });
+
+            document.getElementById('facebookBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('secret-lover.html', 'index.html');
+                const quote = shareData.text.replace(/ اكتشف دعاءك الآن: .*/, '').replace(/["*]/g, '');
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(quote)}`, '_blank');
+            });
+
+            document.getElementById('telegramBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('secret-lover.html', 'index.html');
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+            });
+
+            document.getElementById('snapchatBtn').addEventListener('click', () => {
+                alert('خاصية مشاركة النتيجة مباشرة على سناب شات غير متوفرة بشكل سهل عبر المتصفح. سيتم نسخ الرسالة إلى الحافظة للمشاركة اليدوية.');
+                document.getElementById('copyBtn').click();
+            });
+        });
+
+
+        /* توليد النتيجة وكتابة الدعاء المخصص */
+        function showResult() {
+            // قراءة البيانات من الـ LocalStorage
+            // نستخدم فقط اليوم والشهر لتحديد البرج
+            const day = localStorage.getItem('gox_day');
+            const month = localStorage.getItem('gox_month');
+            const year = localStorage.getItem('gox_year');
+            const name = localStorage.getItem('gox_userName'); // للاستخدام في رسالة الترحيب إن لزم
+            // البيانات الأخرى (الجنس والبلد) لم تعد ضرورية لوظيفة الدعاء
+
+
+            const loverEl = document.getElementById('loverName'); // سيحمل نص الدعاء
+            const traitsDisplayEl = document.getElementById('traitsDisplay'); // سيحمل اسم البرج
+            const countryLineEl = document.getElementById('countryLine');
+            const resultBox = document.getElementById('resultBox');
+
+            // التحقق من وجود بيانات أساسية
+            if (!day || !month || !year) {
+                loverEl.textContent = 'خطأ: لا توجد بيانات ⚠️';
+                traitsDisplayEl.textContent = 'يرجى العودة للصفحة الرئيسية وإدخال تاريخ ميلادك أولاً.';
+                countryLineEl.textContent = '';
+                resultBox.style.display = 'block';
+                // إخفاء أزرار المشاركة والاشتراك
+                document.querySelector('.share').style.display = 'none';
+                document.querySelector('.yt-subscribe').style.display = 'none';
+                return;
+            }
+
+            // التحقق من صحة التاريخ
+            if (!isValidDate(day, month, year)) {
+                loverEl.textContent = 'خطأ: بيانات تاريخ غير صالحة ⚠️';
+                traitsDisplayEl.textContent = 'البيانات المحفوظة غير صحيحة. يرجى المحاولة مرة أخرى من الصفحة الرئيسية.';
+                countryLineEl.textContent = '';
+                resultBox.style.display = 'block';
+                // إخفاء أزرار المشاركة والاشتراك
+                document.querySelector('.share').style.display = 'none';
+                document.querySelector('.yt-subscribe').style.display = 'none';
+                return;
+            }
+
+            const intDay = parseInt(day, 10);
+            const intMonth = parseInt(month, 10);
+
+            const userZodiac = getZodiacSign(intDay, intMonth);
+
+            if (!userZodiac) {
+                loverEl.textContent = 'خطأ في تحديد البرج ⚠️';
+                traitsDisplayEl.textContent = 'يرجى التحقق من تاريخ ميلادك في الصفحة الرئيسية.';
+                resultBox.style.display = 'block';
+                document.querySelector('.share').style.display = 'none';
+                document.querySelector('.yt-subscribe').style.display = 'none';
+                return;
+            }
+
+            // 1. تحديد الدعاء المخصص
+            const duaaInfo = getDuaa(userZodiac);
+            const selectedDuaa = duaaInfo.duaa;
+            const zodiacSignWithElement = duaaInfo.sign;
+
+            // 2. تحديث الرسائل
+            loverEl.textContent = '';
+            traitsDisplayEl.textContent = '';
+            countryLineEl.textContent = '';
+
+            // الرسالة التفسيرية (تظهر بخط أصغر)
+            const traitsMessage = `برجك: ${zodiacSignWithElement}`;
+
+            // الرسالة النهائية (تظهر بخط أصغر)
+            const analysisLine = `💖 نتمنى أن يكون هذا الدعاء باب خير لك في يومك!`;
+
+            // إظهار النتيجة باستخدام مؤثر الكتابة
+            // نستخدم 'long-text' للسماح بظهور الدعاء بالكامل دفعة واحدة بعد الانتهاء من الكتابة التدريجية
+            loverEl.classList.remove('typing'); // إزالة فئة typing مؤقتاً لتجنب مشاكل العرض مع النصوص الطويلة
+            typeWriter(loverEl, selectedDuaa, 60, () => {
+                loverEl.classList.add('long-text'); // إضافة فئة long-text لعرض النص بالكامل
+                traitsDisplayEl.textContent = traitsMessage;
+                countryLineEl.textContent = analysisLine;
+                resultBox.style.display = 'block';
+            });
+            
+            // إضافة فئة long-text مباشرة للسماح بعرض النص الطويل بشكل صحيح
+            loverEl.classList.add('long-text');
+
+
+            try {
+                // حفظ آخر نتيجة للعرض الفوري في المستقبل (إذا لزم الأمر)
+                localStorage.setItem('gox_last_result', JSON.stringify({ duaa: selectedDuaa, userZodiac: userZodiac, timestamp: Date.now() }));
+            } catch (e) {/* ignore */}
+        }
+    </script>
+</body>
+</html>

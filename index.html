@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔮 بوابة Goxmino السحرية (الرئيسية) 🔮</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {box-sizing:border-box;margin:0;padding:0;}
+    /* استخدام خط Inter كنص أساسي مع Cairo كاحتياطي للعربية */
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif; 
+      background: radial-gradient(circle at center, #050011 10%, #000 90%);
+      color: #e0e0ff; /* لون نص أفتح قليلاً */
+      overflow-x:hidden;
+      text-align:center;
+      position:relative;
+      min-height:100vh;
+      /* إضافة مساحة علوية لضمان أن المحتوى يبدأ أسفل الهيدر الثابت */
+      padding-top: 70px;
+    }
+
+    /* ✨ خلفية الشعار الغامض */
+    body::before {
+      content:"";
+      background: url("https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png") center/280px no-repeat;
+      opacity:0.04; /* تخفيف الشفافية */
+      position:absolute;
+      top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:100%; height:100%;
+      z-index:-1;
+    }
+
+    /* 🌌 نجوم متحركة */
+    .stars {
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+      animation: moveStars 60s linear infinite;
+      opacity:.3;z-index:-2;
+    }
+    @keyframes moveStars{from{background-position:0 0}to{background-position:10000px 10000px}}
+
+    /* 👁️ العداد الزجاجي */
+    #counterBox {
+      position: fixed;
+      top:15px; left:15px;
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px); 
+      border-radius:14px;
+      padding:10px 18px;
+      box-shadow:0 0 15px #00ffff;
+      font-size:15px;
+      color:#e0d4ff;
+      animation: hueRotate 6s infinite linear;
+      z-index: 9999;
+      font-weight: 700;
+    }
+    @keyframes hueRotate {
+      from {filter:hue-rotate(0deg);}
+      to {filter:hue-rotate(360deg);}
+    }
+
+    #counterBox span {display:block;margin-bottom:3px;}
+    #counterBox strong {color: #00ffff;}
+
+    /* 🔮 الشعار العلوي */
+    #mainHeader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 12px 25px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4); 
+      backdrop-filter: blur(5px);
+      z-index: 9999;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #siteLogo {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: contain;
+      box-shadow: 0 0 18px rgba(255,0,255,0.8); 
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #siteLogo:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(0,255,255,0.9);
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #d8b4fe, #a78bfa, #8b5cf6); 
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+    }
+
+    @media (max-width:480px) {
+      #siteLogo {width: 35px; height: 35px;}
+      .logo-text {font-size: 19px;}
+      #mainHeader {padding: 10px 18px;}
+      #counterBox{font-size:12px;padding:8px 12px;}
+    }
+
+    /* ---------------------------------- */
+    /* 👤 --- قسم إدخال بيانات المستخدم --- 👤 */
+    /* ---------------------------------- */
+    #userInputBox {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+      padding: 22px;
+      border-radius: 14px;
+      width: 95%;
+      max-width: 600px; /* أعرض من البطاقات */
+      margin: 30px auto 40px auto;
+      text-align: center;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(138, 43, 226, 0.3);
+    }
+
+    #userInputBox h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #ff8c00, #ff007f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* حقل الاسم (عرض كامل) */
+    .form-grid .full-width {
+      grid-column: span 2;
+    }
+
+    #userInputBox input, #userInputBox select {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 15px;
+      font-family: 'Cairo', sans-serif;
+    }
+    
+    /* تنسيق خاص لقائمة الدول لجعلها قابلة للقراءة */
+    #userInputBox select option {
+        background: #1a0b2c;
+        color: #fff;
+    }
+
+    /* تنسيق تاريخ الميلاد في صف واحد */
+    .dob-row {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    #userInputBox input::placeholder {
+      color: #aaa;
+    }
+
+    #saveDataBtn {
+      grid-column: span 2;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #ff8c00, #ff007f);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #saveDataBtn:hover {
+      transform: scale(1.03);
+    }
+    #saveStatusMsg {
+        display: none;
+        grid-column: span 2;
+        color: #00ffff;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+    /* ✨ عنوان متوهّج (تم تطبيقه من 1.html) */
+    h1 {
+      font-size:36px;
+      font-weight: 800;
+      margin-top:50px; 
+      margin-bottom:50px;
+      background:linear-gradient(90deg,#ff00ff,#00ffff,#ff00ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation: glowTitle 4s ease-in-out infinite alternate;
+    }
+    @keyframes glowTitle {
+      from {text-shadow:0 0 10px #ff00ff;} 
+      to {text-shadow:0 0 25px #00ffff;} 
+    }
+
+    /* 📌 تصميم الإعلانات (Header Ad and Grid Ad) */
+    .ad-placeholder {
+        margin: 20px auto;
+        padding: 15px;
+        max-width: 900px;
+        border-radius: 12px;
+        text-align: center;
+        /* خلفية إعلانية داكنة مميزة */
+        background: rgba(255, 140, 0, 0.08); 
+        border: 2px dashed #ff8c00; 
+        color: #ff8c00;
+        font-weight: 700;
+        font-size: 14px;
+        box-shadow: 0 0 15px rgba(255, 140, 0, 0.2);
+    }
+    
+    /* 🔮 شبكة النتائج */
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); 
+      gap:20px;
+      max-width:1000px;
+      margin:auto;
+      padding:0 20px;
+    }
+
+    /* 💎 نتائج Goxmino - تصميم البطاقة الماسية (diamond-facet تم تغييرها إلى magic-card) */
+    .magic-card {
+      position: relative;
+      border-radius: 16px; 
+      background: linear-gradient(145deg, #181029 0%, #0c0813 100%); 
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      height: 140px;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(138, 43, 226, 0.2); 
+      overflow: hidden;
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      cursor: pointer; /* تغيير شكل المؤشر للإشارة إلى أنه قابل للنقر */
+    }
+    /* إلغاء الشكل المضلع لـ diamond-facet */
+    .magic-card, .magic-card:hover {
+        clip-path: none !important; 
+        transform: none; /* إلغاء دوران البطاقة */
+    }
+
+    /* 💠 لمعان متدرج متحرك (Shine) */
+    .magic-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 100%
+      );
+      transition: transform 0.5s ease;
+      transform: translateX(-100%);
+      pointer-events: none;
+      animation: none; /* إلغاء анимация crystalShine */
+    }
+
+    /* 💎 تأثير التوهج عند المرور (تمت زيادة الحدة) */
+    .magic-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(0, 255, 255, 1), 0 0 50px rgba(255, 0, 255, 0.9); 
+      border-color: #00ffff;
+    }
+
+    .magic-card:hover::before {
+      transform: translateX(100%); 
+    }
+
+    .magic-card .icon-placeholder {
+      font-size: 36px;
+      margin-bottom: 8px;
+      /* تدرج لوني أقوى للأيقونة */
+      background: linear-gradient(45deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+      /* لضمان تطبيق التنسيق على الأيقونات الجديدة */
+      color: transparent; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+    }
+
+    .magic-card .item-text {
+        font-weight: 700;
+        font-size: 16px;
+        color: #e0e0ff;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    /* الشريط المتحرك */
+    #welcomeWrapper {
+      overflow:hidden;
+      white-space:nowrap;
+      margin-bottom:25px;
+      margin-top: 10px;
+    }
+    #welcomeMessage {
+      display:inline-block;
+      font-size:20px;
+      font-weight:700;
+      color:#a78bfa; 
+      animation: moveText 15s linear infinite;
+    }
+    @keyframes moveText {0% {transform:translateX(100%);}100% {transform:translateX(-100%);}}
+
+    /* 💌 زر تواصل عائم */
+    #floatingMailBtn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      /* تدرج أرجواني/فيروزي أقوى */
+      background: linear-gradient(135deg, #ff00ff, #00ffff); 
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(0,255,255,0.6); 
+      transition: transform 0.3s, box-shadow 0.3s;
+      z-index: 9999;
+    }
+    #floatingMailBtn:hover {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 0 40px #ff00ff; 
+    }
+
+    /* 📢 تنسيقات أزرار المشاركة */
+    .share-buttons-container {
+      margin: 50px auto 30px auto;
+      padding: 25px 20px;
+      max-width: 900px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .share-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .share-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    }
+    /* ألوان شبكات التواصل الاجتماعي */
+    .whatsapp { background: #25D366; }
+    .facebook { background: #1877F2; }
+    .twitter { background: #1DA1F2; }
+    .telegram { background: #0088CC; }
+    .snapchat { background: #FFFC00; color: #000; }
+    .instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+
+    @media (max-width:600px){
+      h1{font-size:28px;margin-top:30px;margin-bottom:30px;}
+      .grid{gap:15px; grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}
+      .magic-card{height:120px;padding:15px;}
+      .magic-card .icon-placeholder{font-size:30px;}
+      .magic-card .item-text{font-size:14px;}
+      #floatingMailBtn {width:50px;height:50px;font-size:22px;bottom:18px;right:18px;}
+      .share-buttons-container {margin-top: 30px; margin-bottom: 20px; padding: 15px 10px;}
+      /* تعديل إعلان الهيدر في الجوال */
+      .ad-placeholder {
+        padding: 8px;
+      }
+      /* تعديل نموذج الإدخال في الجوال */
+      .form-grid {
+        grid-template-columns: 1fr; /* عمود واحد في الجوال */
+      }
+      .form-grid .full-width, .dob-row {
+         grid-column: span 1; /* إعادة الضبط لعمود واحد */
+      }
+    }
+
+    /* 🚨 تنسيقات الإعلان البيني (Interstitial Ad) */
+    #interstitialAdModal {
+        /* إخفاء افتراضيًا */
+        display: none; 
+        /* تغطية الشاشة بالكامل */
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.95);
+        z-index: 10000;
+        /* تأثير التلاشي */
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        /* توسيط المحتوى */
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    #interstitialAdModal.show {
+        display: flex;
+        opacity: 1;
+    }
+
+    .interstitial-ad-content {
+        /* استخدام نفس تصميم الـ ad-placeholder ولكن بدون تأثير ثابت */
+        background: rgba(255, 140, 0, 0.15); 
+        border: 3px solid #ff8c00; 
+        color: #fff;
+        max-width: 90%;
+        width: 400px;
+        /* ارتفاع مرن بدلاً من 80vh ليتناسب مع المحتوى */
+        min-height: 300px; 
+        box-shadow: 0 0 30px rgba(255, 140, 0, 0.5);
+        padding: 20px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #adTimer {
+        background-color: rgba(0, 255, 255, 0.1);
+        color: #00ffff;
+        padding: 8px 15px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    
+    /* 🚨 زر الانتقال النهائي 🚨 */
+    #finalRedirectLink {
+        display: none; /* مخفي افتراضيًا */
+        background: linear-gradient(90deg, #ff8c00, #ff007f); /* نفس لون زر الحظ */
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 700;
+        transition: transform 0.2s;
+    }
+    #finalRedirectLink:hover {
+        transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<div id="interstitialAdModal">
+    <div class="interstitial-ad-content">
+        <div id="adTimer">الرجاء الانتظار: 5 ثوانٍ</div>
+        <div class="text-xl font-bold text-center text-white">إعلان ترويجي</div>
+        
+        <div id="fullscreenAdPlaceholder" style="width:100%; height: 250px; background:#222; display:flex; align-items:center; justify-content:center; border-radius:10px;">
+            <div class="text-sm text-gray-400">هنا يوضع كود الإعلان البيني الحقيقي (بملء الشاشة/Native)</div>
+        </div>
+
+        <a id="finalRedirectLink" href="#" target="_blank" rel="noopener noreferrer">
+            اذهب إلى نتيجتك الآن &raquo;
+        </a>
+    </div>
+</div>
+<header id="mainHeader">
+  <div class="logo-area">
+  <div style="display:flex;align-items:center;text-decoration:none;cursor:default;">
+  <img src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="Goxmino Logo" id="siteLogo">
+  <span class="logo-text">Goxmino</span>
+</div>
+
+  </div>
+</header>
+
+<div id="counterBox">
+  <span>👁️ الزوار: <strong id="visitorCount">250,000</strong></span>
+  <span>🧙 النتائج: <strong id="resultCount">3,203,207</strong></span>
+</div>
+
+<div id="welcomeWrapper">
+  <div id="welcomeMessage">مرحبًا بك في بوابة الغموض — حيث تتحقق الأسرار وتكتشف الأقدار ✨</div>
+</div>
+
+<div id="userInputBox">
+    <h2>🔮 الخطوة الأولى: أدخل بياناتك السحرية</h2>
+    <div class="form-grid">
+        <input type="text" id="userName" placeholder="👤 الاسم الأول" class="full-width" autocomplete="name">
+        
+        <select id="gender">
+            <option value="">ጾ اختر الجنس</option>
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+        </select>
+
+        <select id="country">
+            <option value="">🌍 اختر الدولة</option>
+            <option value="sa">السعودية</option>
+            <option value="eg">مصر</option>
+            <option value="ae">الإمارات</option>
+            <option value="kw">الكويت</option>
+            <option value="qa">قطر</option>
+            <option value="bh">البحرين</option>
+            <option value="om">عُمان</option>
+            <option value="jo">الأردن</option>
+            <option value="lb">لبنان</option>
+            <option value="sy">سوريا</option>
+            <option value="iq">العراق</option>
+            <option value="ps">فلسطين</option>
+            <option value="ye">اليمن</option>
+            <option value="sd">السودان</option>
+            <option value="ly">ليبيا</option>
+            <option value="dz">الجزائر</option>
+            <option value="ma">المغرب</option>
+            <option value="tn">تونس</option>
+            <option value="mr">موريتانيا</option>
+            <option value="dj">جيبوتي</option>
+            <option value="so">الصومال</option>
+            <option value="km">جزر القمر</option>
+        </select>
+
+        <div class="dob-row">
+            <input type="number" id="day" placeholder="اليوم" min="1" max="31" autocomplete="bday-day">
+            <input type="number" id="month" placeholder="الشهر" min="1" max="12" autocomplete="bday-month">
+            <input type="number" id="year" placeholder="السنة" min="1900" max="2100" autocomplete="bday-year">
+        </div>
+
+        <button id="saveDataBtn">🔒 حفظ البيانات والبدء</button>
+        <span id="saveStatusMsg"></span>
+    </div>
+</div>
+
+
+<h1>اكتشف نتائجك السحرية الآن 🔮</h1>
+
+<div class="ad-placeholder" style="height: 60px; display: flex; align-items: center; justify-content: center; padding: 10px;">
+    هنا يوضع كود إعلان شريط (Header Ad).
+</div>
+<div class="grid" id="magicGrid">
+  <div class="magic-card magic-link" data-href="future-friend.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-user-group"></i></span> <span class="item-text">صديقك المستقبلى </span>
+  </div>
+  <div class="magic-card magic-link" data-href="future-child.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-baby"></i></span> <span class="item-text">طفلك المستقبلي</span>
+  </div>
+  <div class="magic-card magic-link" data-href="favorite-song.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-music"></i></span> 
+    <span class="item-text">أغنيتك المفضلة </span>
+  </div>
+  <div class="magic-card magic-link" data-href="special-date.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-calendar-alt"></i></span> 
+    <span class="item-text">تاريخك المميز</span>
+  </div>
+  <div class="magic-card magic-link" data-href="secret-lover.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-mask"></i></span> <span class="item-text">من يحبك سرا</span>
+  </div>
+  <div class="magic-card magic-link" data-href="zodiac-traits.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-moon"></i></span> 
+    <span class="item-text">صفات برجك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="horoscope-puzzle.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-question-circle"></i></span> <span class="item-text">لغز برجك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="daily-tips.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-lightbulb"></i></span> 
+    <span class="item-text">نصائح يومية </span>
+  </div>
+  <div class="magic-card magic-link" data-href="cosmic-version.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-globe-europe"></i></span> <span class="item-text">نسختك الكونية</span>
+  </div>
+  <div class="magic-card magic-link" data-href="energy-color.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-palette"></i></span> 
+    <span class="item-text">لون طاقتك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="bewitched-test.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-shield-halved"></i></span> <span class="item-text">هل أنت مسحور </span>
+  </div>
+  <div class="magic-card magic-link" data-href="lover-picture.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-portrait"></i></span> 
+    <span class="item-text">صورة حبيبك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="coming-surprise.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-gift"></i></span> 
+    <span class="item-text">مفاجأة قادمة لك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="life-changing-prayer.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-hands-praying"></i></span> <span class="item-text">دعاء سيغير حياتك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="universe-message.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-wand-magic-sparkles"></i></span> <span class="item-text">رسالة من الكون </span>
+  </div>
+
+  <div class="ad-placeholder grid-ad" style="grid-column: span 2; max-width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; margin: 0;">
+    هنا يوضع كود إعلان مستطيل كبير (Native Ad) بين النتائج.
+  </div>
+
+  <div class="magic-card magic-link" data-href="lucky-word.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-scroll"></i></span> <span class="item-text">كلمة حظك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="comfort-place.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-spa"></i></span> 
+    <span class="item-text">مكان راحتك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="magic-portal.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-map-location-dot"></i></span> <span class="item-text">بوابتك السحرية</span>
+  </div>
+  <div class="magic-card magic-link" data-href="lucky-symbol.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-key"></i></span> <span class="item-text">رمز حظك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="strong-point.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-fire-flame-curved"></i></span> 
+    <span class="item-text">نقطة قوتك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="favorite-desire.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-stars"></i></span> <span class="item-text">رغبتك المفضلة </span>
+  </div>
+  <div class="magic-card magic-link" data-href="wealth-secret.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-gem"></i></i></span> 
+    <span class="item-text">سر ثروتك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="lucky-number.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-hand-sparkles"></i></span> <span class="item-text">رقم حظك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="lover-name.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-heart-circle-bolt"></i></span> <span class="item-text">اسم حبيبك </span>
+  </div>
+  <div class="magic-card magic-link" data-href="life-changing-event.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-explosion"></i></span> <span class="item-text">حدث يغير حياتك</span>
+  </div>
+  <div class="magic-card magic-link" data-href="is-he-cheating-on-me.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-user-xmark"></i></span> <span class="item-text">هل هو خائن </span>
+  </div>
+  <div class="magic-card magic-link" data-href="enemy-name.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-user-ninja"></i></span> <span class="item-text">اسم العدو</span>
+  </div>
+  <div class="magic-card magic-link" data-href="zodiac-compatibility.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-handshake-angle"></i></span> <span class="item-text">التوافق بين الأبراج</span>
+  </div>
+  <div class="magic-card magic-link" data-href="lucky-day.html" data-target="_blank">
+    <span class="icon-placeholder"><i class="fas fa-sun-plant-wilt"></i></span> <span class="item-text">يوم حظك؟</span>
+  </div>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=goxmino@gmail.com&su=رسالة%20من%20موقع%20Goxmino&body=مرحبًا%20Goxmino%2C%20أرغب%20في%20..." 
+     target="_blank" class="magic-card">
+    <span class="icon-placeholder"><i class="fas fa-envelope-open-text"></i></span>
+    <span class="item-text">تواصل مع Goxmino</span>
+  </a>
+</div>
+
+<div class="share-buttons-container">
+  <div style="font-size: 18px; margin-bottom: 15px; font-weight: 700; color: #00ffff;">شارك بوابة الغموض مع أصدقائك:</div>
+  <div class="share-buttons">
+    <button id="whatsappShareBtn" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+    <button id="facebookShareBtn" class="share-btn facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+    <button id="twitterShareBtn" class="share-btn twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+    <button id="telegramShareBtn" class="share-btn telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+    <button id="instagramShareBtn" class="share-btn instagram"><i class="fab fa-instagram"></i> إنستجرام</button>
+    <button id="snapchatShareBtn" class="share-btn snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
+  </div>
+</div>
+
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=goxmino@gmail.com&su=رسالة%20من%20موقع%20Goxmino&body=مرحبًا%20Goxmino%2C%20أرغب%20في%20..."
+   target="_blank" id="floatingMailBtn" title="تواصل مع Goxmino">
+   <i class="fas fa-envelope"></i>
+</a>
+
+<footer style="margin-top:50px;font-size:14px;color:#bbb;background:rgba(255,255,255,0.05);padding:15px;border-radius:0;max-width:none;text-align:center;line-height:1.6;border-top:1px solid rgba(138, 43, 226, 0.3);">
+  © 2024 Goxmino. جميع الحقوق محفوظة. اكتشف عالم الغموض والسحر بنفسك ✨
+</footer>
+
+<script>
+const shareText = "اكتشف نتائجك السحرية الآن! ✨";
+const shareUrl = "https.goxmino.com"; // رابط موقعك الفعلي
+let visitorCount = 263521;
+let resultCount = 3803917;
+
+function updateCounts(){
+  visitorCount += Math.floor(Math.random()*3);
+  resultCount += Math.floor(Math.random()*5);
+  document.getElementById("visitorCount").textContent = visitorCount.toLocaleString();
+  document.getElementById("resultCount").textContent = resultCount.toLocaleString();
+}
+updateCounts();
+setInterval(updateCounts,3000);
+
+// 🚨 منطق الإعلان البيني (Interstitial Ad Logic)
+const INTERSTITIAL_DURATION = 5; 
+const AD_FREQUENCY = 3; // إظهار الإعلان مرة كل 3 نقرات
+let redirectTimer;
+let currentTargetLink = '';
+
+// 👤 --- منطق حفظ بيانات المستخدم --- 👤
+const userDataKeys = ['userName', 'gender', 'day', 'month', 'year', 'country'];
+
+// دالة التحقق من صحة تاريخ الميلاد
+function isValidDate(day, month, year) {
+    day = parseInt(day, 10); month = parseInt(month, 10); year = parseInt(year, 10);
+    if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) return false;
+    if (month < 1 || month > 12) return false;
+    const now = new Date();
+    const thisYear = now.getFullYear();
+    // التحقق من أن السنة ليست في المستقبل وأنها معقولة
+    if (year < 1900 || year > thisYear) return false;
+    const mdays = new Date(year, month, 0).getDate();
+    if (day < 1 || day > mdays) return false;
+    // التحقق من أن التاريخ ليس في المستقبل
+    const entered = new Date(year, month - 1, day);
+    if (entered > now) return false;
+    return true;
+}
+
+// دالة حفظ البيانات المُعدلة لإرسال البيانات إلى Google Sheet وإخفاء الرسالة
+function saveUserData() {
+    const userName = document.getElementById('userName').value.trim();
+    const gender = document.getElementById('gender').value;
+    const day = document.getElementById('day').value.trim();
+    const month = document.getElementById('month').value.trim();
+    const year = document.getElementById('year').value.trim();
+    const country = document.getElementById('country').value;
+    const statusMsg = document.getElementById('saveStatusMsg');
+    
+    // **🛑 تم تحديث الرابط الجديد لـ Google Apps Script 🛑**
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbxwlI14zk2KSCU21MwdazpnG5VE-8EzDyp8eKI-gexhsR5-cO_w14YfZQzRdZouf6IY7Q/exec";
+
+    // 1. التحقق من صحة البيانات
+    if (!userName || !gender || !country) {
+        showMessageBox("الرجاء ملء جميع الحقول: الاسم، الجنس، والدولة.");
+        return;
+    }
+    if (!isValidDate(day, month, year)) {
+        showMessageBox("تاريخ الميلاد غير صحيح. يرجى التحقق من اليوم والشهر والسنة.");
+        return;
+    }
+    
+    // تجهيز البيانات لإرسالها كـ FormData 
+    const formData = new FormData();
+    formData.append('name', userName);
+    formData.append('gender', gender);
+    formData.append('day', day);
+    formData.append('month', month);
+    formData.append('year', year);
+    formData.append('country', country);
+    
+    // **الجزء الخاص بالإرسال (يعمل في الخلفية)**
+    fetch(webAppUrl, {
+        method: 'POST',
+        body: formData 
+    })
+    .then(response => {
+        console.log("Data sent to Google Sheet successfully.");
+    })
+    .catch(error => {
+        console.error('Error sending data to Google Sheet:', error);
+    });
+
+    // 2. حفظ البيانات في localStorage (للتخصيص المحلي واحتياطيًا)
+    localStorage.setItem('gox_userName', userName);
+    localStorage.setItem('gox_gender', gender);
+    localStorage.setItem('gox_day', day);
+    localStorage.setItem('gox_month', month);
+    localStorage.setItem('gox_year', year);
+    localStorage.setItem('gox_country', country);
+    
+    // 3. إخفاء رسالة النجاح (بدلاً من إظهارها)
+    // لا شيء هنا! يتم تجاهل رسالة النجاح، ويتم ببساطة تمكين المستخدم من النقر.
+    
+    // إذا كان هناك أي رسالة سابقة، يتم إخفاؤها (للتأكد)
+    statusMsg.style.display = 'none';
+}
+
+// دالة تحميل البيانات عند فتح الصفحة
+function loadUserData() {
+    userDataKeys.forEach(key => {
+        const value = localStorage.getItem('gox_' + key);
+        if (value) {
+            const el = document.getElementById(key);
+            if (el) el.value = value;
+        }
+    });
+}
+
+// دالة التحقق مما إذا كانت البيانات موجودة
+function isUserDataSaved() {
+    return localStorage.getItem('gox_userName') &&
+           localStorage.getItem('gox_gender') &&
+           localStorage.getItem('gox_day') &&
+           localStorage.getItem('gox_month') &&
+           localStorage.getItem('gox_year') &&
+           localStorage.getItem('gox_country');
+}
+// 👤 --- نهاية منطق بيانات المستخدم --- 👤
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. تحميل بيانات المستخدم المخزنة (إن وجدت)
+    loadUserData();
+
+    // 2. ربط زر حفظ البيانات
+    document.getElementById('saveDataBtn').addEventListener('click', saveUserData);
+
+    // 3. ربط بطاقات النتائج السحرية
+    const magicLinks = document.querySelectorAll('.magic-link');
+    magicLinks.forEach(linkDiv => {
+        linkDiv.addEventListener('click', (e) => {
+            // منع سلوك الرابط الافتراضي
+            e.preventDefault(); 
+            e.stopPropagation();
+
+            // 🚨 --- التحقق من إدخال البيانات أولاً --- 🚨
+            if (!isUserDataSaved()) {
+                showMessageBox("🔮 يرجى إدخال بياناتك وحفظها أولاً لبدء الاكتشاف!");
+                // تمرير المستخدم إلى أعلى لرؤية النموذج
+                document.getElementById('userInputBox').scrollIntoView({ behavior: 'smooth' });
+                return; // إيقاف التنفيذ
+            }
+            // 🚨 --- نهاية التحقق --- 🚨
+
+
+            // حفظ الهدف
+            currentTargetLink = linkDiv.getAttribute('data-href');
+            const currentTargetWindow = linkDiv.getAttribute('data-target') || '_blank';
+            
+            if (!currentTargetLink || currentTargetLink.includes('goxmino@gmail.com')) {
+                return;
+            }
+
+            // 🚨 --- منطق تحديد السقف (Frequency Capping) --- 🚨
+            let clickCount = parseInt(sessionStorage.getItem('goxminoClickCount') || '0');
+            clickCount++;
+            sessionStorage.setItem('goxminoClickCount', clickCount.toString());
+
+            // (clickCount % AD_FREQUENCY === 1) يعني (1, 4, 7, 10...)
+            if (clickCount % AD_FREQUENCY === 1) {
+                // إظهار الإعلان البيني
+                showInterstitialAd();
+            } else {
+                // الانتقال المباشر (النقرات 2, 3, 5, 6...)
+                // تمرير البيانات في الرابط
+                window.open(buildUrlWithParams(currentTargetLink), currentTargetWindow);
+            }
+            // 🚨 --- نهاية منطق تحديد السقف --- 🚨
+        });
+    });
+
+    // 🚨 ربط زر الانتقال النهائي
+    const finalLink = document.getElementById('finalRedirectLink');
+    finalLink.addEventListener('click', (e) => {
+        hideInterstitialAd();
+    });
+
+
+    // إضافة معالجات الأحداث لأزرار المشاركة (بقية الكود)
+    document.getElementById('whatsappShareBtn').addEventListener('click', () => {
+        const text = "🔮 بوابة Goxmino السحرية - اكتشف أسرارك! جرب الآن: " + shareUrl;
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    document.getElementById('facebookShareBtn').addEventListener('click', () => {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent("بوابة Goxmino السحرية - اكتشف أسرارك!")}`, '_blank');
+    });
+
+    document.getElementById('twitterShareBtn').addEventListener('click', () => {
+        const text = "بوابة Goxmino السحرية - اكتشف أسرارك! #Goxmino #أسرار_سحرية";
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`, '_blank');
+    });
+
+    document.getElementById('telegramShareBtn').addEventListener('click', () => {
+        const text = "🔮 بوابة Goxmino السحرية - اكتشف أسرارك! جرب الآن:";
+        window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`, '_blank');
+    });
+
+    document.getElementById('snapchatShareBtn').addEventListener('click', () => {
+        const text = shareUrl;
+        try {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showMessageBox("تم نسخ الرابط إلى الحافظة. الصقه في سناب شات!");
+        } catch (err) {
+            showMessageBox("فشل النسخ. يرجى نسخ الرابط يدوياً.");
+        }
+    });
+
+    document.getElementById('instagramShareBtn').addEventListener('click', () => {
+        const text = shareUrl;
+        try {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showMessageBox("تم نسخ الرابط إلى الحافظة. الصقه في إنستجرام!");
+        } catch (err) {
+            showMessageBox("فشل النسخ. يرجى نسخ الرابط يدوياً.");
+        }
+    });
+});
+
+// دالة بناء الرابط مع بيانات المستخدم
+function buildUrlWithParams(baseUrl) {
+    if (!isUserDataSaved()) return baseUrl; // احتياطي
+
+    const params = new URLSearchParams();
+    params.append('name', localStorage.getItem('gox_userName'));
+    params.append('gender', localStorage.getItem('gox_gender'));
+    params.append('day', localStorage.getItem('gox_day'));
+    params.append('month', localStorage.getItem('gox_month'));
+    params.append('year', localStorage.getItem('gox_year'));
+    params.append('country', localStorage.getItem('gox_country'));
+
+    return `${baseUrl}?${params.toString()}`;
+}
+
+function showMessageBox(message) {
+    let msgBox = document.getElementById('customMessageBox');
+    if (!msgBox) {
+        msgBox = document.createElement('div');
+        msgBox.id = 'customMessageBox';
+        msgBox.style.cssText = `
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #8a2be2, #00ffff);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+            z-index: 10000;
+            font-weight: 700;
+        `;
+        document.body.appendChild(msgBox);
+    }
+    
+    msgBox.textContent = message;
+    msgBox.style.opacity = 1;
+    msgBox.style.transform = 'translate(-50%, 0)';
+
+    setTimeout(() => {
+        msgBox.style.opacity = 0;
+        msgBox.style.transform = 'translate(-50%, 20px)';
+    }, 3000);
+}
+
+function showInterstitialAd() {
+    const modal = document.getElementById('interstitialAdModal');
+    const timerDisplay = document.getElementById('adTimer');
+    const adPlaceholder = document.getElementById('fullscreenAdPlaceholder');
+    const finalLink = document.getElementById('finalRedirectLink');
+    
+    // إعادة تعيين الحالة
+    timerDisplay.style.display = 'block';
+    adPlaceholder.style.display = 'flex'; // إظهار مربع الإعلان الرمادي
+    finalLink.style.display = 'none'; // إخفاء زر الانتقال
+
+    // إظهار النافذة
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden'; // لمنع التمرير أثناء الإعلان
+
+    let timeLeft = INTERSTITIAL_DURATION;
+    timerDisplay.textContent = `الرجاء الانتظار: ${timeLeft} ثوانٍ`;
+
+    // بدء العد التنازلي
+    redirectTimer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = `الرجاء الانتظار: ${timeLeft} ثوانٍ`;
+
+        if (timeLeft <= 0) {
+            clearInterval(redirectTimer);
+            // 🚨 الإصلاح: إظهار الزر بدلاً من الانتقال التلقائي
+            timerDisplay.style.display = 'none';
+            adPlaceholder.style.display = 'none'; // إخفاء مربع الإعلان
+            
+            // 🚨 تعيين الرابط الصحيح (مع البيانات) للزر
+            finalLink.href = buildUrlWithParams(currentTargetLink);
+            finalLink.style.display = 'block'; // إظهار زر الانتقال
+        }
+    }, 1000);
+}
+
+function hideInterstitialAd() {
+    const modal = document.getElementById('interstitialAdModal');
+    modal.classList.remove('show');
+    document.body.style.overflow = 'auto'; // السماح بالتمرير مرة أخرى
+
+    // مسح العداد (احتياطي)
+    if (redirectTimer) {
+        clearInterval(redirectTimer);
+    }
+    
+    // إعادة تعيين الرابط
+    currentTargetLink = '';
+}
+
+</script>
+
+</body>
+</html>

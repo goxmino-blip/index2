@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>✨ تاريخك المميز - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية الغموض والتشويق (بنفسجي عميق/أسود) */
+            background: radial-gradient(circle at center, #180510 10%, #000 90%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* 🌌 نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3;
+            z-index: -2;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: -280px -280px; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 15px;
+            z-index: 2;
+            position: relative;
+            padding: 40px 12px;
+        }
+
+        h1, h2 {
+            font-size: 24px; /* حجم أكبر للعنوان الرئيسي */
+            margin-bottom: 10px;
+            /* ألوان الغموض والتشويق (أزرق سماوي + ذهبي) */
+            background: linear-gradient(90deg, #00ffff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        #resultBox {
+            display: none; /* سيتم إظهاره عبر الجافاسكريبت */
+            margin-top: 18px;
+            background: linear-gradient(145deg, #10081a, #05030d);
+            padding: 25px; /* تم زيادة الحشو قليلاً */
+            border-radius: 14px;
+            max-width: 480px;
+            width: 95%; 
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+
+        /* ------------------------------------------------ */
+        /* ✨ أيقونة التاريخ زخرفية متوهجة في الخلفية */
+        /* ------------------------------------------------ */
+        #resultBox::before {
+            content: "🗓️"; 
+            /* أيقونة التاريخ */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            color: rgba(0, 255, 255, 0.1);
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.4); 
+            z-index: 1;
+        }
+
+        /* ------------------------------------------------ */
+        /* 🌟 التاريخ المميز (العرض الأساسي) */
+        /* ------------------------------------------------ */
+        #distinguishedDate {
+            /* التاريخ */
+            font-size: 36px; 
+            font-weight: 700;
+            color: #ff4500; /* لون برتقالي ناري */
+            text-shadow: 0 0 15px #ff4500, 0 0 30px #ffa500; 
+            display: block;
+            min-height: 40px; 
+            margin-bottom: 10px;
+            line-height: 1.4;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* رسالة التوجيه/الكلمات الجذابة */
+        #phraseDisplay {
+            margin-top: 5px;
+            color: #a0ffff; /* لون سماوي فاتح */
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: normal;
+            min-height: 30px; 
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ------------------------------------------------ */
+        /* 📢 تنسيق رسالة التحليل */
+        /* ------------------------------------------------ */
+        #metaLine {
+            margin-top: 15px;
+            color: #bdb76b; /* لون ذهبي باهت */
+            font-weight: 600;
+            position: relative;
+            z-index: 5;
+            font-size: 14px;
+        }
+
+        /* أزرار المشاركة والاشتراك والعودة (كما هي) */
+        .share {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 8px; 
+            margin-top: 25px; 
+        }
+
+        .share button {
+            border: none;
+            border-radius: 25px;
+            padding: 10px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            position: relative;
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .share button:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+            border: 1px solid white;
+        }
+
+        .whatsapp {
+            background: #25D366;
+            box-shadow: 0 0 12px rgba(37, 211, 102, 0.6);
+        }
+
+        .twitter {
+            background: #1DA1F2;
+            box-shadow: 0 0 12px rgba(29, 161, 242, 0.6);
+        }
+
+        .copy {
+            background: #555;
+            box-shadow: 0 0 12px rgba(85, 85, 85, 0.6);
+        }
+
+        .facebook {
+            background: #1877F2;
+            box-shadow: 0 0 12px rgba(24, 119, 242, 0.6);
+        }
+
+        .telegram {
+            background: #0088CC;
+            box-shadow: 0 0 12px rgba(0, 136, 204, 0.6);
+        }
+
+        .snapchat {
+            background: linear-gradient(45deg, #FFFC00, #F0C400);
+            color: #000;
+            box-shadow: 0 0 12px rgba(255, 252, 0, 0.8);
+        }
+
+        /* زر الاشتراك في يوتيوب وزر العودة */
+        .yt-subscribe, .return-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center; 
+            gap: 8px;
+            background: linear-gradient(90deg, #ffb700, #00ffff);
+            color: #000; 
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 25px;
+            margin-top: 18px;
+            text-decoration: none;
+            position: relative;
+            z-index: 5;
+            min-width: 220px; 
+        }
+        
+        .return-btn {
+             background: linear-gradient(90deg, #ff7f00, #ff007f); 
+             color: #fff;
+        }
+
+        .yt-subscribe i {
+            font-size: 18px;
+        }
+
+        /* typing effect */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .typing {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: none;
+            padding-right: 0;
+        }
+        .typing.long-text {
+            white-space: normal;
+            overflow: visible;
+        }
+        
+        /* ------------------------------------------------ */
+        /* ⏳ تنسيق رسالة الانتظار/المؤقت */
+        /* ------------------------------------------------ */
+        #waitingMessage {
+            margin-top: 20px;
+            background: linear-gradient(145deg, #0d0417, #03010a);
+            padding: 30px; 
+            border-radius: 14px;
+            max-width: 480px;
+            width: 95%; 
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.05);
+            position: relative;
+            text-align: center;
+        }
+
+        #waitingMessage .timer-phrase {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffcc99; /* لون برتقالي فاتح/ذهبي */
+            display: block;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        #waitingMessage .countdown {
+            font-size: 50px;
+            font-weight: 700;
+            color: #ff6600; /* لون برتقالي ناري */
+            text-shadow: 0 0 10px #ff6600, 0 0 20px #ff9933;
+            display: inline-block;
+            width: 70px; /* لتثبيت العرض */
+        }
+        
+        @media(max-width: 480px) {
+            #distinguishedDate {
+                font-size: 30px; 
+            }
+            
+            #phraseDisplay {
+                font-size: 16px;
+            }
+
+            #resultBox::before {
+                font-size: 100px;
+            }
+
+            .share button {
+                padding: 8px 14px;
+                font-size: 14px;
+                flex-basis: 120px; 
+            }
+            
+            #waitingMessage .timer-phrase {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <div class="container">
+        
+        <div id="waitingMessage" aria-live="polite">
+            <div id="timerPhrase" class="timer-phrase typing long-text">النجوم تتهيأ... كشف تاريخك المميز يستغرق 7 ثوانٍ من التأمل.</div>
+            <div class="countdown" id="countdownTimer">7</div>
+        </div>
+
+        
+        <div id="resultBox" aria-live="polite">
+            
+            
+            <h2>🗓️ تاريخك المميز القادم هو:</h2>
+            <div id="dateWrapper">
+                <div id="distinguishedDate" class="typing">...</div>
+                <div id="phraseDisplay">...</div>
+            </div>
+            <div id="metaLine"></div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+                <button id="snapchatBtn" class="snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ</button>
+            </div>
+
+            <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+            </a>
+            <div style="height:8px"></div>
+            <a href="index.html" class="return-btn">🔮 العودة إلى البوابة السحرية</a>
+        </div>
+    </div>
+    
+    <script>
+        /* ======== الكلمات الجذابة لتفسير التاريخ ======== */
+        const distinguishedDatesPhrases = [
+            "بداية مرحلة جديدة مليئة بالفرص الذهبية.",
+            "يوم لقاء الروح، حيث تتناغم الأمنيات مع الواقع.",
+            "نقطة تحول في مسيرتك، احتفل بإنجازاتك القادمة.",
+            "تاريخ ميلاد جديد لأحلامك، كن مستعدًا للازدهار.",
+            "وعد النجوم لك: سيأتي الفرح مضاعفاً في هذا اليوم.",
+            "تحرر من الماضي واستقبل المستقبل بعين المتفائل.",
+            "يومك المنتظر حيث تتجسد الأمنيات الكبرى.",
+            "تاريخ يختاره القدر لتبدأ فيه قصتك الأجمل.",
+            "يوم الإشراق الأكبر، سيضيء مساراً لم تتوقعه.",
+            "موعد مع السعادة الدائمة والقرارات المصيرية.",
+            "انعكاس مثالي لطاقتك، استثمر هذا اليوم بحكمة.",
+            "تاريخ محفور في الذاكرة: مفتاحك لفتح أبواب النجاح."
+        ];
+
+        /* ======== التحقق من صحة التاريخ ======== */
+        function isValidDate(day, month, year) {
+            day = parseInt(day, 10); month = parseInt(month, 10); year = parseInt(year, 10);
+            if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) return false;
+            if (month < 1 || month > 12) return false;
+            const now = new Date();
+            const thisYear = now.getFullYear();
+            // السماح بجميع السنوات السابقة للتحليل
+            if (year < 1900 || year > thisYear) return false; 
+            const mdays = new Date(year, month, 0).getDate();
+            if (day < 1 || day > mdays) return false;
+            const entered = new Date(year, month - 1, day);
+            if (entered > now) return false;
+            return true;
+        }
+
+        /* ======== مؤثر الكتابة التدريجي ======== */
+        function typeWriter(element, text, delay = 80, callback) {
+            // إزالة فئة typing إذا كان العنصر يحتوي على نص طويل لضمان ظهور النص كاملاً
+            if (element.classList.contains('long-text')) {
+                element.classList.remove('typing');
+            } else {
+                element.textContent = '';
+            }
+            
+            let i = 0;
+            const t = setInterval(() => {
+                // التأكد من أن النص ليس فارغاً
+                if (text && text.length > 0) {
+                     element.textContent += text.charAt(i) || '';
+                } else {
+                     element.textContent = '';
+                }
+                
+                i++;
+                if (i >= text.length) {
+                    clearInterval(t);
+                    if (typeof callback === 'function') callback();
+                }
+            }, delay);
+        }
+        
+        /* ======== تحويل التاريخ إلى صيغة عربية (dd-mm-yyyy) ======== */
+        function formatDateArabic(date) {
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+            const year = date.getFullYear();
+            return `${day}-${month}-${year}`;
+        }
+
+        /* ======== دالة حساب التاريخ المميز (بعد 6 أشهر على الأقل) ======== */
+        function getDistinguishedDate(userDayStr, userMonthStr) {
+            const userDay = parseInt(userDayStr, 10);
+            const userMonth = parseInt(userMonthStr, 10);
+
+            const today = new Date();
+            const minFutureDate = new Date();
+            // نحسب التاريخ الذي يقع بعد 6 أشهر بالضبط من اليوم (الحد الأدنى المطلوب)
+            minFutureDate.setMonth(today.getMonth() + 6);
+            
+            let distinguishedYear = today.getFullYear();
+            
+            // نحاول إنشاء التاريخ المميز بناءً على يوم وشهر ميلاد المستخدم في السنة الحالية
+            let distinguishedDate = new Date(distinguishedYear, userMonth - 1, userDay); 
+
+            // 1. إذا كان التاريخ المميز في هذه السنة قد مضى (أصغر من تاريخ اليوم)، ننتقل للسنة التالية
+            if (distinguishedDate < today) {
+                distinguishedYear++;
+                distinguishedDate = new Date(distinguishedYear, userMonth - 1, userDay);
+            }
+
+            // 2. ضمان أن التاريخ المميز يقع بعد الحد الأدنى المطلوب (6 أشهر)
+            if (distinguishedDate < minFutureDate) {
+                distinguishedYear++;
+                distinguishedDate = new Date(distinguishedYear, userMonth - 1, userDay);
+            }
+            
+            // معالجة مشكلة أيام الشهر الزائدة (مثلاً 31 فبراير)
+            // إذا كان اليوم (userDay) غير موجود في الشهر/السنة المحسوبة، سيتم تحويله تلقائياً
+            // إلى اليوم الأول من الشهر التالي. يجب إصلاح اليوم
+            if (distinguishedDate.getDate() !== userDay) {
+                 const maxDay = new Date(distinguishedYear, userMonth, 0).getDate();
+                 const finalDay = Math.min(userDay, maxDay); // نستخدم أصغر قيمة بين يوم المستخدم واليوم الأقصى للشهر
+                 distinguishedDate = new Date(distinguishedYear, userMonth - 1, finalDay);
+            }
+
+
+            // توليد العبارة الجذابة بناءً على الشهر (للتفرد)
+            const phraseIndex = (userMonth - 1) % distinguishedDatesPhrases.length;
+            const attractivePhrase = distinguishedDatesPhrases[phraseIndex];
+
+            return {
+                formattedDate: formatDateArabic(distinguishedDate),
+                attractivePhrase: attractivePhrase
+            };
+        }
+
+
+        /* ======== دوال المشاركة المعدلة لتبادل النتيجة ======== */
+        function getShareMessage() {
+            const dateStr = document.getElementById('distinguishedDate').textContent.trim();
+            const phrase = document.getElementById('phraseDisplay').textContent.trim();
+            const url = window.location.href.replace('distinguished-date.html', 'index.html'); // توجيه الزوار إلى index
+
+            if (!dateStr || dateStr === '...' || dateStr.includes('خطأ')) {
+                return {
+                    text: `✨ اكتشف تاريخك المميز القادم من Goxmino! جرب الآن: ${url}`,
+                    hashtag: '#Goxmino #التاريخ_المميز'
+                };
+            }
+
+            const message = `🗓️ تاريخي المميز القادم هو: *${dateStr}*!\n${phrase}. \nاكتشف تاريخك المميز: ${url}`;
+
+            return {
+                text: message,
+                hashtag: '#التاريخ_المميز_Goxmino'
+            };
+        }
+
+        // دالة لإظهار رسالة بديلة عن alert()
+        function showMessage(msg) {
+            const resultBox = document.getElementById('resultBox');
+            const messageBox = document.createElement('div');
+            messageBox.style.cssText = 'position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #ff4500; color: white; padding: 10px 20px; border-radius: 8px; z-index: 9999; box-shadow: 0 4px 15px rgba(0,0,0,0.2);';
+            messageBox.textContent = msg;
+            document.body.appendChild(messageBox);
+            setTimeout(() => {
+                document.body.removeChild(messageBox);
+            }, 3000);
+        }
+
+
+        /* ======== المنطق الرئيسي ======== */
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // استدعاء دالة العرض لبدء عملية الانتظار والظهور
+            startWaitingSequence(); 
+
+            // تحديث أزرار المشاركة لتبادل الرسالة المخصصة
+            document.getElementById('copyBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                // إزالة * وعلامات الترقيم الإضافية عند النسخ
+                navigator.clipboard.writeText(shareData.text.replace(/\*/g, '').replace(/ اكتشف تاريخك المميز: .*/, '').replace(/\n/g, ' ')).then(() => {
+                    showMessage('تم نسخ رسالة النتيجة إلى الحافظة');
+                });
+            });
+
+            document.getElementById('whatsappBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+            });
+
+            document.getElementById('twitterBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('distinguished-date.html', 'index.html');
+                const tweetText = shareData.text.replace(/ اكتشف تاريخك المميز: .*/, '').replace(/\n/g, ' ').replace(/\*/g, '') + ` ${shareData.hashtag}`;
+                window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(url), '_blank');
+            });
+
+            document.getElementById('facebookBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('distinguished-date.html', 'index.html');
+                const quote = shareData.text.replace(/ اكتشف تاريخك المميز: .*/, '').replace(/\n/g, ' ').replace(/\*/g, '');
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(quote)}`, '_blank');
+            });
+
+            document.getElementById('telegramBtn').addEventListener('click', () => {
+                const shareData = getShareMessage();
+                const url = window.location.href.replace('distinguished-date.html', 'index.html');
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+            });
+
+            document.getElementById('snapchatBtn').addEventListener('click', () => {
+                showMessage('خاصية مشاركة النتيجة مباشرة على سناب شات غير متوفرة. سيتم نسخ الرسالة إلى الحافظة للمشاركة اليدوية.');
+                document.getElementById('copyBtn').click();
+            });
+        });
+
+        /* ======== ⏳ دالة بدء تسلسل الانتظار (7 ثوانٍ) ⏳ ======== */
+        function startWaitingSequence() {
+            const totalTime = 7000; // 7 ثواني
+            const updateInterval = 1000; // 1 ثانية
+            let currentTime = totalTime / updateInterval; // 7
+            
+            const waitingMessageEl = document.getElementById('waitingMessage');
+            const countdownTimerEl = document.getElementById('countdownTimer');
+            const timerPhraseEl = document.getElementById('timerPhrase');
+            const professionalPhrase = "النجوم تتهيأ... كشف تاريخك المميز يستغرق 7 ثوانٍ من التأمل.";
+            
+            // إخفاء صندوق النتيجة مبدئياً وإظهار رسالة الانتظار
+            document.getElementById('resultBox').style.display = 'none';
+            waitingMessageEl.style.display = 'block';
+            
+            // بدء كتابة الجملة الاحترافية
+            timerPhraseEl.textContent = '';
+            typeWriter(timerPhraseEl, professionalPhrase, 60);
+
+            // بدء العد التنازلي
+            const timer = setInterval(() => {
+                currentTime--;
+                countdownTimerEl.textContent = currentTime;
+
+                if (currentTime <= 0) {
+                    clearInterval(timer);
+                    waitingMessageEl.style.display = 'none'; // إخفاء رسالة الانتظار
+                    showResult(); // عرض النتيجة
+                }
+            }, updateInterval);
+        }
+
+
+        /* توليد النتيجة وكتابة التاريخ المميز */
+        function showResult() {
+            // قراءة البيانات من الـ LocalStorage
+            const name = localStorage.getItem('gox_userName');
+            const day = localStorage.getItem('gox_day');
+            const month = localStorage.getItem('gox_month');
+            const year = localStorage.getItem('gox_year');
+            const gender = localStorage.getItem('gox_gender');
+            const country = localStorage.getItem('gox_country'); 
+
+            const dateEl = document.getElementById('distinguishedDate');
+            const phraseDisplayEl = document.getElementById('phraseDisplay');
+            const metaLineEl = document.getElementById('metaLine');
+            const resultBox = document.getElementById('resultBox');
+
+            // دالة لإخفاء أزرار المشاركة
+            function hideActionButtons() {
+                const shareDiv = document.querySelector('.share');
+                if (shareDiv) shareDiv.style.display = 'none';
+                const ytSubscribe = document.querySelector('.yt-subscribe');
+                if (ytSubscribe) ytSubscribe.style.display = 'none';
+            }
+
+            // التحقق من وجود جميع البيانات
+            if (!name || !day || !month || !year || !gender || !country) {
+                dateEl.textContent = 'خطأ: لا توجد بيانات ⚠️';
+                phraseDisplayEl.textContent = 'يرجى العودة للصفحة الرئيسية وإدخال بياناتك أولاً.';
+                metaLineEl.textContent = '';
+                resultBox.style.display = 'block';
+                hideActionButtons();
+                return;
+            }
+
+            // التحقق من صحة التاريخ
+            if (!isValidDate(day, month, year)) {
+                dateEl.textContent = 'خطأ: بيانات غير صالحة ⚠️';
+                phraseDisplayEl.textContent = 'البيانات المحفوظة غير صحيحة. يرجى المحاولة مرة أخرى من الصفحة الرئيسية.';
+                metaLineEl.textContent = '';
+                resultBox.style.display = 'block';
+                hideActionButtons();
+                return;
+            }
+
+            // 1. تحديد التاريخ المميز والعبارة الجذابة
+            const dateInfo = getDistinguishedDate(day, month, year);
+            const formattedDate = dateInfo.formattedDate;
+            const attractivePhrase = dateInfo.attractivePhrase;
+
+            // 2. تحديد البيانات الوصفية
+            const countryMeta = {
+                sa:"السعودية",eg:"مصر",ae:"الإمارات",kw:"الكويت",qa:"قطر",bh:"البحرين",om:"عُمان",
+                jo:"الأردن",lb:"لبنان",sy:"سوريا",iq:"العراق",ps:"فلسطين",ye:"اليمن",sd:"السودان",
+                ly:"ليبيا",dz:"الجزائر",ma:"المغرب",tn:"تونس",mr:"موريتانيا",dj:"جيبوتي",
+                so:"الصومال",km:"جزر القمر"
+            };
+            const selectedCountryName = countryMeta[country] || "العالم العربي";
+            const genderText = (gender === 'male') ? 'ذكر' : 'أنثى';
+            const userMetaData = `للمستخدم/ة: ${name} (${genderText}) من ${selectedCountryName}. تاريخ ميلاده: ${day}-${month}-${year}.`;
+
+
+            dateEl.textContent = '';
+            phraseDisplayEl.textContent = '';
+            metaLineEl.textContent = '';
+
+            // إظهار النتيجة باستخدام مؤثر الكتابة
+            resultBox.style.display = 'block'; // إظهار الصندوق
+            typeWriter(dateEl, formattedDate, 120, () => {
+                phraseDisplayEl.textContent = attractivePhrase;
+                // إظهار سطر البيانات الوصفية بشكل تدريجي بعد العبارة
+                setTimeout(() => {
+                    typeWriter(metaLineEl, userMetaData, 50);
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>

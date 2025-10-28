@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>❤️ اكتشف اسم شريك حياتك القادم - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية القوة والغموض (أرجواني/داكن) */
+            background: radial-gradient(circle at center, #220011 10%, #000 90%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ✨ خلفية الشعار الغامض */
+        body::before {
+            content: "";
+            background: url('https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png') center/280px no-repeat;
+            opacity: 0.07; 
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* 🌟 تنسيق الشعار العلوي 🌟 */
+        #logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4); 
+        }
+        
+        /* 🌌 نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3;
+            z-index: -2;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0 }
+            to { background-position: 10000px 10000px }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 15px;
+            z-index: 2;
+            position: relative;
+            padding: 40px 12px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            padding: 22px;
+            border-radius: 14px;
+            width: 360px;
+            max-width: 95%;
+            text-align: center;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* 🚨 إخفاء عنصر الفيديو والنموذج */
+        #formBox, #videoBox {
+            display: none;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            /* ألوان المفاجأة (وردي/بنفسجي + توهج) */
+            background: linear-gradient(90deg, #ff007f, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+        }
+
+
+        #resultBox {
+            display: none;
+            margin-top: 18px;
+            background: linear-gradient(145deg, #180510, #0a0307);
+            padding: 25px; /* زيادة التباعد */
+            border-radius: 18px; /* زيادة التقويس */
+            max-width: 480px; /* زيادة العرض */
+            width: 100%;
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.05); /* توهج أقوى */
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ff007f; /* إطار وردي */
+            z-index: 3;
+        }
+        
+        /* 🎁 أيقونة القلب/الحب زخرفية متوهجة في الخلفية */
+        #resultBox::before {
+            content: "💖"; 
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 180px; /* تكبير الأيقونة */
+            color: rgba(255, 0, 127, 0.15); 
+            text-shadow: 0 0 50px rgba(255, 0, 127, 0.6); 
+            z-index: 1;
+        }
+
+        /* 🌟 اسم الحبيب (العرض الأساسي) */
+        #loverName {
+            font-size: 44px; /* حجم أكبر */
+            font-weight: 800;
+            color: #ffb6c1; /* وردي فاتح */
+            text-shadow: 0 0 20px #ff007f, 0 0 40px #ff007f; 
+            display: inline-block;
+            min-height: 50px; 
+            margin-bottom: 10px;
+            line-height: 1.2;
+            position: relative; /* ليكون فوق الأيقونة الزخرفية */
+            z-index: 5;
+        }
+        /* وصف الشريك */
+        #traitsDisplay {
+            margin-top: 10px;
+            color: #00ffff; /* أزرق سماوي */
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 1.6;
+            position: relative; 
+            z-index: 5;
+        }
+
+        /* 📢 تنسيق رسالة التحليل */
+        #countryLine {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0, 255, 255, 0.1);
+            color: #d8bfd8; 
+            font-weight: 600;
+            position: relative;
+            z-index: 5;
+            font-size: 15px;
+        }
+        
+        /* تنسيق أزرار المشاركة */
+        .share {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 5;
+        }
+        
+        .share button {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            box-shadow: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        .share button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+            border-color: #ff007f; 
+            background: rgba(255, 0, 127, 0.15);
+        }
+
+        /* زر الاشتراك في يوتيوب */
+        .yt-subscribe {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(90deg, #ff0000, #ff007f); 
+            color: #fff;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 25px;
+            margin-top: 20px;
+            text-decoration: none;
+            position: relative;
+            z-index: 5;
+            transition: transform 0.2s;
+        }
+        .yt-subscribe:hover {
+            transform: scale(1.05);
+        }
+
+        /* رسالة جاري التحليل (عداد جديد) */
+        #analyzingMsg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #ffb6c1; 
+            padding: 20px 30px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff007f;
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
+            z-index: 10000;
+            font-weight: 700;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        #countdownTimer {
+            font-size: 40px;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        /* تنسيق زر العودة */
+        .return-btn {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <div id="analyzingMsg">
+        <div style="margin-bottom: 10px;">❤️ جاري تحديد الإشارة الكونية لشريك حياتك...</div>
+        <div id="countdownTimer">7</div>
+        <div style="font-size: 16px; font-weight: 500;">ثوانٍ متبقية</div>
+    </div>
+
+    <div class="container">
+        <div id="resultBox" aria-live="polite">
+            <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" />
+            <h1>💖 اسم شريكك المنتظر هو:</h1>
+            <div id="loverNameWrapper">
+                <div id="loverName" class="typing text-2xl">جاري التحليل...</div>
+                <div id="traitsDisplay" class="text-base"></div>
+            </div>
+            <div id="countryLine"></div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ النتيجة</button>
+            </div>
+
+            <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+            </a>
+            
+            <a href="index.html" class="return-btn" style="text-decoration:none;display:block;background:linear-gradient(90deg,#ff007f,#8a2be2);color:#fff;padding:10px 18px;border-radius:22px;font-weight:700;max-width:250px;margin:15px auto 0;">🔮 العودة إلى البوابة السحرية</a>
+        </div>
+    </div>
+    <script>
+        /* ======== الدوال الأساسية ======== */
+        
+        const ANALYZING_DURATION = 7; // العداد 7 ثوانٍ كما طلب المستخدم
+
+        // دالة قراءة بيانات URL (Params)
+        function getQueryParams() {
+            const params = {};
+            // استخدام URLSearchParams للحصول على المعاملات بسهولة
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            params.name = urlParams.get('name') || '';
+            params.day = urlParams.get('day') || '';
+            params.month = urlParams.get('month') || '';
+            params.year = urlParams.get('year') || '';
+            // جلب الجنس والدولة
+            params.gender = urlParams.get('gender') || ''; 
+            params.country = urlParams.get('country') || '';
+
+            return params;
+        }
+        
+        // دالة التحقق من صحة التاريخ
+        function isValidDate(day, month, year) {
+            day = parseInt(day, 10); month = parseInt(month, 10); year = parseInt(year, 10);
+            if (Number.isNaN(day) || Number.isNaN(month) || Number.isNaN(year)) return false;
+            if (month < 1 || month > 12) return false;
+            const now = new Date();
+            const thisYear = now.getFullYear();
+            if (year < 1900 || year > thisYear) return false;
+            const mdays = new Date(year, month, 0).getDate();
+            if (day < 1 || day > mdays) return false;
+            const entered = new Date(year, month - 1, day);
+            if (entered > now) return false;
+            return true;
+        }
+
+        /* ======== مؤثر الكتابة التدريجي ======== */
+        function typeWriter(element, text, delay = 70, callback) {
+            element.textContent = '';
+            let i = 0;
+            const t = setInterval(() => {
+                element.textContent += text.charAt(i) || '';
+                i++;
+                if (i >= text.length) {
+                    clearInterval(t);
+                    if (typeof callback === 'function') callback();
+                }
+            }, delay);
+        }
+
+        // ----------------------------------------------------
+        // المنطق الفلكي لـ "اسم الحبيب"
+        // ----------------------------------------------------
+        
+        // 1. قائمة أسماء الحبيب (تعتمد على الدولة والبرج المتوافق)
+        const namesByCountryAndZodiac = {
+            // المملكة العربية السعودية
+            sa: {
+                'الحمل': { male: ['ماجد', 'تركي'], female: ['شوق', 'سارة'], traits: 'شغف وحيوية' },
+                'الثور': { male: ['فيصل', 'فارس'], female: ['نوف', 'هيا'], traits: 'استقرار وثبات' },
+                'الجوزاء': { male: ['راكان', 'يزيد'], female: ['ليان', 'دانة'], traits: 'ذكاء وتواصل' },
+                'السرطان': { male: ['عزام', 'سلطان'], female: ['ريم', 'جود'], traits: 'عاطفة ورعاية' },
+                'الأسد': { male: ['بندر', 'نايف'], female: ['نورة', 'العنود'], traits: 'قيادة وكبرياء' },
+                'العذراء': { male: ['أحمد', 'محمد'], female: ['منال', 'أمل'], traits: 'تحليل ودقة' },
+                'الميزان': { male: ['خالد', 'تركي'], female: ['مها', 'عهود'], traits: 'توازن وعدالة' },
+                'العقرب': { male: ['ماجد', 'مشعل'], female: ['روان', 'ميار'], traits: 'عمق وغموض' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'انفتاح ومغامرة' },
+                'الجدي': { male: ['عبدالله', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'طموح وانضباط' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'تفكير مستقبلي' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'إبداع ورومانسية' },
+            },
+            // مصر
+            eg: {
+                'الحمل': { male: ['هشام', 'سامي'], female: ['مريم', 'ندى'], traits: 'إقدام ودفء' },
+                'الثور': { male: ['كريم', 'يوسف'], female: ['آية', 'رحمة'], traits: 'هدوء وإخلاص' },
+                'الجوزاء': { male: ['مصطفى', 'شريف'], female: ['مي', 'منة'], traits: 'حوار وجاذبية' },
+                'السرطان': { male: ['عادل', 'حسام'], female: ['هاجر', 'داليا'], traits: 'حنان وعمق' },
+                'الأسد': { male: ['طارق', 'مروان'], female: ['ياسمين', 'نور'], traits: 'ثقة و حضور' },
+                'العذراء': { male: ['أحمد', 'خالد'], female: ['سارة', 'شيماء'], traits: 'موضوعية ووفاء' },
+                'الميزان': { male: ['عمرو', 'إيهاب'], female: ['رنا', 'هند'], traits: 'جاذبية وأناقة' },
+                'العقرب': { male: ['جمال', 'محمود'], female: ['دعاء', 'أماني'], traits: 'إخلاص وجدية' },
+                'القوس': { male: ['وائل', 'محمد'], female: ['مها', 'مريم'], traits: 'تفاؤل وحرية' },
+                'الجدي': { male: ['عماد', 'أشرف'], female: ['فاطمة', 'زينب'], traits: 'مسؤولية وعملية' },
+                'الدلو': { male: ['سعيد', 'باسم'], female: ['يارا', 'سلمى'], traits: 'صداقة وابتكار' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملك', 'آية'], traits: 'لطف وشفافية' },
+            },
+            // الإمارات
+            ae: {
+                'الحمل': { male: ['علي', 'سيف'], female: ['شيخة', 'حصة'], traits: 'شجاعة واندفاع' },
+                'الثور': { male: ['حمد', 'راشد'], female: ['مريم', 'عائشة'], traits: 'ثراء وسلام' },
+                'الجوزاء': { male: ['خالد', 'زايد'], female: ['نورة', 'فاطمة'], traits: 'تنوع وحيوية' },
+                'السرطان': { male: ['ناصر', 'محمد'], female: ['هند', 'ريم'], traits: 'ارتباط عائلي' },
+                'الأسد': { male: ['فيصل', 'سالم'], female: ['ليلى', 'خلود'], traits: 'سخاء وعزيمة' },
+                'العذراء': { male: ['أحمد', 'عبدالله'], female: ['فاطمة', 'جواهر'], traits: 'عقلانية وخدمة' },
+                'الميزان': { male: ['علي', 'سعود'], female: ['مها', 'ميثاء'], traits: 'دبلوماسية ورقي' },
+                'العقرب': { male: ['عيسى', 'جمعة'], female: ['مريم', 'شيخة'], traits: 'قوة داخلية' },
+                'القوس': { male: ['حمدان', 'ماجد'], female: ['ديمة', 'مهرة'], traits: 'تطلع ونجاح' },
+                'الجدي': { male: ['عبدالله', 'راشد'], female: ['زينب', 'فاطمة'], traits: 'منصب ومكانة' },
+                'الدلو': { male: ['سلطان', 'فارس'], female: ['هيا', 'ملاك'], traits: 'اجتماعية وتحرر' },
+                'الحوت': { male: ['أحمد', 'محمد'], female: ['مريم', 'حصة'], traits: 'عطاء وخيال' },
+            },
+            // الكويت
+            kw: {
+                'الحمل': { male: ['فهد', 'ناصر'], female: ['دلال', 'أمل'], traits: 'اندفاع وشجاعة' },
+                'الثور': { male: ['فيصل', 'عبدالله'], female: ['نوف', 'حنان'], traits: 'راحة وهدوء' },
+                'الجوزاء': { male: ['محمد', 'يوسف'], female: ['سارة', 'جواهر'], traits: 'خفة دم ومرونة' },
+                'السرطان': { male: ['أحمد', 'سلمان'], female: ['هدى', 'شيخة'], traits: 'إحساس عالٍ' },
+                'الأسد': { male: ['راشد', 'خالد'], female: ['لولوة', 'فوزية'], traits: 'فخامة وذوق' },
+                'العذراء': { male: ['علي', 'عمر'], female: ['مريم', 'نورة'], traits: 'تنظيم واهتمام' },
+                'الميزان': { male: ['مشاري', 'بدر'], female: ['عهود', 'سارة'], traits: 'وداعة وتفاهم' },
+                'العقرب': { male: ['بندر', 'جمال'], female: ['روان', 'هند'], traits: 'غيرة وعمق' },
+                'القوس': { male: ['سعد', 'ماجد'], female: ['دانة', 'أبرار'], traits: 'سفر وتأمل' },
+                'الجدي': { male: ['عبدالعزيز', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'رزانة ومسؤولية' },
+                'الدلو': { male: ['سلطان', 'يوسف'], female: ['ديم', 'يارا'], traits: 'صداقة وحب' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حس فني مرهف' },
+            },
+            // قطر
+            qa: {
+                'الحمل': { male: ['جاسم', 'راشد'], female: ['نورة', 'لولوة'], traits: 'طاقة ومبادرة' },
+                'الثور': { male: ['سلمان', 'فهد'], female: ['جواهر', 'دانة'], traits: 'هدايا وقيم' },
+                'الجوزاء': { male: ['علي', 'حمد'], female: ['ليلى', 'شيخة'], traits: 'كلام لطيف' },
+                'السرطان': { male: ['عبد العزيز', 'محمد'], female: ['ريم', 'سارة'], traits: 'أسرة وبيت' },
+                'الأسد': { male: ['ناصر', 'فيصل'], female: ['خلود', 'مريم'], traits: 'شهرة وإبهار' },
+                'العذراء': { male: ['أحمد', 'عبدالله'], female: ['آمنة', 'عائشة'], traits: 'تحليل دقيق' },
+                'الميزان': { male: ['بندر', 'مشعل'], female: ['دلال', 'مها'], traits: 'ذوق وتفاصيل' },
+                'العقرب': { male: ['خالد', 'سعد'], female: ['حصة', 'نوف'], traits: 'شغف شديد' },
+                'القوس': { male: ['سعود', 'يوسف'], female: ['هند', 'ميار'], traits: 'تفاؤل ونجاح' },
+                'الجدي': { male: ['علي', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'مستقبل آمن' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أفكار مختلفة' },
+                'الحوت': { male: ['عمر', 'علي'], female: ['ملاك', 'حصة'], traits: 'حب حقيقي' },
+            },
+            // البحرين
+            bh: {
+                'الحمل': { male: ['محمد', 'حسين'], female: ['فاطمة', 'نورة'], traits: 'قوة وجرأة' },
+                'الثور': { male: ['علي', 'سلمان'], female: ['سارة', 'شيخة'], traits: 'مال وممتلكات' },
+                'الجوزاء': { male: ['فهد', 'يوسف'], female: ['مريم', 'نجلاء'], traits: 'أخبار سارة' },
+                'السرطان': { male: ['عبد الله', 'ماجد'], female: ['زينب', 'هدى'], traits: 'عواطف جياشة' },
+                'الأسد': { male: ['سيف', 'راشد'], female: ['ليلى', 'كوثر'], traits: 'صداقة وجمال' },
+                'العذراء': { male: ['أحمد', 'خالد'], female: ['عهود', 'لطيفة'], traits: 'صحة وعمل' },
+                'الميزان': { male: ['عبدالعزيز', 'حمد'], female: ['دلال', 'منال'], traits: 'انسجام وتوافق' },
+                'العقرب': { male: ['عيسى', 'جمال'], female: ['روان', 'هند'], traits: 'تحولات عميقة' },
+                'القوس': { male: ['ناصر', 'بدر'], female: ['جود', 'لولوه'], traits: 'دراسة وتفوق' },
+                'الجدي': { male: ['طلال', 'فيصل'], female: ['زينب', 'فاطمة'], traits: 'استقرار أسري' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'حرية وتفاهم' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'تعاطف كبير' },
+            },
+            // عُمان
+            om: {
+                'الحمل': { male: ['سالم', 'مازن'], female: ['مريم', 'فاطمة'], traits: 'إرادة قوية' },
+                'الثور': { male: ['محمد', 'أحمد'], female: ['نورة', 'أسماء'], traits: 'عشق صادق' },
+                'الجوزاء': { male: ['فيصل', 'علي'], female: ['خلود', 'أمل'], traits: 'نشاط ومهارة' },
+                'السرطان': { male: ['خالد', 'ناصر'], female: ['هند', 'عائشة'], traits: 'بيت دافئ' },
+                'الأسد': { male: ['سعيد', 'بدر'], female: ['شيخة', 'موزة'], traits: 'عشق ملتهب' },
+                'العذراء': { male: ['حميد', 'عبدالله'], female: ['دلال', 'نوف'], traits: 'اهتمام بالتفاصيل' },
+                'الميزان': { male: ['يوسف', 'سيف'], female: ['منال', 'سارة'], traits: 'جمالية وهدوء' },
+                'العقرب': { male: ['قاسم', 'تركي'], female: ['روان', 'ميار'], traits: 'إصرار وقوة' },
+                'القوس': { male: ['ماجد', 'ناصر'], female: ['لجين', 'نغم'], traits: 'أفق واسع' },
+                'الجدي': { male: ['عبدالله', 'طلال'], female: ['زينب', 'فاطمة'], traits: 'جدية وواقعية' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أصالة وتميز' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'خيال واسع' },
+            },
+            // الأردن
+            jo: {
+                'الحمل': { male: ['رائد', 'باسل'], female: ['رنا', 'سارة'], traits: 'شغف وعنفوان' },
+                'الثور': { male: ['عمر', 'زيد'], female: ['تالا', 'ليان'], traits: 'عملية وواقعية' },
+                'الجوزاء': { male: ['أحمد', 'خالد'], female: ['دانا', 'هبة'], traits: 'اجتماعية ولباقة' },
+                'السرطان': { male: ['معتز', 'إيهاب'], female: ['نور', 'آية'], traits: 'دفء أسري' },
+                'الأسد': { male: ['عبدالله', 'أسامة'], female: ['رهف', 'جمانة'], traits: 'اعتزاز بالنفس' },
+                'العذراء': { male: ['يزيد', 'ماهر'], female: ['منى', 'أمل'], traits: 'منطق وتفكير' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'توافق وسلام' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'ولاء وإخلاص' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'روح حرة' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'صبر وجلد' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'إنسانية وعطاء' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حدس قوي' },
+            },
+            // لبنان
+            lb: {
+                'الحمل': { male: ['جورج', 'رامي'], female: ['جنى', 'لارا'], traits: 'جرأة وتحدي' },
+                'الثور': { male: ['جواد', 'نادر'], female: ['نادين', 'ريتا'], traits: 'رقي وجمال' },
+                'الجوزاء': { male: ['فادي', 'كريم'], female: ['ليال', 'نانسي'], traits: 'مرح وحيوية' },
+                'السرطان': { male: ['طارق', 'جاد'], female: ['دانا', 'رولا'], traits: 'عاطفة متميزة' },
+                'الأسد': { male: ['مازن', 'جهاد'], female: ['ميرا', 'جويل'], traits: 'جاذبية وأضواء' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'تدقيق واهتمام' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'دلع ولطافة' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'شريك العمر' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'تفاؤل دائم' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'أهداف واضحة' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'فكر متقدم' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'عواطف فياضة' },
+            },
+            // سوريا
+            sy: {
+                'الحمل': { male: ['حسام', 'رامي'], female: ['نور', 'رنا'], traits: 'حماسة وطاقة' },
+                'الثور': { male: ['أنس', 'سامي'], female: ['لينا', 'هبة'], traits: 'طيب وصبور' },
+                'الجوزاء': { male: ['يوسف', 'مازن'], female: ['ديما', 'سارة'], traits: 'لباقة وكلام حلو' },
+                'السرطان': { male: ['فادي', 'علاء'], female: ['رهف', 'سلمى'], traits: 'حماية وأمان' },
+                'الأسد': { male: ['نزار', 'أحمد'], female: ['نسرين', 'رغد'], traits: 'شجاعة وموقف' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'ذكاء حاد' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'حب الجمال' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'إخلاص شديد' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'عشق السفر' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'بناء مستقر' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أفكار ثورية' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'أحلام جميلة' },
+            },
+            // العراق
+            iq: {
+                'الحمل': { male: ['علي', 'حسين'], female: ['زهراء', 'فاطمة'], traits: 'طاقة ومبادرة' },
+                'الثور': { male: ['مصطفى', 'كرار'], female: ['مريم', 'نور'], traits: 'هدايا وجمال' },
+                'الجوزاء': { male: ['محمد', 'زين'], female: ['بتول', 'سجى'], traits: 'حوار جذاب' },
+                'السرطان': { male: ['عباس', 'سجاد'], female: ['حوراء', 'ليلى'], traits: 'بيت وأمان' },
+                'الأسد': { male: ['أحمد', 'وسام'], female: ['هدى', 'رقيه'], traits: 'قائد طبيعي' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'وفاء مطلق' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'توازن وهدوء' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'عمق العلاقة' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'حب المعرفة' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'مسؤولية فائقة' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'صديق حقيقي' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حنان لا ينتهي' },
+            },
+            // فلسطين
+            ps: {
+                'الحمل': { male: ['محمد', 'أحمد'], female: ['آية', 'سارة'], traits: 'إرادة صلبة' },
+                'الثور': { male: ['عبدالله', 'أنس'], female: ['هبة', 'نور'], traits: 'وفاء وثبات' },
+                'الجوزاء': { male: ['يحيى', 'علاء'], female: ['لين', 'ديما'], traits: 'ذكاء وسرعة بديهة' },
+                'السرطان': { male: ['إسلام', 'طارق'], female: ['جنان', 'شهد'], traits: 'عاطفة أصيلة' },
+                'الأسد': { male: ['محمود', 'سيف'], female: ['رند', 'ملاك'], traits: 'شجاعة ومروءة' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'أمان وثقة' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'إحساس بالعدالة' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'حب عميق' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'تفاؤل ونجاح' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'جدية في العلاقة' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'تميز وإبداع' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'رومانسية ووداعة' },
+            },
+            // اليمن
+            ye: {
+                'الحمل': { male: ['محمد', 'عبدالله'], female: ['أمل', 'إيمان'], traits: 'حماس وصدق' },
+                'الثور': { male: ['حسن', 'عبدالرحمن'], female: ['فاطمة', 'هدى'], traits: 'ثبات وإخلاص' },
+                'الجوزاء': { male: ['أكرم', 'صادق'], female: ['سلمى', 'روان'], traits: 'خفة روح' },
+                'السرطان': { male: ['إبراهيم', 'أنور'], female: ['رحمة', 'سحر'], traits: 'وفاء وعهد' },
+                'الأسد': { male: ['سامي', 'فؤاد'], female: ['ميساء', 'نور'], traits: 'نبل وشجاعة' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'طيب ومهتم' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'شخصية ساحرة' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'عمق وغموض' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'روح المغامرة' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'استقرار وطموح' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'مثالية وتفرد' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'تعاطف وحب' },
+            },
+            // السودان
+            sd: {
+                'الحمل': { male: ['مصعب', 'معاوية'], female: ['آمنة', 'دعاء'], traits: 'جرأة وكرم' },
+                'الثور': { male: ['نصر', 'سيف'], female: ['سارة', 'سلمى'], traits: 'هادئ ومطمئن' },
+                'الجوزاء': { male: ['خالد', 'عمر'], female: ['رغدة', 'نهى'], traits: 'نشيط وذكي' },
+                'السرطان': { male: ['علاء', 'يوسف'], female: ['مريم', 'رحاب'], traits: 'حنان دائم' },
+                'الأسد': { male: ['محمد', 'أحمد'], female: ['فاطمة', 'هالة'], traits: 'قائد وجميل' },
+                'العذراء': { male: ['كمال', 'مؤيد'], female: ['هبة', 'شيماء'], traits: 'منظم ووفي' },
+                'الميزان': { male: ['هشام', 'معتز'], female: ['نوال', 'سحر'], traits: 'لطف وتفاهم' },
+                'العقرب': { male: ['عثمان', 'حاتم'], female: ['أريج', 'مها'], traits: 'عمق وإخلاص' },
+                'القوس': { male: ['ياسر', 'طارق'], female: ['سهام', 'سمر'], traits: 'تفاؤل وحرية' },
+                'الجدي': { male: ['محمود', 'أسامة'], female: ['زينب', 'منى'], traits: 'عملي وجاد' },
+                'الدلو': { male: ['أيمن', 'صلاح'], female: ['ديم', 'يارا'], traits: 'اجتماعي ومحبوب' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حساس ورومانسي' },
+            },
+            // ليبيا
+            ly: {
+                'الحمل': { male: ['سالم', 'سعيد'], female: ['حسناء', 'سناء'], traits: 'عزيمة وتحدي' },
+                'الثور': { male: ['محمد', 'أحمد'], female: ['ليلى', 'نجلاء'], traits: 'هدوء وثبات' },
+                'الجوزاء': { male: ['خالد', 'أنور'], female: ['جميلة', 'آية'], traits: 'حيوية وذكاء' },
+                'السرطان': { male: ['أكرم', 'طارق'], female: ['كوثر', 'رجاء'], traits: 'عاطفة صادقة' },
+                'الأسد': { male: ['عبدالرحمن', 'رائد'], female: ['فاطمة', 'سلمى'], traits: 'قيادة وإلهام' },
+                'العذراء': { male: ['حسن', 'عماد'], female: ['هدى', 'عفاف'], traits: 'دقة واهتمام' },
+                'الميزان': { male: ['عمر', 'علي'], female: ['مها', 'مريم'], traits: 'عدل وجمال' },
+                'العقرب': { male: ['يوسف', 'فاروق'], female: ['روان', 'ميار'], traits: 'شغف وولاء' },
+                'القوس': { male: ['منصور', 'صلاح'], female: ['لجين', 'نغم'], traits: 'روح حرة متفائلة' },
+                'الجدي': { male: ['عبدالله', 'طلال'], female: ['زينب', 'فاطمة'], traits: 'بناء للمستقبل' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أفكار فريدة' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'إحساس عالٍ' },
+            },
+            // الجزائر
+            dz: {
+                'الحمل': { male: ['كمال', 'رضا'], female: ['نسرين', 'فاطمة'], traits: 'اندفاع وشجاعة' },
+                'الثور': { male: ['محمد', 'رابح'], female: ['هدى', 'كوثر'], traits: 'هدوء وإخلاص' },
+                'الجوزاء': { male: ['سليم', 'ياسين'], female: ['حورية', 'ليلى'], traits: 'خفة دم وتواصل' },
+                'السرطان': { male: ['مراد', 'نذير'], female: ['سلمى', 'سناء'], traits: 'أمان ومحبة' },
+                'الأسد': { male: ['عماد', 'أحمد'], female: ['أسماء', 'جميلة'], traits: 'كرم وحب الحياة' },
+                'العذراء': { male: ['عبدالقادر', 'كريم'], female: ['مريم', 'زينب'], traits: 'ترتيب ودقة' },
+                'الميزان': { male: ['عادل', 'رشيد'], female: ['حنان', 'عائشة'], traits: 'انسجام وهدوء' },
+                'العقرب': { male: ['رضا', 'كمال'], female: ['ليلى', 'نجاة'], traits: 'إخلاص وجدية' },
+                'القوس': { male: ['كريم', 'هشام'], female: ['هيام', 'سناء'], traits: 'تفاؤل وحرية' },
+                'الجدي': { male: ['يونس', 'جمال'], female: ['خديجة', 'مليكة'], traits: 'طموح وعزيمة' },
+                'الدلو': { male: ['عبدالله', 'عثمان'], female: ['منال', 'فدوى'], traits: 'صداقة وحب' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['سعاد', 'نادية'], traits: 'حالم وعطوف' },
+            },
+            // المغرب
+            ma: {
+                'الحمل': { male: ['أنس', 'ياسين'], female: ['إيمان', 'سارة'], traits: 'شجاعة ومبادرة' },
+                'الثور': { male: ['حمزة', 'أيوب'], female: ['هدى', 'كوثر'], traits: 'جمال ورزانة' },
+                'الجوزاء': { male: ['أمين', 'مراد'], female: ['سلمى', 'أمينة'], traits: 'جاذبية وحوار' },
+                'السرطان': { male: ['أشرف', 'إلياس'], female: ['نورا', 'رجاء'], traits: 'عاطفة قوية' },
+                'الأسد': { male: ['سفيان', 'يوسف'], female: ['صفاء', 'فاطمة'], traits: 'حضور ملكي' },
+                'العذراء': { male: ['محمد', 'أحمد'], female: ['مريم', 'زينب'], traits: 'خدمة ووفاء' },
+                'الميزان': { male: ['عادل', 'رشيد'], female: ['حنان', 'عائشة'], traits: 'رومانسية متوازنة' },
+                'العقرب': { male: ['رضا', 'كمال'], female: ['ليلى', 'نجاة'], traits: 'عمق وإخلاص' },
+                'القوس': { male: ['كريم', 'هشام'], female: ['هيام', 'سناء'], traits: 'سفر وتفاؤل' },
+                'الجدي': { male: ['يونس', 'جمال'], female: ['خديجة', 'مليكة'], traits: 'جدية وعملية' },
+                'الدلو': { male: ['عبدالله', 'عثمان'], female: ['منال', 'فدوى'], traits: 'صديق مخلص' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['سعاد', 'نادية'], traits: 'حنان وحساسية' },
+            },
+            // تونس
+            tn: {
+                'الحمل': { male: ['أنور', 'حمزة'], female: ['آية', 'سارة'], traits: 'حيوية وعزم' },
+                'الثور': { male: ['باسم', 'سفيان'], female: ['ريم', 'هدى'], traits: 'استقرار وهدوء' },
+                'الجوزاء': { male: ['وليد', 'مروان'], female: ['إيمان', 'ليلى'], traits: 'ذكاء وحوار' },
+                'السرطان': { male: ['زياد', 'حسان'], female: ['سلمى', 'سناء'], traits: 'بيت وأمان' },
+                'الأسد': { male: ['أحمد', 'طارق'], female: ['مروى', 'كوثر'], traits: 'دفء وكبرياء' },
+                'العذراء': { male: ['محمد', 'علي'], female: ['مريم', 'زينب'], traits: 'منطق وتدقيق' },
+                'الميزان': { male: ['عادل', 'رشيد'], female: ['حنان', 'عائشة'], traits: 'لطف ووداعة' },
+                'العقرب': { male: ['رضا', 'كمال'], female: ['ليلى', 'نجاة'], traits: 'إخلاص عميق' },
+                'القوس': { male: ['كريم', 'هشام'], female: ['هيام', 'سناء'], traits: 'تفاؤل ونجاح' },
+                'الجدي': { male: ['يونس', 'جمال'], female: ['خديجة', 'مليكة'], traits: 'مسؤولية وعملية' },
+                'الدلو': { male: ['عبدالله', 'عثمان'], female: ['منال', 'فدوى'], traits: 'أفكار متطورة' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['سعاد', 'نادية'], traits: 'إحساس كبير' },
+            },
+            // موريتانيا
+            mr: {
+                'الحمل': { male: ['محمد', 'سيدي'], female: ['فاطمة', 'زينب'], traits: 'طموح وشجاعة' },
+                'الثور': { male: ['أحمد', 'عبدالله'], female: ['مريم', 'آمنة'], traits: 'هدايا وثبات' },
+                'الجوزاء': { male: ['الحسين', 'المصطفى'], female: ['السالمة', 'عيشة'], traits: 'مرونة وتفاهم' },
+                'السرطان': { male: ['سالم', 'محمدو'], female: ['أم كلثوم', 'راضية'], traits: 'عاطفة ورعاية' },
+                'الأسد': { male: ['عبدالرحمن', 'الشيخ'], female: ['لaila', 'رحمة'], traits: 'كرم وحضور' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'عقلانية ووفاء' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'توازن وعدالة' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'إخلاص وعمق' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'روح حرة' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'جدية واستقرار' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أصالة وتميز' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حالم وعطوف' },
+            },
+            // جيبوتي
+            dj: {
+                'الحمل': { male: ['محمد', 'أحمد'], female: ['فاطمة', 'مريم'], traits: 'اندفاع وشجاعة' },
+                'الثور': { male: ['عبدالله', 'حسن'], female: ['آمنة', 'نورة'], traits: 'هدوء وثبات' },
+                'الجوزاء': { male: ['إبراهيم', 'يوسف'], female: ['هدى', 'كوثر'], traits: 'اجتماعي وذكي' },
+                'السرطان': { male: ['عمر', 'محمود'], female: ['سلمى', 'رحمة'], traits: 'عاطفة ورعاية' },
+                'الأسد': { male: ['علي', 'أنور'], female: ['جميلة', 'أسماء'], traits: 'كرم وحضور' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'دقيق ومهتم' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'توازن وهدوء' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'شغف وعمق' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'تفاؤل وحرية' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'بناء للمستقبل' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أصالة وتميز' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حساس ورومانسي' },
+            },
+            // الصومال
+            so: {
+                'الحمل': { male: ['محمد', 'أحمد'], female: ['فاطمة', 'آمنة'], traits: 'حماس وصدق' },
+                'الثور': { male: ['يوسف', 'عبدالله'], female: ['حليمة', 'رابعة'], traits: 'ثبات وإخلاص' },
+                'الجوزاء': { male: ['عمر', 'عبدالرحمن'], female: ['ليلى', 'مريم'], traits: 'ذكاء وحوار' },
+                'السرطان': { male: ['علي', 'حسن'], female: ['كوثر', 'رحمة'], traits: 'عاطفة قوية' },
+                'الأسد': { male: ['إبراهيم', 'سعيد'], female: ['سلمى', 'نورة'], traits: 'كرم وحضور' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'وفاء وخدمة' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'توازن وعدالة' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'عمق العلاقة' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'تفاؤل ونجاح' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'جدية واستقرار' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أفكار فريدة' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حساس ورومانسي' },
+            },
+            // جزر القمر
+            km: {
+                'الحمل': { male: ['محمد', 'أحمد'], female: ['فاطمة', 'مريم'], traits: 'شجاعة ومبادرة' },
+                'الثور': { male: ['سعيد', 'عبدالله'], female: ['آمنة', 'كوثر'], traits: 'هدوء وثبات' },
+                'الجوزاء': { male: ['حسين', 'عمر'], female: ['راضية', 'رحمة'], traits: 'ذكاء ولباقة' },
+                'السرطان': { male: ['إبراهيم', 'عبدالرحمن'], female: ['سلمى', 'نورة'], traits: 'عاطفة ورعاية' },
+                'الأسد': { male: ['حسن', 'يوسف'], female: ['جميلة', 'صفية'], traits: 'كرم وحضور' },
+                'العذراء': { male: ['عمر', 'علي'], female: ['منى', 'أمل'], traits: 'دقة ووفاء' },
+                'الميزان': { male: ['سامر', 'حازم'], female: ['مها', 'عهود'], traits: 'توازن وهدوء' },
+                'العقرب': { male: ['فراس', 'بشار'], female: ['روان', 'ميار'], traits: 'شغف وولاء' },
+                'القوس': { male: ['سعود', 'ناصر'], female: ['لجين', 'نغم'], traits: 'تفاؤل وحرية' },
+                'الجدي': { male: ['محمد', 'طلال'], female: ['فاطمة', 'زينب'], traits: 'جدية واستقرار' },
+                'الدلو': { male: ['سلطان', 'يزن'], female: ['ديم', 'يارا'], traits: 'أصالة وتميز' },
+                'الحوت': { male: ['علي', 'عمر'], female: ['ملاك', 'حصة'], traits: 'حالم وعطوف' },
+            },
+            // القائمة الافتراضية لأي دولة لم يتم تحديدها
+            default: {
+                'الحمل': { male: ['شريك العمر', 'الأمير'], female: ['زهرة الربيع', 'أميرة'], traits: 'شغف وحيوية' },
+                'الثور': { male: ['سند', 'وفي'], female: ['جميلة', 'عنود'], traits: 'استقرار وثبات' },
+                'الجوزاء': { male: ['فنان', 'ذكي'], female: ['مرح', 'ذكية'], traits: 'ذكاء وتواصل' },
+                'السرطان': { male: ['عاطفي', 'حنان'], female: ['حنين', 'أماني'], traits: 'عاطفة ورعاية' },
+                'الأسد': { male: ['ملهم', 'مبهر'], female: ['كاريزما', 'نادرة'], traits: 'قيادة وكبرياء' },
+                'العذراء': { male: ['محلل', 'دقيق'], female: ['نقاوة', 'منى'], traits: 'تحليل ودقة' },
+                'الميزان': { male: ['عادل', 'وسيم'], female: ['متوازنة', 'فاتنة'], traits: 'توازن وعدالة' },
+                'العقرب': { male: ['مخلص', 'شغوف'], female: ['جذابة', 'لؤلؤة'], traits: 'عمق وغموض' },
+                'القوس': { male: ['مغامر', 'منفتح'], female: ['حرة', 'سافانا'], traits: 'انفتاح ومغامرة' },
+                'الجدي': { male: ['ناجح', 'قائد'], female: ['سيدة أعمال', 'ملكة'], traits: 'طموح وانضباط' },
+                'الدلو': { male: ['مبتكر', 'فريد'], female: ['ذكاء', 'إلهام'], traits: 'تفكير مستقبلي' },
+                'الحوت': { male: ['حالم', 'رومانسي'], female: ['بحر', 'نجمة'], traits: 'إبداع ورومانسية' },
+            },
+        };
+
+        // دالة تحديد البرج الفلكي (كما هي)
+        function getZodiacSign(day, month) {
+            day = parseInt(day, 10); month = parseInt(month, 10);
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'الحمل';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'الثور';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'الجوزاء';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'السرطان';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'الأسد';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'العذراء';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'الميزان';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'العقرب';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'القوس';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'الجدي';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'الدلو';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'الحوت';
+            return null;
+        }
+
+        /* ======== دوال المشاركة المعدلة لتبادل النتيجة ======== */
+        function getShareMessage(userData) {
+            const userZodiac = getZodiacSign(userData.day, userData.month) || 'برجي';
+            const loverName = document.getElementById('loverName').textContent.trim();
+            const traits = document.getElementById('traitsDisplay').textContent.trim();
+            const url = window.location.href.split('?')[0]; // استخدام الرابط الأساسي للمشاركة
+
+            if (!loverName || loverName.includes('جاري')) {
+                return {
+                    text: `💖 هل أنت مستعد لاكتشاف اسم حبيبك القادم؟ اكتشف ما يخبئه لك القدر مع Goxmino: ${url}`,
+                    hashtag: '#Goxmino #شريك_حياتي_القادم'
+                };
+            }
+
+            // تضمين اسم المستخدم في رسالة المشاركة
+            const userName = userData.name || 'صديق';
+            const countryText = userData.country ? ` في ${getCountryName(userData.country)}` : '';
+
+            const shareMessage = `❤️ تهانينا *${userName}*، شريك حياتك القادم من برج *${userZodiac}* ${countryText}، واسمه المتوقع هو: *${loverName}*! صفاته: ${traits}. اكتشف شريكك الآن: ${url}`;
+
+            return {
+                text: shareMessage,
+                hashtag: '#شريك_العمر_Goxmino'
+            };
+        }
+        
+        // دالة مساعدة للحصول على اسم الدولة من الكود
+        function getCountryName(countryCode) {
+            const map = {
+                'sa': 'المملكة العربية السعودية', 'eg': 'مصر', 'ae': 'الإمارات', 'kw': 'الكويت',
+                'qa': 'قطر', 'bh': 'البحرين', 'om': 'عُمان', 'jo': 'الأردن', 'lb': 'لبنان',
+                'sy': 'سوريا', 'iq': 'العراق', 'ps': 'فلسطين', 'ye': 'اليمن', 'sd': 'السودان',
+                'ly': 'ليبيا', 'dz': 'الجزائر', 'ma': 'المغرب', 'tn': 'تونس', 'mr': 'موريتانيا',
+                'dj': 'جيبوتي', 'so': 'الصومال', 'km': 'جزر القمر'
+            };
+            return map[countryCode] || 'دولة عربية';
+        }
+
+        /* ======== المنطق الرئيسي ======== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const userData = getQueryParams();
+            
+            // 1. التحقق من وجود البيانات الأساسية (بما في ذلك الجنس والدولة)
+            if (!userData.name || !userData.day || !userData.month || !userData.year || !userData.gender || !userData.country || !isValidDate(userData.day, userData.month, userData.year)) {
+                // إذا كانت البيانات غير كاملة أو غير صالحة، عرض رسالة خطأ
+                showMessageBox("🚨 بيانات المستخدم غير كاملة (الاسم، تاريخ الميلاد، الجنس، أو الدولة مفقودة). الرجاء العودة للصفحة الرئيسية وإدخال البيانات أولاً.", true);
+                return;
+            }
+
+            // 2. ربط أزرار المشاركة (تم تحديثها لتشمل الاسم الجديد)
+            document.getElementById('copyBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                // إزالة الأقواس والعبارة الختامية لتسهيل النسخ
+                navigator.clipboard.writeText(shareData.text.replace(/\*/g, '').replace(/ اكتشف شريكك الآن: .*/, '')).then(() => {
+                    showMessageBox('✅ تم نسخ رسالة النتيجة إلى الحافظة', false);
+                }).catch(() => {
+                    showMessageBox('فشل النسخ. يرجى النسخ يدوياً.', true);
+                });
+            });
+
+            document.getElementById('whatsappBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+            });
+
+            document.getElementById('twitterBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                const tweetText = shareData.text.replace(/ اكتشف شريكك الآن: .*/, '').replace(/\*/g, '') + ` ${shareData.hashtag}`;
+                window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(window.location.href.split('?')[0]), '_blank');
+            });
+
+            document.getElementById('facebookBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                const quote = shareData.text.replace(/ اكتشف شريكك الآن: .*/, '').replace(/\*/g, '');
+                // نحذف المعاملات من URL قبل المشاركة لتوجيه الناس للصفحة الرئيسية التي ستحتوي على زر المفاجأة
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href.split('?')[0])}&quote=${encodeURIComponent(quote)}`, '_blank');
+            });
+
+            document.getElementById('telegramBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href.split('?')[0])}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+            });
+            
+            // 3. بدء عملية تحليل النتيجة
+            startFlow(userData);
+        });
+
+        /* إظهار رسالة مخصصة (بديل لـ alert) */
+        function showMessageBox(message, isError = false) {
+            let msgBox = document.getElementById('customMessageBox');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.id = 'customMessageBox';
+                msgBox.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: ${isError ? '#ff4d4d' : 'linear-gradient(90deg, #8a2be2, #00ffff)'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+                    opacity: 0;
+                    transition: opacity 0.5s, transform 0.5s;
+                    z-index: 10001;
+                    font-weight: 700;
+                    max-width: 90%;
+                `;
+                document.body.appendChild(msgBox);
+            }
+            
+            msgBox.textContent = message;
+            msgBox.style.opacity = 1;
+            msgBox.style.transform = 'translate(-50%, 0)';
+
+            setTimeout(() => {
+                msgBox.style.opacity = 0;
+                msgBox.style.transform = 'translate(-50%, -20px)';
+            }, 4000);
+        }
+
+        /* تنفيذ تتابع التشغيل التلقائي */
+        function startFlow(userData) {
+            
+            // 1. إظهار رسالة التحليل مع العداد
+            const analyzingMsg = document.getElementById('analyzingMsg');
+            const countdownTimer = document.getElementById('countdownTimer');
+
+            analyzingMsg.style.display = 'flex'; 
+
+            let timeLeft = ANALYZING_DURATION;
+            countdownTimer.textContent = timeLeft;
+            
+            // 2. بدء العد التنازلي
+            const countdownInterval = setInterval(() => {
+                timeLeft--;
+                countdownTimer.textContent = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    
+                    // 3. إخفاء رسالة التحليل وعرض النتيجة
+                    analyzingMsg.style.display = 'none';
+                    showResult(userData);
+                }
+            }, 1000); 
+        }
+
+        /* توليد النتيجة وعرضها */
+        function showResult(userData) {
+            
+            const userZodiac = getZodiacSign(userData.day, userData.month);
+            const countryCode = userData.country;
+            const userGender = userData.gender;
+
+            if (!userZodiac) {
+                document.getElementById('loverName').textContent = "🚨 خطأ: لم يتم تحديد البرج.";
+                return;
+            }
+
+            // 1. تحديد بيانات الشريك
+            const countryData = namesByCountryAndZodiac[countryCode] || namesByCountryAndZodiac.default;
+            const zodiacData = countryData[userZodiac];
+
+            let potentialNames = [];
+            let nameType = '';
+
+            // اختيار قائمة الأسماء بناءً على جنس المستخدم (نحن نبحث عن الجنس المعاكس)
+            if (userGender === 'male') {
+                potentialNames = zodiacData.female;
+                nameType = 'الحبيبة';
+            } else if (userGender === 'female') {
+                potentialNames = zodiacData.male;
+                nameType = 'الحبيب';
+            } else {
+                // في حالة عدم تحديد الجنس أو جنس غير متوقع، نستخدم القائمة الافتراضية
+                potentialNames = zodiacData.male.concat(zodiacData.female);
+                nameType = 'الشريك';
+            }
+            
+            // اختيار اسم عشوائي من القائمة
+            const selectedName = potentialNames[Math.floor(Math.random() * potentialNames.length)];
+            const partnerTraits = zodiacData.traits;
+            const countryName = getCountryName(countryCode);
+
+
+            // 2. تحديث رسالة التحليل
+            const analysisLine = `مرحباً ${userData.name}! برجك هو *${userZodiac}*، واسم ${nameType} المتوافق معك من ${countryName} هو الأقوى فلكياً. قلبك لن يخطئ!`;
+
+            const nameEl = document.getElementById('loverName'); // اسم الحبيب
+            const traitsDisplayEl = document.getElementById('traitsDisplay'); // صفات الشريك
+            const countryLineEl = document.getElementById('countryLine'); // رسالة التحليل
+
+            nameEl.textContent = '';
+            traitsDisplayEl.textContent = '';
+            countryLineEl.textContent = '';
+            
+            // التأثير الاحترافي (الكتابة التدريجية)
+            typeWriter(nameEl, selectedName, 70, () => {
+                // عرض نوع المفاجأة والرسالة التحليلية فوراً
+                traitsDisplayEl.textContent = `صفات شريكك: ${partnerTraits}`;
+                
+                // استخدام innerHTML لإضافة الوسوم لتنسيق النص الذي يتم جلبه
+                countryLineEl.innerHTML = analysisLine
+                    .replace(`*${userZodiac}*`, `<span style="color: #ff007f; font-weight: 700;">${userZodiac}</span>`)
+                    .replace(`${userData.name}!`, `<span style="color: #00ffff; font-weight: 700;">${userData.name}</span>!`)
+                    .replace(countryName, `<span style="color: #ffd700; font-weight: 700;">${countryName}</span>`);
+                
+                document.getElementById('resultBox').style.display = 'block';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>🌌 نسختك الكونية (الذات العليا) - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية القوة والغموض (أرجواني/داكن) */
+            background: radial-gradient(circle at center, #110022 10%, #000 90%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ✨ خلفية الشعار الغامض كما في الصفحة الرئيسية */
+        body::before {
+            content: "";
+            background: url('https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png') center/280px no-repeat;
+            opacity: 0.07;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* 🌟 تنسيق الشعار في أعلى النموذج 🌟 */
+        #logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.4); /* توهج بنفسجي */
+        }
+
+        /* 🌌 نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3;
+            z-index: -2;
+        }
+
+        @keyframes moveStars {
+            from {
+                background-position: 0 0
+            }
+
+            to {
+                background-position: 10000px 10000px
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 15px;
+            z-index: 2;
+            position: relative;
+            padding: 40px 12px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            padding: 22px;
+            border-radius: 14px;
+            width: 360px;
+            max-width: 95%;
+            text-align: center;
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            /* ألوان الإلهام (برتقالي + وردي/بنفسجي) */
+            background: linear-gradient(90deg, #ff8c00, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 140, 0, 0.3);
+        }
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            /* ألوان الإلهام */
+            background: linear-gradient(90deg, #ff8c00, #ff007f);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+        }
+
+        #resultBox {
+            /* تعديل العرض ليصبح أكبر وأكثر احترافية */
+            display: none;
+            margin-top: 18px;
+            background: linear-gradient(145deg, #180510, #0a0307);
+            padding: 30px 22px; /* زيادة التباعد الداخلي */
+            border-radius: 18px; /* حواف أكثر استدارة */
+            max-width: 500px; /* زيادة العرض */
+            width: 95%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 140, 0, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+        }
+        
+        /* شاشة التحميل (احترافية) */
+        #loadingScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #40e0d0; /* لون تركواز */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ------------------------------------------------ */
+        /* 🌌 أيقونة الكون زخرفية متوهجة في الخلفية */
+        /* ------------------------------------------------ */
+        #resultBox::before {
+            content: "🌌"; /* أيقونة الكون */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px; /* حجم كبير جداً */
+            color: rgba(138, 43, 226, 0.1); /* بنفسجي شفاف */
+            text-shadow: 0 0 50px rgba(138, 43, 226, 0.6); 
+            z-index: 1;
+        }
+
+        /* ------------------------------------------------ */
+        /* 🌟 عنوان النسخة (العرض الأساسي) */
+        /* ------------------------------------------------ */
+        #cosmicTitleDisplay {
+            /* العنوان */
+            font-size: 32px; 
+            font-weight: 700;
+            color: #40e0d0; /* لون تركواز للإلهام */
+            text-shadow: 0 0 15px #40e0d0, 0 0 30px #00ced1; 
+            display: inline-block;
+            min-height: 40px; 
+            margin-bottom: 5px;
+            line-height: 1.4;
+            white-space: normal;
+            overflow: visible;
+            position: relative; /* ليكون فوق الزخرفة */
+            z-index: 2;
+        }
+        /* وصف النسخة */
+        #traitsDisplay {
+            /* الوصف */
+            margin-top: 20px;
+            color: #ffd700; /* لون ذهبي */
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 1.6;
+            white-space: normal;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* رسالة المستخدم */
+        #userInfoDisplay {
+            margin-top: 15px;
+            color: #c7a7e7; /* بنفسجي فاتح */
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            padding-bottom: 15px;
+        }
+
+        /* 📢 تنسيق رسالة التحليل */
+        #analysisMsg {
+            margin-top: 8px;
+            color: #d8bfd8; /* لون فاتح بنفسجي */
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            font-size: 14px;
+        }
+        
+        /* تلوين أزرار المشاركة بلون الخلفية الغامق */
+        .share {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .share button {
+            width: calc(50% - 5px); /* زرين في الصف */
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            box-shadow: none;
+            font-size: 15px;
+        }
+
+        .share button:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+            border: 1px solid #ff007f; /* إطار وردي عند التحويم */
+            background: rgba(255, 0, 127, 0.1);
+        }
+        
+        .yt-subscribe {
+            display: block;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ff0000, #ff007f); 
+            color: #fff;
+            font-weight: 700;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .yt-subscribe:hover {
+            opacity: 0.9;
+            transform: scale(1.01);
+        }
+        
+        .return-btn {
+            text-decoration: none;
+            display: inline-block;
+            background: linear-gradient(90deg,#ffb700,#00ffff);
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 183, 0, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .return-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 20px rgba(255, 183, 0, 0.6);
+        }
+        
+        /* تناسب الشاشة الصغيرة */
+        @media (max-width: 480px) {
+            #resultBox {
+                padding: 20px 15px;
+            }
+            #cosmicTitleDisplay {
+                font-size: 26px;
+            }
+            .share button {
+                width: 100%; /* زر واحد في الصف على الجوال */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <!-- شاشة التحميل الأولية -->
+    <div id="loadingScreen">
+        <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" />
+        <div class="spinner"></div>
+        <div id="loadingMsg" style="font-size: 18px; color: #40e0d0;">جاري جلب بياناتك الكونية من البوابة الرئيسية...</div>
+    </div>
+
+    <!-- صندوق عرض النتيجة -->
+    <div class="container">
+        <div id="resultBox" aria-live="polite">
+            <h2 style="font-size: 20px; color: #ff8c00;">🎉 تهانينا! نسختك الكونية (الذات العليا) هي:</h2>
+            <div id="cosmicTitleDisplayWrapper">
+                <div id="cosmicTitleDisplay" class="typing">...</div>
+            </div>
+            <div id="userInfoDisplay"></div>
+            <div id="traitsDisplay"></div> 
+            <div id="analysisMsg"></div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> مشاركة عبر واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> مشاركة عبر فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> مشاركة عبر تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> مشاركة عبر تليجرام</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ النتيجة</button>
+                <!-- حذف زر سناب شات لعدم وجود طريقة مشاركة سهلة -->
+            </div>
+
+            <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+            </a>
+            <div style="height:8px"></div>
+            <a href="index.html" class="return-btn">🔮 العودة إلى البوابة السحرية</a>
+        </div>
+    </div>
+    
+    <script>
+        /* ======== خريطة النسخة الكونية (Cosmic Version) ======== */
+        const cosmicVersionMap = {
+            'الحمل': { 
+                title: 'المحارب الكوني', 
+                description: 'أنت الطاقة الخام التي تبدأ كل شيء. نسختك الأسمى هي البداية التي لا تعرف الخوف ولا تستسلم للملل.'
+            },
+            'الثور': { 
+                title: 'سيد الوفرة', 
+                description: 'أنت الإرساء والثبات. نسختك الأسمى هي من يجسد الأحلام إلى واقع ملموس ويحكم مملكته بهدوء وثقة.'
+            },
+            'الجوزاء': { 
+                title: 'العقل الطائر', 
+                description: 'أنت جسر المعرفة. نسختك الأسمى هي من يربط الأفكار المتناثرة ويحولها إلى حكمة صافية ويشاركها بنور.'
+            },
+            'السرطان': { 
+                title: 'الحارس الروحي', 
+                description: 'أنت النبع العاطفي. نسختك الأسمى هي من يوفر الأمان للجميع، ويستخدم حدسه كبوصلة للرعاية والحماية.'
+            },
+            'الأسد': { 
+                title: 'ملك النجوم', 
+                description: 'أنت الضوء الساطع. نسختك الأسمى هي من يقود بالإلهام والكرم، ويضيء طريق الآخرين بثقته دون غرور.'
+            },
+            'العذراء': { 
+                title: 'مهندس النظام', 
+                description: 'أنت تفاصيل الكون. نسختك الأسمى هي من يحول الفوضى إلى تناغم، ويجد السلام في خدمة العالم بذكاء ودقة.'
+            },
+            'الميزان': { 
+                title: 'نسمة العدل', 
+                description: 'أنت التوازن الأبدي. نسختك الأسمى هي من يرى الجمال في كل شيء، ويحقق الانسجام بين القوة واللطف.'
+            },
+            'العقرب': { 
+                title: 'الظل المتحول', 
+                description: 'أنت قوة الحياة والموت. نسختك الأسمى هي من يعيد بناء نفسه بعد كل سقوط، ويكشف الحقيقة بجرأة لا تلين.'
+            },
+            'القوس': { 
+                title: 'الفيلسوف الحر', 
+                description: 'أنت التوسع والأفق. نسختك الأسمى هي من لا يقيده مكان ولا فكرة، ينشر التفاؤل والحكمة في كل رحلة.'
+            },
+            'الجدي': { 
+                title: 'هرم الصبر', 
+                description: 'أنت البنية والقوة. نسختك الأسمى هي من يبني الإنجازات خطوة بخطوة، ويتحمل المسؤولية ليصبح مرجعاً للقوة.'
+            },
+            'الدلو': { 
+                title: 'رائد المستقبل', 
+                description: 'أنت الموجة القادمة. نسختك الأسمى هي من يفكر خارج حدود الزمان والمكان، ويستخدم ابتكاره لخدمة الجماعة.'
+            },
+            'الحوت': { 
+                title: 'نبع الإلهام', 
+                description: 'أنت العمق والروح. نسختك الأسمى هي من يغوص في عالم الأحلام ليخرج بالإلهام، ويعالج العالم بتعاطفه اللامحدود.'
+            }
+        };
+
+
+        /* ======== مؤثر الكتابة التدريجي ======== */
+        function typeWriter(element, text, delay = 50, callback) {
+            element.textContent = '';
+            element.classList.add('typing');
+            let i = 0;
+            const t = setInterval(() => {
+                element.textContent += text.charAt(i) || '';
+                i++;
+                if (i >= text.length) {
+                    clearInterval(t);
+                    element.classList.remove('typing');
+                    if (typeof callback === 'function') callback();
+                }
+            }, delay);
+        }
+
+        /* دالة تحديد البرج الفلكي (كما هي) */
+        function getZodiacSign(day, month) {
+            day = parseInt(day, 10); month = parseInt(month, 10);
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'الحمل';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'الثور';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'الجوزاء';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'السرطان';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'الأسد';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'العذراء';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'الميزان';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'العقرب';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'القوس';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'الجدي';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'الدلو';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'الحوت';
+            return null;
+        }
+
+        /* جلب بيانات المستخدم من الصفحة الرئيسية (localStorage) */
+        function getUserData() {
+            const data = {};
+            const fields = ['userName', 'day', 'month', 'year', 'gender', 'country'];
+            let missingData = false;
+            
+            fields.forEach(id => {
+                const value = localStorage.getItem('gox_' + id);
+                if (value) {
+                    data[id] = value;
+                } else {
+                    // إذا كان هناك بيانات مفقودة، لا يمكننا إظهار النتيجة
+                    missingData = true;
+                }
+            });
+            
+            if (missingData || !data.day || !data.month) {
+                return null;
+            }
+
+            return data;
+        }
+
+        /* دوال المشاركة المعدلة لتبادل النتيجة */
+        function getShareMessage(userData) {
+            const cosmicTitle = document.getElementById('cosmicTitleDisplay').textContent.trim();
+            const description = document.getElementById('traitsDisplay').textContent.trim();
+            const userZodiac = getZodiacSign(userData.day, userData.month) || 'برجي';
+            const url = window.location.href;
+
+            if (!cosmicTitle || cosmicTitle === '...') {
+                return {
+                    text: `🌌 اكتشف نسختك الكونية (الذات العليا) من النجوم! جرب الآن: ${url}`,
+                    hashtag: '#Goxmino #الذات_العليا'
+                };
+            }
+
+            const message = `🌟 برج *${userZodiac}*: نسختي الكونية هي *${cosmicTitle}*! الوصف: ${description}. اكتشف نسختك: ${url}`;
+
+            return {
+                text: message,
+                hashtag: '#تحليل_فلكي_عميق'
+            };
+        }
+        
+        // جلب أسماء الدول لعرضها (لأننا حذفنا قائمة الاختيار)
+        function getCountryName(code) {
+            const countries = [
+                { code: "sa", name: "السعودية" }, { code: "eg", name: "مصر" },
+                { code: "ae", name: "الإمارات" }, { code: "kw", name: "الكويت" },
+                { code: "qa", name: "قطر" }, { code: "bh", name: "البحرين" },
+                { code: "om", name: "عُمان" }, { code: "jo", name: "الأردن" },
+                { code: "lb", name: "لبنان" }, { code: "sy", name: "سوريا" },
+                { code: "iq", name: "العراق" }, { code: "ps", name: "فلسطين" },
+                { code: "ye", name: "اليمن" }, { code: "sd", name: "السودان" },
+                { code: "ly", name: "ليبيا" }, { code: "dz", name: "الجزائر" },
+                { code: "ma", name: "المغرب" }, { code: "tn", name: "تونس" },
+                { code: "mr", name: "موريتانيا" }, { code: "dj", name: "جيبوتي" },
+                { code: "so", name: "الصومال" }, { code: "km", name: "جزر القمر" }
+            ];
+            const country = countries.find(c => c.code === code);
+            return country ? country.name : 'دولة غير محددة';
+        }
+
+
+        /* توليد النتيجة وكتابة الوصف */
+        function showResult(userData) {
+            // إخفاء شاشة التحميل
+            document.getElementById('loadingScreen').style.display = 'none';
+            document.querySelector('.container').style.minHeight = '100vh'; // التأكد من تمركز النتيجة
+
+            if (!userData) {
+                // في حالة عدم وجود بيانات، عرض رسالة خطأ
+                document.getElementById('resultBox').innerHTML = `
+                    <h2 style="color: #ff007f;">⚠️ خطأ في البيانات</h2>
+                    <p style="margin-top: 15px;">لم يتم العثور على بيانات المستخدم المطلوبة في التخزين المحلي. يرجى العودة إلى الصفحة الرئيسية (<a href="index.html" style="color: #40e0d0; text-decoration: underline;">index.html</a>) وإكمال النموذج.</p>
+                    <a href="index.html" class="return-btn">العودة للنموذج 📝</a>
+                `;
+                document.getElementById('resultBox').style.display = 'block';
+                return;
+            }
+
+            const userZodiac = getZodiacSign(userData.day, userData.month);
+            
+            if (!userZodiac || !cosmicVersionMap[userZodiac]) {
+                // حالة تاريخ ميلاد غير صحيح أو برج مفقود
+                document.getElementById('resultBox').innerHTML = `
+                    <h2 style="color: #ff007f;">⚠️ خطأ في التاريخ</h2>
+                    <p style="margin-top: 15px;">عفواً، لا يمكننا حساب نسختك الكونية. قد يكون تاريخ الميلاد غير صالح. يرجى العودة إلى الصفحة الرئيسية والتحقق من البيانات.</p>
+                    <a href="index.html" class="return-btn">العودة للنموذج 📝</a>
+                `;
+                document.getElementById('resultBox').style.display = 'block';
+                return;
+            }
+
+            // 1. تحديد النسخة الكونية والوصف
+            const cosmicInfo = cosmicVersionMap[userZodiac];
+            const cosmicTitle = cosmicInfo.title;
+            const description = cosmicInfo.description;
+
+            // 2. تحديث رسالة التحليل النهائية
+            const analysisLine = `هذه النسخة تتناغم مع طاقة برجك (${userZodiac}) وهي أعلى إمكاناتك في الكون.`;
+
+            // 3. عرض بيانات المستخدم المحفوظة
+            const countryName = getCountryName(userData.country);
+            document.getElementById('userInfoDisplay').innerHTML = `
+                ${userData.userName} (${userData.gender === 'male' ? 'ذكر' : 'أنثى'})، تاريخ الميلاد: ${userData.day}/${userData.month}/${userData.year}، من ${countryName}.
+            `;
+
+            const cosmicTitleEl = document.getElementById('cosmicTitleDisplay');
+            const traitsDisplayEl = document.getElementById('traitsDisplay');
+            const analysisMsgEl = document.getElementById('analysisMsg');
+
+            // 4. الكتابة التدريجية للعنوان (تأثير احترافي)
+            typeWriter(cosmicTitleEl, cosmicTitle, 70, () => {
+                // 5. عرض الوصف والتحليل فوراً
+                traitsDisplayEl.textContent = description;
+                analysisMsgEl.textContent = `🌟 ${analysisLine}`;
+                document.getElementById('resultBox').style.display = 'block';
+            });
+            
+            // تحديث أزرار المشاركة
+            attachShareListeners(userData);
+        }
+        
+        /* إرفاق مستمعي أحداث المشاركة */
+        function attachShareListeners(userData) {
+            document.getElementById('copyBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                // إزالة * عند النسخ
+                navigator.clipboard.writeText(shareData.text.replace(/\*/g, '').replace(/ اكتشف نسختك: .*/, '')).then(() => {
+                    // استخدام رسالة بدلاً من alert
+                    document.getElementById('analysisMsg').textContent = '✅ تم نسخ رسالة النتيجة إلى الحافظة!';
+                    setTimeout(() => {
+                        document.getElementById('analysisMsg').textContent = `🌟 هذه النسخة تتناغم مع طاقة برجك (${getZodiacSign(userData.day, userData.month)}) وهي أعلى إمكاناتك في الكون.`;
+                    }, 3000);
+                });
+            });
+
+            document.getElementById('whatsappBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+            });
+
+            document.getElementById('twitterBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                const tweetText = shareData.text.replace(/ اكتشف نسختك: .*/, '').replace(/\*/g, '') + ` ${shareData.hashtag}`;
+                window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(window.location.href), '_blank');
+            });
+
+            document.getElementById('facebookBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                const quote = shareData.text.replace(/ اكتشف نسختك: .*/, '').replace(/\*/g, '');
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(quote)}`, '_blank');
+            });
+
+            document.getElementById('telegramBtn').addEventListener('click', () => {
+                const shareData = getShareMessage(userData);
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+            });
+        }
+
+        /* المنطق الرئيسي عند تحميل الصفحة */
+        document.addEventListener('DOMContentLoaded', () => {
+            // محاكاة عملية التحليل القصيرة
+            setTimeout(() => {
+                const userData = getUserData();
+                showResult(userData);
+            }, 1000); // 1 ثانية لإظهار شاشة التحميل الاحترافية
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>❓ هل أنت مسحور؟ تحليل الطاقة - Goxmino</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* خلفية الغموض والتحليل (قرمزي/داكن) */
+            background: radial-gradient(circle at center, #180510 10%, #000 90%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        /* ✨ خلفية الشعار الغامض */
+        body::before {
+            content: "";
+            background: url('https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png') center/280px no-repeat;
+            opacity: 0.07;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* 🌌 نجوم متحركة */
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Crect width='280' height='280' fill='black'/%3E%3Cg fill='white' opacity='0.8'%3E%3Ccircle cx='15' cy='20' r='1'/%3E%3Ccircle cx='60' cy='35' r='0.8'/%3E%3Ccircle cx='110' cy='15' r='1'/%3E%3Ccircle cx='150' cy='55' r='0.9'/%3E%3Ccircle cx='200' cy='25' r='1'/%3E%3Ccircle cx='250' cy='45' r='0.7'/%3E%3Ccircle cx='35' cy='90' r='1'/%3E%3Ccircle cx='85' cy='75' r='0.8'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='175' cy='80' r='0.7'/%3E%3Ccircle cx='220' cy='100' r='1'/%3E%3Ccircle cx='265' cy='85' r='0.9'/%3E%3Ccircle cx='20' cy='150' r='0.9'/%3E%3Ccircle cx='70' cy='130' r='1'/%3E%3Ccircle cx='120' cy='155' r='0.8'/%3E%3Ccircle cx='160' cy='135' r='1'/%3E%3Ccircle cx='210' cy='160' r='0.8'/%3E%3Ccircle cx='255' cy='140' r='1'/%3E%3Ccircle cx='40' cy='200' r='0.8'/%3E%3Ccircle cx='95' cy='185' r='1'/%3E%3Ccircle cx='145' cy='210' r='0.7'/%3E%3Ccircle cx='185' cy='190' r='1'/%3E%3Ccircle cx='230' cy='215' r='0.9'/%3E%3Ccircle cx='270' cy='195' r='0.8'/%3E%3Ccircle cx='55' cy='245' r='1'/%3E%3Ccircle cx='105' cy='230' r='0.8'/%3E%3Ccircle cx='150' cy='255' r='1'/%3E%3Ccircle cx='195' cy='235' r='0.8'/%3E%3Ccircle cx='240' cy='255' r='1'/%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: moveStars 60s linear infinite;
+            opacity: .3; z-index: -2;
+        }
+        @keyframes moveStars { from { background-position: 0 0 } to { background-position: 10000px 10000px } }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 25px; /* زيادة الفجوة */
+            z-index: 2;
+            position: relative;
+            padding: 40px 15px;
+        }
+
+        /* 🌟 تنسيق الشعار العلوي 🌟 */
+        #logo {
+            width: 130px; /* تصغير الشعار قليلاً */
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.5); /* توهج وردي أقوى */
+            margin-bottom: 5px; /* تقليل المسافة */
+        }
+
+        /* ---------------------------------- */
+        /* ✨ --- صندوق النتيجة الاحترافي --- ✨ */
+        /* ---------------------------------- */
+        #resultBox {
+            background: linear-gradient(155deg, rgba(40, 5, 30, 0.7) 0%, rgba(10, 3, 7, 0.8) 100%); /* تدرج أعمق */
+            backdrop-filter: blur(12px);
+            padding: 30px; /* زيادة الحشو الداخلي */
+            border-radius: 20px; /* زوايا أكثر دائرية */
+            max-width: 500px;
+            width: 95%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(255, 0, 127, 0.1);
+            border: 1px solid rgba(255, 0, 127, 0.3); /* إطار وردي خفيف */
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            /* إضافة انتقال ناعم للظهور. تأخير 7.5 ثانية (7s للعد + 0.5s لظهور النتيجة) */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInResult 0.8s 7.5s ease-out forwards;
+        }
+
+        @keyframes fadeInResult {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* خط فاصل علوي متوهج */
+        #resultBox::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff007f, transparent);
+            box-shadow: 0 0 10px #ff007f;
+        }
+        
+        #resultBox h2 {
+            font-size: 16px; /* تصغير العنوان قليلاً */
+            color: #ff8c00; /* لون برتقالي */
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1px; /* تباعد الحروف */
+        }
+
+        #userNameDisplay {
+            font-size: 24px;
+            font-weight: 700;
+            color: #e0d4ff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+        }
+
+        /* النتيجة الرئيسية (نعم/لا) */
+        #resultText {
+            font-size: 72px; /* حجم ضخم جداً */
+            font-weight: 900; /* أثقل وزن */
+            line-height: 1.1;
+            margin-bottom: 10px;
+            /* اللون والتوهج يتم تحديدهما بواسطة JS */
+            transition: color 0.5s, text-shadow 0.5s;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* العبارة المصاحبة */
+        #resultPhrase {
+            font-size: 18px;
+            color: #ffd700; /* ذهبي */
+            margin-bottom: 25px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* رسالة تحليل البرج */
+        #zodiacAnalysis {
+            font-size: 14px;
+            color: #d8bfd8; /* بنفسجي فاتح */
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            margin-top: 20px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 5;
+        }
+        #zodiacAnalysis strong {
+            color: #ff8c00; /* برتقالي */
+        }
+        
+        /* تأثير الخلفية المتحرك داخل صندوق النتيجة */
+        #resultBox .background-effect {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at bottom left, rgba(255, 0, 127, 0.1), transparent 40%),
+                        radial-gradient(circle at top right, rgba(255, 140, 0, 0.08), transparent 50%);
+            opacity: 0.5;
+            animation: rotateEffect 20s linear infinite;
+            z-index: 1;
+        }
+        @keyframes rotateEffect {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* تنسيق أزرار المشاركة */
+        .share {
+            margin-top: 30px;
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .share button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s, border-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .share button i {
+            font-size: 16px;
+        }
+        .share button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffd700;
+        }
+
+        /* زر الاشتراك والعودة */
+        .action-buttons {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 5;
+        }
+        .yt-subscribe, .return-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .yt-subscribe {
+            background: linear-gradient(90deg, #ff0000, #ff8c00); 
+             box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+        }
+         .return-btn {
+            background: linear-gradient(90deg, #8a2be2, #4a00e0); /* بنفسجي أعمق */
+             box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+         }
+        .yt-subscribe:hover, .return-btn:hover {
+             transform: translateY(-3px);
+             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+         }
+         
+        /* رسالة التحميل (إذا لزم الأمر) */
+         #loadingMsg {
+            color: #ffb6c1;
+            font-size: 18px;
+            font-weight: 700;
+            transition: opacity 0.5s;
+         }
+
+        /* ⏳ عداد التحليل الجديد ⏳ */
+         #counterDisplay {
+            font-size: 70px;
+            font-weight: 900;
+            color: #ffd700;
+            margin-top: 20px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            /* إضافة تأثير ظهور للعداد */
+            opacity: 0;
+            animation: fadeInCounter 0.5s ease-out forwards;
+        }
+        @keyframes fadeInCounter {
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <div class="container">
+        <img id="logo" src="https://raw.githubusercontent.com/GOXMINO/GOXMINO/refs/heads/main/%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B1.png" alt="شعار Goxmino - العين السحرية" />
+
+        <div id="loadingMsg">🔮 جاري استحضار البيانات الكونية...</div>
+        <div id="counterDisplay" style="display: none;"></div>
+        
+        <div id="resultBox" style="display: none;">
+            <div class="background-effect"></div> 
+            <h2>💥 نتيجة التحليل الروحي لـ:</h2>
+            <div id="userNameDisplay">...</div> 
+            
+            <div id="resultText">...</div> 
+            <div id="resultPhrase">...</div> 
+            
+            <div id="zodiacAnalysis">
+                تحليل برجك (<strong>...</strong>) يشير إلى حالة طاقتك الروحية.
+            </div>
+
+            <div class="share" aria-label="مشاركة النتيجة">
+                <button id="whatsappBtn" class="whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+                <button id="facebookBtn" class="facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+                <button id="twitterBtn" class="twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+                <button id="telegramBtn" class="telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+                <button id="snapchatBtn" class="snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
+                <button id="copyBtn" class="copy"><i class="fa-solid fa-copy"></i> نسخ</button>
+            </div>
+
+            <div class="action-buttons">
+                <a class="yt-subscribe" href="https://www.youtube.com/@Goxmino-arabic" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i> اشترك في قناة Goxmino
+                </a>
+                <a href="index.html" class="return-btn">
+                     🔮 العودة إلى البوابة السحرية
+                </a>
+            </div>
+        </div>
+        
+
+
+    </div>
+
+    <script>
+        /* ======== خريطة منطق السحر (Yes/No Logic) - كما هي ======== */
+        const bewitchedLogicMap = {
+            'الحمل': { yes: { text: 'نعم', phrase: 'طاقتك النارية تظهر ارتباكاً. ابحث عن مهدئ لطاقتك.' }, no: { text: 'لا', phrase: 'طاقتك صافية كالشمس! حافظ على حيويتك وقوتك.' } },
+            'الثور': { yes: { text: 'نعم', phrase: 'تشعر بثقل غير مبرر. ركز على التخلص من الأعباء المادية.' }, no: { text: 'لا', phrase: 'استقرارك الروحي يحمي هالتك. استمر في بناء أمانك.' } },
+            'الجوزاء': { yes: { text: 'نعم', phrase: 'تشتت الأفكار يفتح ثغرات في هالتك. نظّم عقلك أولاً.' }, no: { text: 'لا', phrase: 'مرونة عقلك تحصينك. لا يمكن لأي طاقة أن تسيطر عليك.' } },
+            'السرطان': { yes: { text: 'نعم', phrase: 'طاقتك المائية تستقبل كل الذبذبات. قم بتحصين مكان سكنك.' }, no: { text: 'لا', phrase: 'حدسك القوي درعك الواقي. استمع لصوتك الداخلي.' } },
+            'الأسد': { yes: { text: 'نعم', phrase: 'تألقك يجذب عيون الحسد بقوة. تخلص من أي مظاهر للمبالغة.' }, no: { text: 'لا', phrase: 'ثقتك بنفسك حصنك المنيع. لا تخف من المضي قدماً.' } },
+            'العذراء': { yes: { text: 'نعم', phrase: 'القلق المفرط يجعلك عرضة للتأثيرات الخارجية. ركز على التهدئة.' }, no: { text: 'لا', phrase: 'عقليتك العملية تحصّنك. استمر في التنظيم والتحليل الهادئ.' } },
+            'الميزان': { yes: { text: 'نعم', phrase: 'طاقتك غير المتوازنة تظهر خللاً. حان وقت استعادة التناغم.' }, no: { text: 'لا', phrase: 'طاقتك في حالة توازن تام. واصل السعي للعدل والسلام.' } },
+            'العقرب': { yes: { text: 'نعم', phrase: 'هالتك العميقة تكشف عن طاقة خارجية متسللة. قم بالتطهير الروحي.' }, no: { text: 'لا', phrase: 'قوتك الداخلية تحول أي طاقة سلبية إلى إيجابية.' } },
+            'القوس': { yes: { text: 'نعم', phrase: 'التشتت في أهدافك يضعف حمايتك. عد إلى المسار الصحيح.' }, no: { text: 'لا', phrase: 'تفاؤلك المطلق يحميك من كل سوء. لا شيء يوقفك.' } },
+            'الجدي': { yes: { text: 'نعم', phrase: 'طاقتك تظهر مقاومة غير صحية للتغيير. كن أكثر مرونة.' }, no: { text: 'لا', phrase: 'صلابتك وعملك الجاد يجعلك محصناً ضد أي تأثير.' } },
+            'الدلو': { yes: { text: 'نعم', phrase: 'طاقتك القوية وغير التقليدية تجذب طاقات معارضة. ابتعد عن التجمعات السلبية.' }, no: { text: 'لا', phrase: 'وعيك المرتفع يحصّنك بالكامل. استمر في رؤيتك المستقبلية.' } },
+            'الحوت': { yes: { text: 'نعم', phrase: 'أحلامك ويقظتك تختلطان. تحتاج إلى أرضية أكثر ثباتاً اليوم.' }, no: { text: 'لا', phrase: 'عالمك الروحي هو تحصينك. اترك الأمور لقوة الحدس.' } }
+        };
+
+        /* ======== الدوال المساعدة ======== */
+        // دالة قراءة البيانات من الرابط
+        function getUserDataFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                name: params.get('name') || 'زائر', // اسم افتراضي
+                gender: params.get('gender'),
+                day: params.get('day'),
+                month: params.get('month'),
+                year: params.get('year'),
+                country: params.get('country')
+            };
+        }
+
+        // دالة تحديد البرج الفلكي (كما هي)
+        function getZodiacSign(day, month) {
+            // ... (نفس الكود السابق لدالة getZodiacSign) ...
+             day = parseInt(day, 10); month = parseInt(month, 10);
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return 'الحمل';
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return 'الثور';
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return 'الجوزاء';
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return 'السرطان';
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return 'الأسد';
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return 'العذراء';
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return 'الميزان';
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return 'العقرب';
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return 'القوس';
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return 'الجدي';
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return 'الدلو';
+            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return 'الحوت';
+            return null;
+        }
+        
+        // دالة عرض رسالة بسيطة
+        function showMessageBox(message) {
+            // ... (يمكن نسخ كود showMessageBox من index.html إذا أردت نفس الشكل) ...
+             alert(message); // استخدام alert مؤقتًا للتبسيط
+        }
+
+
+        /* ======== دوال المشاركة المعدلة ======== */
+        function getShareMessage(userData, resultData) {
+            const url = window.location.origin + window.location.pathname; // رابط نظيف بدون بيانات
+
+            if (!resultData || !resultData.resultText) {
+                return {
+                    text: `❓ هل أنت مسحور؟ اكتشف حالة طاقتك الروحية الآن مع Goxmino: ${url}`,
+                    hashtag: '#Goxmino #تحليل_الطاقة'
+                };
+            }
+            
+            // استخدام اسم المستخدم في الرسالة
+            const message = `💥 يا ${userData.name || 'صديقي'}، نتيجة تحليلي الروحي: *${resultData.resultText}*! (${resultData.resultPhrase}). اكتشف حالتك الروحية مع Goxmino: ${url}`;
+
+            return {
+                text: message,
+                hashtag: '#طاقة_البرج_Goxmino'
+            };
+        }
+
+        // دالة جديدة لبدء العداد
+        function startCountdown(duration, onComplete, onTick) {
+            let timer = duration;
+            const interval = setInterval(() => {
+                onTick(timer);
+                timer--;
+
+                if (timer < 0) {
+                    clearInterval(interval);
+                    onComplete();
+                }
+            }, 1000);
+        }
+
+        /* ======== المنطق الرئيسي عند تحميل الصفحة ======== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const userData = getUserDataFromURL();
+            const loadingMsg = document.getElementById('loadingMsg');
+            const counterDisplay = document.getElementById('counterDisplay');
+            const resultBox = document.getElementById('resultBox');
+
+            // التحقق من وجود البيانات الأساسية (اليوم والشهر)
+            if (!userData.day || !userData.month) {
+                loadingMsg.textContent = "⚠️ خطأ: بيانات تاريخ الميلاد غير مكتملة في الرابط.";
+                loadingMsg.style.color = "#ff4500";
+                loadingMsg.style.display = 'block';
+                resultBox.style.display = 'none'; // إخفاء صندوق النتيجة
+                counterDisplay.style.display = 'none';
+                return;
+            }
+
+            // عرض رسالة التحميل وعداد 7 ثواني
+            loadingMsg.textContent = "🔮 جاري استحضار البيانات الكونية... يرجى الانتظار 7 ثواني لإكمال التحليل.";
+            loadingMsg.style.display = 'block';
+            counterDisplay.style.display = 'block';
+            resultBox.style.display = 'none';
+
+
+            // --- حساب النتيجة ---
+            const userZodiac = getZodiacSign(userData.day, userData.month);
+            let resultData = null;
+
+            if (userZodiac && bewitchedLogicMap[userZodiac]) {
+                 // نفس منطق الحساب السابق
+                const intDay = parseInt(userData.day, 10);
+                const intMonth = parseInt(userData.month, 10);
+                const susceptibilityScore = (intDay + intMonth) % 4; 
+                let resultKey;
+                if (['السرطان', 'العقرب', 'الحوت'].includes(userZodiac)) { resultKey = (susceptibilityScore === 0) ? 'yes' : 'no'; } 
+                else if (['الأسد', 'الدلو'].includes(userZodiac)) { resultKey = (susceptibilityScore === 1) ? 'yes' : 'no'; } 
+                else { resultKey = (susceptibilityScore === 2) ? 'yes' : 'no'; }
+                
+                const resultInfo = bewitchedLogicMap[userZodiac][resultKey];
+                resultData = {
+                    resultText: resultInfo.text,
+                    resultPhrase: resultInfo.phrase,
+                    color: (resultKey === 'yes') ? '#ff4500' : '#32cd32', // أحمر أو أخضر
+                    glow: (resultKey === 'yes') ? '0 0 25px #ff4500' : '0 0 25px #32cd32'
+                };
+            } else {
+                 loadingMsg.textContent = "⚠️ خطأ: لم يتم التعرف على البرج الفلكي.";
+                 loadingMsg.style.color = "#ff4500";
+                 resultBox.style.display = 'none';
+                 counterDisplay.style.display = 'none';
+                 return;
+            }
+
+            // --- بدء العداد وعرض النتيجة بعد الانتهاء ---
+            startCountdown(7, () => {
+                // عند الانتهاء من العداد
+                loadingMsg.style.opacity = '0';
+                counterDisplay.style.display = 'none';
+                
+                // ملء صندوق النتيجة بالبيانات
+                document.getElementById('userNameDisplay').textContent = userData.name || 'أيها الزائر الكريم';
+                const resultTextElement = document.getElementById('resultText');
+                resultTextElement.textContent = resultData.resultText;
+                resultTextElement.style.color = resultData.color;
+                resultTextElement.style.textShadow = resultData.glow;
+                document.getElementById('resultPhrase').textContent = resultData.resultPhrase;
+                document.getElementById('zodiacAnalysis').querySelector('strong').textContent = userZodiac;
+                
+                // إظهار صندوق النتيجة (مع التأثير البصري - CSS animation)
+                resultBox.style.display = 'block'; 
+                
+                // التأخير لإظهار الصندوق (0.8s من الـ CSS)
+                setTimeout(() => {
+                    loadingMsg.style.display = 'none';
+
+                    // --- ربط أزرار المشاركة ---
+                    const shareData = getShareMessage(userData, resultData);
+
+                    document.getElementById('copyBtn').addEventListener('click', () => {
+                        navigator.clipboard.writeText(shareData.text.replace(/\*/g, '').replace(/ اكتشف حالتك الروحية مع Goxmino: .*/, '')).then(() => {
+                            showMessageBox('تم نسخ رسالة النتيجة!');
+                        });
+                    });
+                    document.getElementById('whatsappBtn').addEventListener('click', () => {
+                        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareData.text), '_blank');
+                    });
+                    document.getElementById('twitterBtn').addEventListener('click', () => {
+                        const tweetText = shareData.text.replace(/ اكتشف حالتك الروحية مع Goxmino: .*/, '').replace(/\*/g, '') + ` ${shareData.hashtag}`;
+                        window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(window.location.origin + window.location.pathname), '_blank');
+                    });
+                     document.getElementById('facebookBtn').addEventListener('click', () => {
+                        const quote = shareData.text.replace(/ اكتشف حالتك الروحية مع Goxmino: .*/, '').replace(/\*/g, '');
+                        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.origin + window.location.pathname)}&quote=${encodeURIComponent(quote)}`, '_blank');
+                    });
+                    document.getElementById('telegramBtn').addEventListener('click', () => {
+                        window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.origin + window.location.pathname)}&text=${encodeURIComponent(shareData.text)}`, '_blank');
+                    });
+                     document.getElementById('snapchatBtn').addEventListener('click', () => {
+                        navigator.clipboard.writeText(window.location.origin + window.location.pathname).then(() => {
+                            showMessageBox('تم نسخ الرابط للمشاركة في سناب شات!');
+                        });
+                    });
+                }, 800); // تأخير مطابق لـ fadeInResult animation duration
+
+            }, (currentCount) => {
+                // عند كل ثانية من العداد
+                counterDisplay.textContent = currentCount;
+            });
+
+        });
+    </script>
+</body>
+</html>
