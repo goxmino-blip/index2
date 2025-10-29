@@ -4,12 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>🔮 بوابة Goxmino السحرية (الرئيسية) 🔮</title>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
-     crossorigin="anonymous"></script>
   
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q153ZRTQW3" defer></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-Q153ZRTQW3');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8802502726703492"
+     crossorigin="anonymous" defer></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com" defer></script>
 
   <style>
     * {box-sizing:border-box;margin:0;padding:0;}
@@ -70,6 +81,37 @@
 
     #counterBox span {display:block;margin-bottom:3px;}
     #counterBox strong {color: #00ffff;}
+    
+    /* 🆕 زر الخروج/العودة (تم تعديل موقعه ليصبح أسفل الشعار) 🆕 */
+    #exitBackBtn {
+        position: fixed;
+        /* التعديل: وضعه أسفل الشعار العلوي (بارتفاع 70px تقريباً) */
+        top: 75px; 
+        right: 15px; /* تثبيت الموقع على اليمين */
+        
+        background: linear-gradient(90deg, #ff007f, #8a2be2); 
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: none; /* يتم التحكم به بالجافاسكريبت */
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        z-index: 9999;
+    }
+    #exitBackBtn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px #ff007f;
+    }
+    
+    #exitBackBtn .btn-text {
+        display: inline;
+    }
+
 
     /* 🔮 الشعار العلوي */
     #mainHeader {
@@ -78,8 +120,9 @@
       left: 0;
       width: 100%;
       padding: 12px 25px;
+      /* تم تعديل justify-content لعدم وجود زر داخل الهيدر */
       display: flex;
-      justify-content: flex-start;
+      justify-content: flex-start; 
       align-items: center;
       background: rgba(0, 0, 0, 0.4); 
       backdrop-filter: blur(5px);
@@ -119,13 +162,28 @@
       #siteLogo {width: 35px; height: 35px;}
       .logo-text {font-size: 19px;}
       #mainHeader {padding: 10px 18px;}
-      #counterBox{font-size:12px;padding:8px 12px;}
+      #counterBox{font-size:12px;padding:8px 12px; top: 10px; left: 10px;}
+      
+      /* تنسيق زر الخروج/العودة في الجوال (تم تعديل الموضع) */
+      #exitBackBtn {
+          top: 55px; /* التعديل الجديد */
+          right: 10px;
+          padding: 8px 10px;
+      }
+      #exitBackBtn .btn-text {
+          display: none; 
+      }
     }
 
     /* ---------------------------------- */
     /* 👤 --- قسم إدخال بيانات المستخدم --- 👤 */
     /* ---------------------------------- */
     #userInputBox {
+      /* إضافة الحركة */
+      opacity: 1;
+      max-height: 1000px;
+      transition: opacity 0.5s ease-out, max-height 0.7s ease-out, margin 0.7s ease-out;
+
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(8px);
       padding: 22px;
@@ -137,6 +195,17 @@
       box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
       border: 1px solid rgba(138, 43, 226, 0.3);
     }
+    
+    /* 🛑 حالة الإخفاء (بعد الحفظ) 🛑 */
+    #userInputBox.hidden {
+        opacity: 0;
+        max-height: 0;
+        padding: 0 22px; 
+        margin: 0 auto;
+        overflow: hidden;
+        border: none;
+    }
+
 
     #userInputBox h2 {
       font-size: 20px;
@@ -148,13 +217,9 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    /* حقل الاسم (عرض كامل) */
-    .form-grid .full-width {
-      grid-column: span 2;
+      /* 🛑 التعديل: عمود واحد لتنسيق أجمل 🛑 */
+      grid-template-columns: 1fr; 
+      gap: 15px;
     }
 
     #userInputBox input, #userInputBox select {
@@ -176,7 +241,6 @@
 
     /* تنسيق تاريخ الميلاد في صف واحد */
     .dob-row {
-      grid-column: span 2;
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
@@ -187,7 +251,6 @@
     }
 
     #saveDataBtn {
-      grid-column: span 2;
       width: 100%;
       padding: 12px;
       border: none;
@@ -198,14 +261,13 @@
       cursor: pointer;
       transition: 0.25s;
       font-size: 16px;
-      margin-top: 10px;
+      margin-top: 5px; 
     }
     #saveDataBtn:hover {
       transform: scale(1.03);
     }
     #saveStatusMsg {
         display: none;
-        grid-column: span 2;
         color: #00ffff;
         font-weight: 700;
         margin-top: 10px;
@@ -427,12 +489,12 @@
       .ad-placeholder {
         padding: 8px;
       }
-      /* تعديل نموذج الإدخال في الجوال */
+      /* نموذج الإدخال في الجوال: أصبح عمودًا واحدًا افتراضيًا */
       .form-grid {
-        grid-template-columns: 1fr; /* عمود واحد في الجوال */
+        grid-template-columns: 1fr; 
       }
       .form-grid .full-width, .dob-row {
-         grid-column: span 1; /* إعادة الضبط لعمود واحد */
+         grid-column: span 1; 
       }
     }
 
@@ -503,6 +565,11 @@
     #finalRedirectLink:hover {
         transform: scale(1.05);
     }
+    
+    /* 🆕 التعديل الجديد: إخفاء المحتوى الرئيسي افتراضياً 🆕 */
+    .content-hidden {
+        display: none !important;
+    }
   </style>
 </head>
 
@@ -533,6 +600,10 @@
   </div>
 </header>
 
+<button id="exitBackBtn" title="العودة إلى إدخال البيانات">
+  <i class="fas fa-sign-out-alt"></i>
+  <span class="btn-text">خروج / عودة</span>
+</button>
 <div id="counterBox">
   <span>👁️ الزوار: <strong id="visitorCount">250,000</strong></span>
   <span>🧙 النتائج: <strong id="resultCount">3,203,207</strong></span>
@@ -545,7 +616,7 @@
 <div id="userInputBox">
     <h2>🔮 الخطوة الأولى: أدخل بياناتك السحرية</h2>
     <div class="form-grid">
-        <input type="text" id="userName" placeholder="👤 الاسم الأول" class="full-width" autocomplete="name">
+        <input type="text" id="userName" placeholder="👤 الاسم الأول" autocomplete="name">
         
         <select id="gender">
             <option value="">ጾ اختر الجنس</option>
@@ -590,143 +661,143 @@
     </div>
 </div>
 
+<div id="mainContentWrapper" class="content-hidden">
+    <h1>اكتشف نتائجك السحرية الآن 🔮</h1>
 
-<h1>اكتشف نتائجك السحرية الآن 🔮</h1>
+    <div class="ad-placeholder" style="height: 60px; display: flex; align-items: center; justify-content: center; padding: 10px;">
+        هنا يوضع كود إعلان شريط (Header Ad).
+    </div>
+    <div class="grid" id="magicGrid">
+    <div class="magic-card magic-link" data-href="future-friend.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-user-group"></i></span> <span class="item-text">صديقك المستقبلى </span>
+    </div>
+    <div class="magic-card magic-link" data-href="future-child.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-baby"></i></span> <span class="item-text">طفلك المستقبلي</span>
+    </div>
+    <div class="magic-card magic-link" data-href="favorite-song.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-music"></i></span> 
+        <span class="item-text">أغنيتك المفضلة </span>
+    </div>
+    <div class="magic-card magic-link" data-href="special-date.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-calendar-alt"></i></span> 
+        <span class="item-text">تاريخك المميز</span>
+    </div>
+    <div class="magic-card magic-link" data-href="secret-lover.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-mask"></i></span> <span class="item-text">من يحبك سرا</span>
+    </div>
+    <div class="magic-card magic-link" data-href="zodiac-traits.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-moon"></i></span> 
+        <span class="item-text">صفات برجك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="horoscope-puzzle.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-question-circle"></i></span> <span class="item-text">لغز برجك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="daily-tips.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-lightbulb"></i></span> 
+        <span class="item-text">نصائح يومية </span>
+    </div>
+    <div class="magic-card magic-link" data-href="cosmic-version.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-globe-europe"></i></span> <span class="item-text">نسختك الكونية</span>
+    </div>
+    <div class="magic-card magic-link" data-href="energy-color.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-palette"></i></span> 
+        <span class="item-text">لون طاقتك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="bewitched-test.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-shield-halved"></i></span> <span class="item-text">هل أنت مسحور </span>
+    </div>
+    <div class="magic-card magic-link" data-href="lover-picture.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-portrait"></i></span> 
+        <span class="item-text">صورة حبيبك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="coming-surprise.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-gift"></i></span> 
+        <span class="item-text">مفاجأة قادمة لك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="life-changing-prayer.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-hands-praying"></i></span> <span class="item-text">دعاء سيغير حياتك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="universe-message.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-wand-magic-sparkles"></i></span> <span class="item-text">رسالة من الكون </span>
+    </div>
 
-<div class="ad-placeholder" style="height: 60px; display: flex; align-items: center; justify-content: center; padding: 10px;">
-    هنا يوضع كود إعلان شريط (Header Ad).
+    <div class="ad-placeholder grid-ad" style="grid-column: span 2; max-width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; margin: 0;">
+        هنا يوضع كود إعلان مستطيل كبير (Native Ad) بين النتائج.
+    </div>
+
+    <div class="magic-card magic-link" data-href="lucky-word.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-scroll"></i></span> <span class="item-text">كلمة حظك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="comfort-place.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-spa"></i></span> 
+        <span class="item-text">مكان راحتك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="magic-portal.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-map-location-dot"></i></span> <span class="item-text">بوابتك السحرية</span>
+    </div>
+    <div class="magic-card magic-link" data-href="lucky-symbol.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-key"></i></span> <span class="item-text">رمز حظك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="strong-point.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-fire-flame-curved"></i></span> 
+        <span class="item-text">نقطة قوتك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="favorite-desire.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-stars"></i></span> <span class="item-text">رغبتك المفضلة </span>
+    </div>
+    <div class="magic-card magic-link" data-href="wealth-secret.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-gem"></i></i></span> 
+        <span class="item-text">سر ثروتك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="lucky-number.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-hand-sparkles"></i></span> <span class="item-text">رقم حظك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="lover-name.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-heart-circle-bolt"></i></span> <span class="item-text">اسم حبيبك </span>
+    </div>
+    <div class="magic-card magic-link" data-href="life-changing-event.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-explosion"></i></span> <span class="item-text">حدث يغير حياتك</span>
+    </div>
+    <div class="magic-card magic-link" data-href="is-he-cheating-on-me.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-user-xmark"></i></span> <span class="item-text">هل هو خائن </span>
+    </div>
+    <div class="magic-card magic-link" data-href="enemy-name.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-user-ninja"></i></span> <span class="item-text">اسم العدو</span>
+    </div>
+    <div class="magic-card magic-link" data-href="zodiac-compatibility.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-handshake-angle"></i></span> <span class="item-text">التوافق بين الأبراج</span>
+    </div>
+    <div class="magic-card magic-link" data-href="lucky-day.html" data-target="_blank">
+        <span class="icon-placeholder"><i class="fas fa-sun-plant-wilt"></i></span> <span class="item-text">يوم حظك؟</span>
+    </div>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=goxmino@gmail.com&su=رسالة%20من%20موقع%20Goxmino&body=مرحبًا%20Goxmino%2C%20أرغب%20في%20..." 
+        target="_blank" class="magic-card">
+        <span class="icon-placeholder"><i class="fas fa-envelope-open-text"></i></span>
+        <span class="item-text">تواصل مع Goxmino</span>
+    </a>
+    </div>
+
+    <div class="share-buttons-container">
+    <div style="font-size: 18px; margin-bottom: 15px; font-weight: 700; color: #00ffff;">شارك بوابة الغموض مع أصدقائك:</div>
+    <div class="share-buttons">
+        <button id="whatsappShareBtn" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
+        <button id="facebookShareBtn" class="share-btn facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
+        <button id="twitterShareBtn" class="share-btn twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
+        <button id="telegramShareBtn" class="share-btn telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
+        <button id="instagramShareBtn" class="share-btn instagram"><i class="fab fa-instagram"></i> إنستجرام</button>
+        <button id="snapchatShareBtn" class="share-btn snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
+    </div>
+    </div>
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=goxmino@gmail.com&su=رسالة%20من%20موقع%20Goxmino&body=مرحبًا%20Goxmino%2C%20أرغب%20في%20..."
+    target="_blank" id="floatingMailBtn" title="تواصل مع Goxmino">
+    <i class="fas fa-envelope"></i>
+    </a>
+
+    <footer style="margin-top:50px;font-size:14px;color:#bbb;background:rgba(255,255,255,0.05);padding:15px;border-radius:0;max-width:none;text-align:center;line-height:1.6;border-top:1px solid rgba(138, 43, 226, 0.3);">
+    © 2024 Goxmino. جميع الحقوق محفوظة. اكتشف عالم الغموض والسحر بنفسك ✨
+    </footer>
 </div>
-<div class="grid" id="magicGrid">
-  <div class="magic-card magic-link" data-href="future-friend.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-user-group"></i></span> <span class="item-text">صديقك المستقبلى </span>
-  </div>
-  <div class="magic-card magic-link" data-href="future-child.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-baby"></i></span> <span class="item-text">طفلك المستقبلي</span>
-  </div>
-  <div class="magic-card magic-link" data-href="favorite-song.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-music"></i></span> 
-    <span class="item-text">أغنيتك المفضلة </span>
-  </div>
-  <div class="magic-card magic-link" data-href="special-date.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-calendar-alt"></i></span> 
-    <span class="item-text">تاريخك المميز</span>
-  </div>
-  <div class="magic-card magic-link" data-href="secret-lover.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-mask"></i></span> <span class="item-text">من يحبك سرا</span>
-  </div>
-  <div class="magic-card magic-link" data-href="zodiac-traits.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-moon"></i></span> 
-    <span class="item-text">صفات برجك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="horoscope-puzzle.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-question-circle"></i></span> <span class="item-text">لغز برجك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="daily-tips.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-lightbulb"></i></span> 
-    <span class="item-text">نصائح يومية </span>
-  </div>
-  <div class="magic-card magic-link" data-href="cosmic-version.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-globe-europe"></i></span> <span class="item-text">نسختك الكونية</span>
-  </div>
-  <div class="magic-card magic-link" data-href="energy-color.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-palette"></i></span> 
-    <span class="item-text">لون طاقتك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="bewitched-test.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-shield-halved"></i></span> <span class="item-text">هل أنت مسحور </span>
-  </div>
-  <div class="magic-card magic-link" data-href="lover-picture.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-portrait"></i></span> 
-    <span class="item-text">صورة حبيبك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="coming-surprise.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-gift"></i></span> 
-    <span class="item-text">مفاجأة قادمة لك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="life-changing-prayer.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-hands-praying"></i></span> <span class="item-text">دعاء سيغير حياتك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="universe-message.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-wand-magic-sparkles"></i></span> <span class="item-text">رسالة من الكون </span>
-  </div>
-
-  <div class="ad-placeholder grid-ad" style="grid-column: span 2; max-width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; margin: 0;">
-    هنا يوضع كود إعلان مستطيل كبير (Native Ad) بين النتائج.
-  </div>
-
-  <div class="magic-card magic-link" data-href="lucky-word.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-scroll"></i></span> <span class="item-text">كلمة حظك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="comfort-place.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-spa"></i></span> 
-    <span class="item-text">مكان راحتك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="magic-portal.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-map-location-dot"></i></span> <span class="item-text">بوابتك السحرية</span>
-  </div>
-  <div class="magic-card magic-link" data-href="lucky-symbol.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-key"></i></span> <span class="item-text">رمز حظك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="strong-point.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-fire-flame-curved"></i></span> 
-    <span class="item-text">نقطة قوتك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="favorite-desire.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-stars"></i></span> <span class="item-text">رغبتك المفضلة </span>
-  </div>
-  <div class="magic-card magic-link" data-href="wealth-secret.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-gem"></i></i></span> 
-    <span class="item-text">سر ثروتك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="lucky-number.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-hand-sparkles"></i></span> <span class="item-text">رقم حظك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="lover-name.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-heart-circle-bolt"></i></span> <span class="item-text">اسم حبيبك </span>
-  </div>
-  <div class="magic-card magic-link" data-href="life-changing-event.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-explosion"></i></span> <span class="item-text">حدث يغير حياتك</span>
-  </div>
-  <div class="magic-card magic-link" data-href="is-he-cheating-on-me.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-user-xmark"></i></span> <span class="item-text">هل هو خائن </span>
-  </div>
-  <div class="magic-card magic-link" data-href="enemy-name.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-user-ninja"></i></span> <span class="item-text">اسم العدو</span>
-  </div>
-  <div class="magic-card magic-link" data-href="zodiac-compatibility.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-handshake-angle"></i></span> <span class="item-text">التوافق بين الأبراج</span>
-  </div>
-  <div class="magic-card magic-link" data-href="lucky-day.html" data-target="_blank">
-    <span class="icon-placeholder"><i class="fas fa-sun-plant-wilt"></i></span> <span class="item-text">يوم حظك؟</span>
-  </div>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=goxmino@gmail.com&su=رسالة%20من%20موقع%20Goxmino&body=مرحبًا%20Goxmino%2C%20أرغب%20في%20..." 
-     target="_blank" class="magic-card">
-    <span class="icon-placeholder"><i class="fas fa-envelope-open-text"></i></span>
-    <span class="item-text">تواصل مع Goxmino</span>
-  </a>
-</div>
-
-<div class="share-buttons-container">
-  <div style="font-size: 18px; margin-bottom: 15px; font-weight: 700; color: #00ffff;">شارك بوابة الغموض مع أصدقائك:</div>
-  <div class="share-buttons">
-    <button id="whatsappShareBtn" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> واتساب</button>
-    <button id="facebookShareBtn" class="share-btn facebook"><i class="fab fa-facebook-f"></i> فيسبوك</button>
-    <button id="twitterShareBtn" class="share-btn twitter"><i class="fab fa-x-twitter"></i> تويتر</button>
-    <button id="telegramShareBtn" class="share-btn telegram"><i class="fab fa-telegram-plane"></i> تليجرام</button>
-    <button id="instagramShareBtn" class="share-btn instagram"><i class="fab fa-instagram"></i> إنستجرام</button>
-    <button id="snapchatShareBtn" class="share-btn snapchat"><i class="fab fa-snapchat-ghost"></i> سناب شات</button>
-  </div>
-</div>
-
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=goxmino@gmail.com&su=رسالة%20من%20موقع%20Goxmino&body=مرحبًا%20Goxmino%2C%20أرغب%20في%20..."
-   target="_blank" id="floatingMailBtn" title="تواصل مع Goxmino">
-   <i class="fas fa-envelope"></i>
-</a>
-
-<footer style="margin-top:50px;font-size:14px;color:#bbb;background:rgba(255,255,255,0.05);padding:15px;border-radius:0;max-width:none;text-align:center;line-height:1.6;border-top:1px solid rgba(138, 43, 226, 0.3);">
-  © 2024 Goxmino. جميع الحقوق محفوظة. اكتشف عالم الغموض والسحر بنفسك ✨
-</footer>
-
 <script>
 const shareText = "اكتشف نتائجك السحرية الآن! ✨";
 const shareUrl = "https.goxmino.com"; // رابط موقعك الفعلي
@@ -768,7 +839,7 @@ function isValidDate(day, month, year) {
     return true;
 }
 
-// دالة حفظ البيانات المُعدلة لإرسال البيانات إلى Google Sheet وإخفاء الرسالة
+// دالة حفظ البيانات المُعدلة لإرسال البيانات إلى Google Sheet وإخفاء النموذج
 function saveUserData() {
     const userName = document.getElementById('userName').value.trim();
     const gender = document.getElementById('gender').value;
@@ -778,12 +849,12 @@ function saveUserData() {
     const country = document.getElementById('country').value;
     const statusMsg = document.getElementById('saveStatusMsg');
     
-    // **🛑 تم تحديث الرابط الجديد لـ Google Apps Script 🛑**
+    // **🛑 رابط Google Apps Script 🛑**
     const webAppUrl = "https://script.google.com/macros/s/AKfycbxwlI14zk2KSCU21MwdazpnG5VE-8EzDyp8eKI-gexhsR5-cO_w14YfZQzRdZouf6IY7Q/exec";
 
     // 1. التحقق من صحة البيانات
     if (!userName || !gender || !country) {
-        showMessageBox("الرجاء ملء جميع الحقول: الاسم، الجنس، والدولة.");
+        showMessageBox("🔮 يرجى ملء جميع الحقول: الاسم، الجنس، والدولة.");
         return;
     }
     if (!isValidDate(day, month, year)) {
@@ -820,8 +891,10 @@ function saveUserData() {
     localStorage.setItem('gox_year', year);
     localStorage.setItem('gox_country', country);
     
-    // 3. إخفاء رسالة النجاح (بدلاً من إظهارها)
-    // لا شيء هنا! يتم تجاهل رسالة النجاح، ويتم ببساطة تمكين المستخدم من النقر.
+    // 3. إظهار رسالة قصيرة وإخفاء النموذج وإظهار المحتوى
+    showMessageBox("تم حفظ بياناتك بنجاح! يمكنك الآن بدء الاكتشاف.");
+    toggleUserInputBoxVisibility(); // 🛑 إخفاء النموذج 🛑
+    toggleMainContentVisibility(true); // 🆕 إظهار المحتوى الرئيسي 🆕
     
     // إذا كان هناك أي رسالة سابقة، يتم إخفاؤها (للتأكد)
     statusMsg.style.display = 'none';
@@ -847,18 +920,69 @@ function isUserDataSaved() {
            localStorage.getItem('gox_year') &&
            localStorage.getItem('gox_country');
 }
+
+// 🆕 دالة جديدة للتحكم في رؤية المحتوى الرئيسي 🆕
+function toggleMainContentVisibility(shouldShow) {
+    const wrapper = document.getElementById('mainContentWrapper');
+    if (shouldShow) {
+        wrapper.classList.remove('content-hidden');
+    } else {
+        wrapper.classList.add('content-hidden');
+    }
+}
+
+
+// 🆕 دالة تحديث رؤية زر الخروج/العودة 🆕
+function updateExitButtonVisibility() {
+    const exitBtn = document.getElementById('exitBackBtn');
+    const inputBox = document.getElementById('userInputBox');
+    // إظهار الزر إذا كانت البيانات محفوظة والنموذج مخفي
+    if (isUserDataSaved() && inputBox.classList.contains('hidden')) {
+        exitBtn.style.display = 'flex'; // استخدام flex ليناسب التصميم الجديد
+    } else {
+        exitBtn.style.display = 'none';
+    }
+}
+
+// 🛑 دالة جديدة لتبديل رؤية مربع إدخال المستخدم 🛑
+function toggleUserInputBoxVisibility() {
+    const box = document.getElementById('userInputBox');
+    if (isUserDataSaved()) {
+        box.classList.add('hidden');
+    } else {
+        box.classList.remove('hidden');
+    }
+    updateExitButtonVisibility(); // 🆕 تحديث حالة زر الخروج بعد التبديل 🆕
+}
 // 👤 --- نهاية منطق بيانات المستخدم --- 👤
+
+// 🆕 دالة إظهار مربع إدخال المستخدم والتمرير إليه 🆕
+function showUserInputAndScroll() {
+    const box = document.getElementById('userInputBox');
+    box.classList.remove('hidden'); // إزالة حالة الإخفاء
+    box.scrollIntoView({ behavior: 'smooth' }); // التمرير إليه
+    // إخفاء زر العودة بعد العودة إلى النموذج
+    document.getElementById('exitBackBtn').style.display = 'none'; 
+    // 🆕 إخفاء المحتوى الرئيسي عند العودة للنموذج 🆕
+    toggleMainContentVisibility(false); 
+}
 
 
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. تحميل بيانات المستخدم المخزنة (إن وجدت)
+    // 1. تحميل بيانات المستخدم المخزنة (إن وجدت) وتحديد حالة العرض
     loadUserData();
+    toggleUserInputBoxVisibility(); // 🛑 تطبيق الإخفاء/الإظهار للنموذج عند التحميل 🛑
+    toggleMainContentVisibility(isUserDataSaved()); // 🆕 تطبيق الإخفاء/الإظهار للمحتوى الرئيسي عند التحميل 🆕
+
 
     // 2. ربط زر حفظ البيانات
     document.getElementById('saveDataBtn').addEventListener('click', saveUserData);
+    
+    // 🆕 3. ربط زر الخروج/العودة الجديد 🆕
+    document.getElementById('exitBackBtn').addEventListener('click', showUserInputAndScroll);
 
-    // 3. ربط بطاقات النتائج السحرية
+    // 4. ربط بطاقات النتائج السحرية
     const magicLinks = document.querySelectorAll('.magic-link');
     magicLinks.forEach(linkDiv => {
         linkDiv.addEventListener('click', (e) => {
@@ -869,7 +993,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // 🚨 --- التحقق من إدخال البيانات أولاً --- 🚨
             if (!isUserDataSaved()) {
                 showMessageBox("🔮 يرجى إدخال بياناتك وحفظها أولاً لبدء الاكتشاف!");
-                // تمرير المستخدم إلى أعلى لرؤية النموذج
+                // التأكد من إظهار النموذج قبل التمرير إليه
+                document.getElementById('userInputBox').classList.remove('hidden'); 
                 document.getElementById('userInputBox').scrollIntoView({ behavior: 'smooth' });
                 return; // إيقاف التنفيذ
             }
@@ -1056,6 +1181,7 @@ function hideInterstitialAd() {
     
     // إعادة تعيين الرابط
     currentTargetLink = '';
+    updateExitButtonVisibility(); // 🆕 تحديث رؤية زر الخروج/العودة 🆕
 }
 
 </script>
